@@ -166,6 +166,74 @@ ol {
   text-decoration: underline;
 }
 
+/* tombol WhatsApp dan tombol menu hanya dipakai di ponsel */
+.kepala nav .tombol,
+.menu-tombol {
+  display: none;
+}
+
+.menu-tombol {
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px 0 12px;
+  font: inherit;
+  font-size: var(--t-kecil);
+  font-weight: 600;
+  color: var(--tinta);
+  background: transparent;
+  border: 1.5px solid var(--tinta);
+  cursor: pointer;
+}
+
+.menu-tombol:hover,
+.menu-tombol[aria-expanded="true"] {
+  background: var(--tinta);
+  color: var(--kertas);
+}
+
+/* tiga garis yang berubah menjadi silang saat menu terbuka */
+.menu-ikon,
+.menu-ikon::before,
+.menu-ikon::after {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.menu-ikon {
+  position: relative;
+}
+
+.menu-ikon::before,
+.menu-ikon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-ikon::before {
+  top: -5px;
+}
+
+.menu-ikon::after {
+  top: 5px;
+}
+
+.menu-tombol[aria-expanded="true"] .menu-ikon {
+  background-color: transparent;
+}
+
+.menu-tombol[aria-expanded="true"] .menu-ikon::before {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menu-tombol[aria-expanded="true"] .menu-ikon::after {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
 /* ---------- Pembuka ---------- */
 
 .pembuka {
@@ -1691,8 +1759,92 @@ figcaption b {
     font-size: 1.0625rem;
   }
 
-  .kepala nav {
-    gap: 14px;
+  /* tanpa JavaScript, menu turun ke baris kedua */
+  html:not(.js) .kepala .wadah {
+    flex-wrap: wrap;
+    column-gap: 14px;
+  }
+
+  html:not(.js) .kepala nav {
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+
+  /* menu ponsel: tombol "Menu" membuka lembar selayar di bawah kepala situs */
+  .js .menu-tombol {
+    display: inline-flex;
+  }
+
+  .js .kepala nav {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    height: calc(100vh - 100% - 1px);
+    height: calc(100dvh - 100% - 1px);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px var(--tepi) 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    counter-reset: menu;
+    background: var(--kertas);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+
+  .js .kepala.terbuka nav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .js .kepala nav a:not(.tombol) {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    align-items: baseline;
+    margin: 0;
+    padding: 14px 0 12px;
+    border-bottom: 1px solid var(--kertas-gelap);
+    font-size: clamp(2rem, 10vw, 2.75rem);
+    font-weight: 760;
+    font-variation-settings: "wdth" 66;
+    line-height: 1.05;
+  }
+
+  .js .kepala nav a:not(.tombol)::before {
+    counter-increment: menu;
+    content: counter(menu, decimal-leading-zero);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-variation-settings: "wdth" 100;
+    color: var(--biru);
+  }
+
+  .js .kepala nav a:not(.tombol):hover {
+    text-decoration: none;
+    color: var(--biru);
+  }
+
+  .js .kepala nav .tombol {
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: auto 0 0;
+    padding: 10px 22px;
+  }
+
+  .js .kepala nav .tombol:hover {
+    text-decoration: none;
+    color: var(--kertas);
+  }
+
+  /* halaman di belakang tidak ikut tergulir selama menu terbuka */
+  html.menu-buka {
+    overflow: hidden;
   }
 
   .nama {
@@ -1841,20 +1993,6 @@ figcaption b {
 }
 
 @media (max-width: 420px) {
-  .kepala .wadah {
-    gap: 12px;
-  }
-
-  .merek {
-    font-size: 1.0625rem;
-  }
-
-  .kepala nav {
-    gap: 10px;
-    font-size: 0.8125rem;
-    font-variation-settings: "wdth" 85;
-  }
-
   /* kontak lain: label di atas isinya supaya tautan panjang tidak mendorong lebar halaman */
   .kontak-lain {
     grid-template-columns: minmax(0, 1fr);
@@ -1871,20 +2009,6 @@ figcaption b {
   }
 }
 
-/* ponsel sangat kecil (320 px): nama dan menu tetap muat dalam satu baris */
-@media (max-width: 359px) {
-  .merek {
-    font-size: 1rem;
-    font-variation-settings: "wdth" 62;
-  }
-
-  .kepala nav {
-    gap: 8px;
-    font-size: 0.78rem;
-    font-variation-settings: "wdth" 75;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1892,5 +2016,12 @@ figcaption b {
 
   .nama {
     animation: none;
+  }
+
+  .kepala nav,
+  .menu-ikon,
+  .menu-ikon::before,
+  .menu-ikon::after {
+    transition: none !important;
   }
 }

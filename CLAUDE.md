@@ -51,10 +51,10 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   6. `#sss` (Second Shift Studio)
   7. `#tentang`
   8. `#kontak`
-- `assets/css/style.css` dan `assets/js/main.js`. JS-nya mengatur tab acara, zoom skala, geser dengan mouse, lightbox `<dialog>`, dialog video, plakat 3D, dan pita nama bab.
+- `assets/css/style.css` dan `assets/js/main.js`. JS-nya mengatur menu ponsel, tab acara, zoom skala, geser dengan mouse, lightbox `<dialog>`, dialog video, plakat 3D, dan pita nama bab.
 - `assets/img/{skala,karya,plakat,logo,uiux,sss,diri}/`: semua gambar dalam format WebP.
 - Beberapa gambar lama di `assets/img/skala/` tidak dipakai lagi sejak alas potong berganti menjadi dua acara (stiker nasi, kartu GTE, Mood Brew, layar chatbot, stiker suvenir, menu Puncak, iklan Arena, X-banner Cahaya, Take Mie Box, dinding bakso). File-filenya dibiarkan dulu. Begitu juga `assets/img/karya/label-*.webp` sejak proyek label kemasan dihapus.
-- **Responsif (2026-12-14).** Batas layarnya ≤960 (tablet), ≤640 (ponsel), ≤420, dan ≤359 (ponsel 320 px). Hasilnya sudah dicek di lebar 320–1180 px: tidak ada yang meluber ke samping, tidak ada teks di bawah 12 px, dan setiap tautan serta tombol bisa disentuh minimal 32 px. Pertahankan ketiganya saat mengubah tampilan. Kalau ada alamat atau tautan panjang baru, pastikan bisa terpotong ke baris berikutnya (`overflow-wrap: anywhere`).
+- **Responsif (2026-12-14).** Batas layarnya ≤960 (tablet), ≤640 (ponsel), dan ≤420. Di ponsel (≤640), navigasi berubah menjadi tombol "Menu" yang membuka lembar selayar: tautan besar bernomor 01–05 dan tombol WhatsApp di bawah. Kalau menambah bagian ke navigasi, cukup tambahkan `<a>` di `nav#menu-utama`, dan nomornya akan mengikuti otomatis. Kelas `js` di `<html>` dipasang oleh skrip kecil di `<head>`. Tanpa JavaScript, menu tetap tampil dan turun ke baris kedua. Hasilnya sudah dicek di lebar 320–1180 px: tidak ada yang meluber ke samping, tidak ada teks di bawah 12 px, dan setiap tautan serta tombol bisa disentuh minimal 32 px. Pertahankan ketiganya saat mengubah tampilan. Kalau ada alamat atau tautan panjang baru, pastikan bisa terpotong ke baris berikutnya (`overflow-wrap: anywhere`).
 
 ## Konsep desain
 

@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="lompat" href="#karya">Langsung ke karya</a>
@@ -21,12 +22,16 @@
   <header class="kepala">
     <div class="wadah">
       <a class="merek" href="#atas">Zikra Afnadi</a>
-      <nav aria-label="Navigasi utama">
+      <button class="menu-tombol" type="button" aria-expanded="false" aria-controls="menu-utama">
+        <span class="menu-ikon" aria-hidden="true"></span>Menu
+      </button>
+      <nav id="menu-utama" aria-label="Navigasi utama">
         <a href="#skala">Skala</a>
         <a href="#karya">Karya</a>
         <a href="#plakat">Plakat</a>
         <a href="#tentang">Tentang</a>
         <a href="#kontak">Kontak</a>
+        <a class="tombol" href="https://wa.me/6285372676260">Chat lewat WhatsApp</a>
       </nav>
     </div>
   </header>

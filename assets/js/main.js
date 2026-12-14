@@ -5,6 +5,42 @@
   const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
   const klikBiasa = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
 
+  /* ---------- Menu ponsel ---------- */
+  const kepala = document.querySelector(".kepala");
+  const tombolMenu = kepala && kepala.querySelector(".menu-tombol");
+
+  if (tombolMenu) {
+    const terbuka = () => kepala.classList.contains("terbuka");
+    const aturMenu = (buka) => {
+      kepala.classList.toggle("terbuka", buka);
+      document.documentElement.classList.toggle("menu-buka", buka);
+      tombolMenu.setAttribute("aria-expanded", String(buka));
+    };
+
+    tombolMenu.addEventListener("click", () => aturMenu(!terbuka()));
+
+    // Memilih tautan mana pun di kepala (termasuk nama) menutup menu sebelum halaman bergulir.
+    kepala.addEventListener("click", (e) => {
+      if (terbuka() && e.target.closest("a")) aturMenu(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && terbuka()) {
+        aturMenu(false);
+        tombolMenu.focus();
+      }
+    });
+
+    // Fokus keyboard yang keluar dari kepala berarti menu sudah ditinggalkan.
+    kepala.addEventListener("focusout", (e) => {
+      if (terbuka() && e.relatedTarget && !kepala.contains(e.relatedTarget)) aturMenu(false);
+    });
+
+    window.matchMedia("(max-width: 640px)").addEventListener("change", (e) => {
+      if (!e.matches && terbuka()) aturMenu(false);
+    });
+  }
+
   /* ---------- Alas potong berskala ---------- */
   const matras = document.querySelector(".matras");
   const slider = document.getElementById("zoom");
