@@ -164,6 +164,8 @@ Folder sumber ini hanya ada di laptop utama, tidak ikut ke repo:
 
 - **GitHub:** repo privat `zikraaf/portofolio`, branch `main`.
 - **Artifact claude.ai:** slug `39173158-4140-44c6-9102-c7f4a8efda60` (https://claude.ai/artifact/83tVgPVZPaRWvGP9K1b4VD). Artifact ini tidak ikut berubah saat ada push ke GitHub. Terbitkan ulang lewat `publish_files` dengan slug tersebut, dan jangan sertakan `porto-old/`, `foto-profile/`, `bahan-bi/`, atau file ini.
+  - Kirim hanya file yang dipakai halaman (`index.html`, CSS, JS, dan gambar yang dirujuk), dengan `mode: "replace"` supaya gambar yang sudah dibuang ikut hilang dari artifact.
+  - Per 2026-12-14, `publish_files` menolak path di `D:\Portofolio` ("only files this session is allowed to read"). Salin dulu file-filenya ke folder scratchpad sesi, dengan struktur folder yang sama, lalu terbitkan dari sana.
 - **Rencana go-live, setelah konten selesai diseleksi:**
   1. Hapus file ini.
   2. Ringkas riwayat commit jadi satu, supaya gambar yang sudah dibuang tidak tersisa di riwayat.
