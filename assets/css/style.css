@@ -80,6 +80,7 @@ a:hover {
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol,
@@ -356,12 +357,62 @@ figcaption b {
   opacity: 0.85;
 }
 
+/* pilihan acara */
+.adegan-pilih {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.adegan-pilih button {
+  display: grid;
+  gap: 1px;
+  min-height: 52px;
+  padding: 8px 16px 9px;
+  font: inherit;
+  text-align: left;
+  color: var(--matras-teks);
+  background: transparent;
+  border: 1.5px solid var(--garis-tebal);
+  cursor: pointer;
+}
+
+.adegan-pilih button b {
+  font-size: 1rem;
+  font-weight: 650;
+  color: #fff;
+}
+
+.adegan-pilih button span {
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.adegan-pilih button:hover {
+  border-color: var(--matras-teks);
+}
+
+.adegan-pilih button[aria-selected="true"] {
+  background: var(--matras-teks);
+  border-color: var(--matras-teks);
+  color: var(--matras-gelap);
+}
+
+.adegan-pilih button[aria-selected="true"] b {
+  color: var(--matras-gelap);
+}
+
+.adegan-pilih button:focus-visible {
+  outline-color: var(--sss-kuning);
+}
+
 .kendali {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 18px;
-  margin-top: 28px;
+  margin-top: 24px;
   font-size: var(--t-kecil);
 }
 
@@ -428,6 +479,16 @@ figcaption b {
 .matras:focus-visible {
   outline-offset: -3px;
   outline-color: var(--sss-kuning);
+}
+
+.adegan {
+  height: 100%;
+  width: max-content;
+  min-width: 100%;
+}
+
+.adegan[hidden] {
+  display: none;
 }
 
 .deret {
@@ -510,6 +571,11 @@ figcaption b {
   font-feature-settings: "tnum" 1;
 }
 
+/* benda lebar boleh punya keterangan lebih lebar agar tidak bertumpuk ke atas */
+.benda > .ket {
+  max-width: clamp(124px, calc(var(--w) * var(--s) - 6px), 220px);
+}
+
 .benda .ket::before {
   /* garis penunjuk ke benda */
   content: "";
@@ -526,6 +592,56 @@ figcaption b {
   display: block;
   color: #fff;
   font-weight: 600;
+}
+
+/* panggung: bidang-bidang berdiri berdekatan, jaraknya ikut skala */
+.deret.rapat .benda {
+  min-width: 0;
+  padding-right: calc(var(--jarak, 12) * var(--s));
+}
+
+.deret.rapat .benda > .ket {
+  max-width: clamp(84px, calc(var(--w) * var(--s) - 6px), 200px);
+}
+
+/* orang yang berdiri di depan sebuah bidang */
+.benda .pendamping {
+  position: absolute;
+  left: calc(var(--x) * var(--s));
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pendamping .ket {
+  padding: 5px 8px 5px 9px;
+  background: rgba(15, 50, 38, 0.9);
+  white-space: nowrap;
+}
+
+.pendamping .ket::before {
+  top: 100%;
+  bottom: auto;
+  height: 10px;
+}
+
+/* siluet tembus pandang supaya desain di belakangnya tetap terbaca */
+.pendamping svg {
+  overflow: visible;
+}
+
+.pendamping svg g {
+  fill: #0f3226;
+  fill-opacity: 0.42;
+  stroke: #fff;
+  stroke-opacity: 0.9;
+  stroke-width: 1.5px;
+}
+
+.pendamping svg g > * {
+  vector-effect: non-scaling-stroke;
 }
 
 .ponsel {
@@ -590,6 +706,157 @@ figcaption b {
   gap: 20px;
 }
 
+/* daftar isi tiga bab di bawah judul Karya */
+.bab-daftar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 12px;
+  border-top: 1px solid var(--tinta);
+}
+
+.bab-daftar li + li {
+  border-left: 1px solid var(--kertas-gelap);
+}
+
+.bab-daftar a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+  height: 100%;
+  padding: 16px 20px 18px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.bab-daftar li:first-child a {
+  padding-left: 0;
+}
+
+.bab-daftar a:hover {
+  background: var(--kertas-gelap);
+}
+
+.bab-daftar li:first-child a:hover {
+  padding-left: 12px;
+}
+
+.bab-daftar .bab-urut {
+  grid-row: span 2;
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  line-height: 1;
+  color: var(--biru);
+}
+
+.bab-daftar b {
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.bab-daftar a:hover b {
+  color: var(--biru);
+}
+
+.bab-daftar span:last-child {
+  font-size: var(--t-kecil);
+  color: var(--abu);
+}
+
+/* pembatas bab: satu per tempat kerja */
+.bab {
+  margin-top: clamp(96px, 12vw, 168px);
+}
+
+.bab-kepala {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 28px);
+  padding-top: 20px;
+  border-top: 3px solid var(--tinta);
+}
+
+.bab-kepala .bab-urut {
+  grid-column: 1 / span 4;
+  grid-row: 1 / span 3;
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  color: var(--biru);
+}
+
+.bab-kepala .bab-urut span {
+  font-size: 0.24em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: top;
+  color: var(--abu);
+}
+
+.bab-nama {
+  grid-column: 5 / -1;
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: 760;
+  font-variation-settings: "wdth" 72;
+  line-height: 1;
+}
+
+.bab-info {
+  grid-column: 5 / -1;
+  margin-top: 12px;
+  font-size: var(--t-kecil);
+  font-weight: 600;
+  color: var(--abu);
+}
+
+.bab-ringkas {
+  grid-column: 5 / span 7;
+  margin-top: 20px;
+  max-width: 40em;
+}
+
+/* pita nama bab yang ikut turun selama pengunjung berada di bab itu */
+.bab-pita {
+  position: sticky;
+  top: 64px;
+  z-index: 15;
+  height: 0;
+  pointer-events: none;
+}
+
+/* strip selebar konten di bawah kepala situs, seperti judul berjalan di halaman buku */
+.bab-pita span {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0 9px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.2;
+  background: color-mix(in srgb, var(--kertas) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--tinta);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.bab-pita b {
+  font-size: 1rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  color: var(--biru);
+}
+
+.bab-pita.tampak span {
+  opacity: 1;
+  visibility: visible;
+}
+
 .proyek {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -609,10 +876,10 @@ figcaption b {
   grid-column: 1 / span 4;
   align-self: start;
   position: sticky;
-  top: 96px;
+  top: 124px;
 }
 
-.proyek-teks h3 {
+.proyek-teks h4 {
   font-size: clamp(1.625rem, 2.6vw, 2.125rem);
   font-weight: 720;
   font-variation-settings: "wdth" 80;
@@ -641,6 +908,62 @@ figcaption b {
   margin: 0;
 }
 
+/* tautan tambahan di bawah data proyek: video acara, skala, plakat 3D */
+.lampiran {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 18px;
+  font-size: var(--t-kecil);
+}
+
+.lampiran a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  color: var(--abu);
+  font-weight: 600;
+  text-decoration-color: color-mix(in srgb, var(--abu) 45%, transparent);
+}
+
+.lampiran a:hover {
+  color: var(--biru);
+  text-decoration-color: currentColor;
+}
+
+.lampiran a::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+}
+
+.video-tautan::before {
+  /* segitiga putar */
+  width: 0;
+  height: 0;
+  border-left: 7px solid currentColor;
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+}
+
+.ke-skala::before {
+  /* penggaris kecil */
+  width: 11px;
+  height: 7px;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) 3px 0 / 1px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) 6px 0 / 1px 3px no-repeat;
+}
+
+.ke-3d::before {
+  /* belah ketupat, seperti kubus dilihat dari sudut */
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
 .proyek-gambar {
   grid-column: 5 / -1;
   display: grid;
@@ -665,6 +988,185 @@ figcaption b {
 
 .alas-gelap img {
   background: var(--tinta);
+}
+
+/* ---------- Plakat 3D ---------- */
+
+/* plakat tampil sebagai salah satu proyek: teks di kiri, panggung 3D di kanan, daftar plakat di bawahnya */
+.proyek-plakat .proyek-teks {
+  grid-row: 1;
+  position: static;
+}
+
+.plakat-bingkai {
+  grid-column: 5 / -1;
+  grid-row: 1;
+  align-self: start;
+  position: relative;
+}
+
+.plakat-panggung {
+  position: relative;
+  height: clamp(380px, 58vh, 560px);
+  overflow: hidden;
+  background: radial-gradient(120% 75% at 50% 100%, #e4e6df 0%, #f6f7f3 55%, #fff 100%);
+  perspective: 1300px;
+  perspective-origin: 50% 30%;
+}
+
+.plakat-panggung.aktif-3d {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.plakat-panggung.memutar {
+  cursor: grabbing;
+}
+
+.plakat-panggung:focus-visible {
+  outline-offset: -3px;
+}
+
+.plakat-model {
+  position: absolute;
+  left: 50%;
+  bottom: 21%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.plakat-diam {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  height: 260px;
+  transform: translateX(-50%);
+}
+
+.plakat-model .lapis,
+.plakat-model .balok,
+.plakat-model .bayang {
+  position: absolute;
+  max-width: none;
+}
+
+.plakat-model .lapis {
+  pointer-events: none;
+  backface-visibility: visible;
+}
+
+/* akrilik bening cetak UV satu sisi (lihat fungsi akrilik di main.js) */
+.plakat-model .lapis.kaca {
+  opacity: 0.4;
+}
+
+.plakat-model .lapis.putih {
+  /* tinta putih seluas area cetak, terlihat dari belakang */
+  filter: brightness(0) invert(1);
+}
+
+.plakat-model .lapis.cetak {
+  /* dari belakang yang terlihat tinta putihnya, bukan cetakan terbalik */
+  backface-visibility: hidden;
+}
+
+.plakat-model .balok {
+  transform-style: preserve-3d;
+}
+
+.balok .sisi {
+  position: absolute;
+  background-color: var(--warna);
+  backface-visibility: hidden;
+}
+
+.balok .kiri,
+.balok .kanan {
+  box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.28);
+}
+
+.balok .atas {
+  box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.1);
+}
+
+.plakat-model .bayang {
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(26, 28, 72, 0.26), rgba(26, 28, 72, 0));
+  transform: rotateX(90deg);
+}
+
+.plakat-petunjuk {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  font-size: 0.8125rem;
+  color: var(--abu);
+  pointer-events: none;
+}
+
+.plakat-panggung:not(.aktif-3d) .plakat-petunjuk {
+  display: none;
+}
+
+.plakat-daftar {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 28px);
+  align-self: start;
+  border-top: 1px solid var(--tinta);
+}
+
+.plakat-pilih {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 12px 14px 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--kertas-gelap);
+  cursor: pointer;
+  transition: padding-left 0.18s ease, box-shadow 0.18s ease;
+}
+
+.plakat-pilih img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.plakat-pilih span {
+  font-size: var(--t-kecil);
+  line-height: 1.4;
+  color: var(--abu);
+}
+
+.plakat-pilih b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--tinta);
+}
+
+.plakat-pilih:hover b {
+  color: var(--biru);
+}
+
+.plakat-pilih[aria-pressed="true"] {
+  padding-left: 12px;
+  box-shadow: inset 3px 0 0 var(--biru);
 }
 
 /* ---------- Logo ---------- */
@@ -998,7 +1500,8 @@ figcaption b {
 
 /* ---------- Pratinjau gambar ---------- */
 
-.pratinjau {
+.pratinjau,
+.pemutar {
   border: 0;
   padding: 0;
   max-width: 100vw;
@@ -1008,8 +1511,38 @@ figcaption b {
   background: transparent;
 }
 
-.pratinjau::backdrop {
+.pratinjau::backdrop,
+.pemutar::backdrop {
   background: rgba(20, 21, 46, 0.92);
+}
+
+.pemutar-isi {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 64px 16px 24px;
+}
+
+.pemutar iframe {
+  display: block;
+  width: min(540px, 100%);
+  height: min(calc(100vh - 150px), 780px);
+  border: 0;
+  background: #fff;
+}
+
+.pemutar p {
+  font-size: var(--t-kecil);
+}
+
+.pemutar a {
+  color: #e8e9f2;
+}
+
+.pemutar a:hover {
+  color: #fff;
 }
 
 .pratinjau-isi {
@@ -1037,7 +1570,8 @@ figcaption b {
   max-width: 60em;
 }
 
-.pratinjau .tutup {
+.pratinjau .tutup,
+.pemutar .tutup {
   position: fixed;
   top: 12px;
   right: 12px;
@@ -1105,6 +1639,31 @@ figcaption b {
 
   .lembar-logo {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proyek-plakat .proyek-teks,
+  .plakat-bingkai,
+  .plakat-daftar {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .bab-kepala .bab-urut {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-bottom: 16px;
+  }
+
+  .bab-nama,
+  .bab-info,
+  .bab-ringkas {
+    grid-column: 1 / -1;
+  }
+
+  .plakat-daftar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
   }
 }
 
@@ -1183,6 +1742,52 @@ figcaption b {
   .potong {
     --m: 10px;
     --l: 7px;
+  }
+
+  .plakat-daftar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plakat-panggung {
+    height: clamp(320px, 52vh, 420px);
+  }
+
+  .adegan-pilih button {
+    flex: 1 1 200px;
+  }
+
+  .bab-daftar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bab-daftar li + li {
+    border-left: 0;
+    border-top: 1px solid var(--kertas-gelap);
+  }
+
+  .bab-daftar a,
+  .bab-daftar li:first-child a:hover {
+    padding: 14px 0;
+  }
+
+  .bab-daftar a:hover {
+    background: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .kepala .wadah {
+    gap: 12px;
+  }
+
+  .merek {
+    font-size: 1.0625rem;
+  }
+
+  .kepala nav {
+    gap: 10px;
+    font-size: 0.8125rem;
+    font-variation-settings: "wdth" 85;
   }
 }
 

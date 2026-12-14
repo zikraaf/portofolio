@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zikra Afnadi, desainer grafis</title>
-  <meta name="claude:search" content="Situs portofolio pribadi seorang desainer grafis: karya cetak, logo, konten media sosial, dan studi kasus UI/UX. Pengunjung bisa memperbesar alas potong hijau berpetak sentimeter yang menjajarkan karya sesuai ukuran asli, dari stiker 3 cm sampai pamflet 4,6 meter, lalu membuka tiap gambar lebih besar. Tampilannya putih kertas dengan tinta indigo, huruf grotesk sempit ala spanduk, dan tanda potong percetakan di setiap gambar.">
-  <meta name="description" content="Portofolio Zikra Afnadi, desainer grafis di Lhokseumawe, Aceh: logo, kemasan, menu, spanduk, konten media sosial, dan UI/UX.">
+  <meta name="claude:search" content="Situs portofolio pribadi seorang desainer grafis: materi acara untuk instansi, plakat akrilik, kemasan, menu, spanduk, logo, dan studi kasus UI/UX. Pengunjung bisa memilih satu acara lalu melihat panggungnya di alas potong hijau berpetak sentimeter dalam ukuran sebenarnya, memutar plakat akrilik dalam 3D, dan membuka tiap gambar lebih besar. Tampilannya putih kertas dengan tinta indigo, huruf grotesk sempit ala spanduk, dan tanda potong percetakan di setiap gambar.">
+  <meta name="description" content="Portofolio Zikra Afnadi, desainer grafis di Lhokseumawe, Aceh: materi acara untuk instansi, plakat, spanduk, menu, kemasan, logo, dan UI/UX.">
   <meta property="og:title" content="Zikra Afnadi, desainer grafis">
-  <meta property="og:description" content="Karya terpilih dari Afizan Printing, PT Garuda Tri Eka, Developer Dadakan, pekerjaan lepas, dan Second Shift Studio.">
-  <meta property="og:image" content="assets/img/skala/photobooth-tenis.webp">
+  <meta property="og:description" content="Karya terpilih: materi acara untuk RRI, Pertamina, UIN, rumah sakit, dan usaha lokal dari CV. Afizan Printing &amp; Advertising, ditambah PT. Garuda Tri Eka, Developer Dadakan, dan Second Shift Studio.">
+  <meta property="og:image" content="assets/img/skala/rri-fest-backdrop.webp">
   <meta name="theme-color" content="#f5f6f3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@
       <nav aria-label="Navigasi utama">
         <a href="#skala">Skala</a>
         <a href="#karya">Karya</a>
+        <a href="#plakat">Plakat</a>
         <a href="#tentang">Tentang</a>
         <a href="#kontak">Kontak</a>
       </nav>
@@ -37,9 +38,9 @@
       <h1 class="nama"><span>Zikra</span> <span>Afnadi</span></h1>
 
       <div class="pembuka-isi">
-        <p class="pengantar">Desainer grafis dari Lhokseumawe, Aceh. Saya merancang hal yang akhirnya dicetak atau dibuka di layar: logo, kemasan, menu, spanduk, konten media sosial, sampai tampilan aplikasi.</p>
+        <p class="pengantar">Desainer grafis dari Lhokseumawe, Aceh. Saya merancang hal yang akhirnya dicetak atau dibuka di layar: materi acara, plakat, spanduk, menu, kemasan, logo, sampai tampilan aplikasi.</p>
         <ul class="status">
-          <li>Sekarang desainer grafis di <strong>Afizan Printing</strong>, Lhokseumawe.</li>
+          <li>Sekarang desainer grafis di <strong>CV. Afizan Printing &amp; Advertising</strong>, Lhokseumawe.</li>
           <li>Juga menjalankan <a href="#sss">Second Shift Studio</a>, usaha gantungan kunci akrilik custom.</li>
         </ul>
         <div class="aksi">
@@ -59,8 +60,13 @@
     <!-- ================= Skala ================= -->
     <section id="skala" class="skala" aria-labelledby="skala-judul">
       <div class="wadah">
-        <h2 id="skala-judul" class="judul-bagian">Dari stiker 3 cm sampai pamflet 4,6 meter</h2>
-        <p class="pengantar-bagian">Semua yang ada di alas potong ini pernah saya desain dan sudah naik cetak. Ukurannya digambar dengan perbandingan sebenarnya, berdiri di samping orang setinggi 170 cm.</p>
+        <h2 id="skala-judul" class="judul-bagian">Panggung acara dalam ukuran sebenarnya</h2>
+        <p class="pengantar-bagian">Materi dari satu acara dijajarkan seperti saat dipasang, dengan perbandingan ukuran sebenarnya. Siluet orang setinggi 170 cm berdiri di depannya sebagai pembanding. Pilih acaranya, lalu perbesar sampai ukuran asli.</p>
+
+        <div class="adegan-pilih" role="tablist" aria-label="Pilih acara">
+          <button type="button" role="tab" id="tab-rri" aria-controls="adegan-rri" aria-selected="true"><b>RRI Fest 2026</b><span>LPP RRI Lhokseumawe, September 2026</span></button>
+          <button type="button" role="tab" id="tab-pag" aria-controls="adegan-pag" aria-selected="false" tabindex="-1"><b>ONE Pertamina Day</b><span>PT Perta Arun Gas, Juli 2026</span></button>
+        </div>
 
         <div class="kendali">
           <label for="zoom">Perbesar</label>
@@ -72,77 +78,77 @@
         </div>
       </div>
 
-      <div class="matras" tabindex="0" role="region" aria-label="Deretan karya cetak dengan ukuran sebenarnya, bisa digeser ke samping">
-        <ol class="deret">
-          <li class="penggaris" aria-hidden="true"></li>
+      <div class="matras" tabindex="0" role="region" aria-label="Materi acara dengan ukuran sebenarnya, bisa digeser ke samping">
 
-          <li class="benda" style="--w:3;--h:3">
-            <p class="ket"><b>Stiker nasi turnamen tenis</b>Ø 3 cm</p>
-            <img class="rupa bulat" src="assets/img/skala/stiker-nasi.webp" width="600" height="600" alt="Stiker bundar logo Top Four Elite Tennis">
-          </li>
-          <li class="benda" style="--w:4.3;--h:4.3">
-            <p class="ket"><b>Stiker medali</b>Ø 4,3 cm</p>
-            <img class="rupa bulat" src="assets/img/skala/stiker-medali.webp" width="600" height="600" alt="Stiker emas untuk bagian belakang medali">
-          </li>
-          <li class="benda" style="--w:5.4;--h:8.6">
-            <p class="ket"><b>Kartu peserta GTE</b>5,4 × 8,6 cm</p>
-            <img class="rupa" src="assets/img/skala/idcard-gte.webp" width="444" height="700" alt="Kartu peserta ungu dengan kode QR, PT Garuda Tri Eka">
-          </li>
-          <li class="benda" style="--w:7;--h:9">
-            <p class="ket"><b>Stiker Mood Brew</b>7 × 9 cm</p>
-            <img class="rupa" src="assets/img/skala/stiker-moodbrew.webp" width="622" height="800" alt="Stiker botol kopi Mood Brew hitam putih">
-          </li>
-          <li class="benda" style="--w:7.1;--h:14.7">
-            <p class="ket"><b>Layar aplikasi Chatbot TIK</b>ponsel 6,1 inci</p>
-            <div class="rupa ponsel">
-              <img src="assets/img/skala/layar-chatbot.webp" width="323" height="700" alt="Layar sambutan aplikasi chatbot jurusan">
-            </div>
-          </li>
-          <li class="benda" style="--w:15;--h:3">
-            <p class="ket"><b>Stiker suvenir</b>15 × 3 cm</p>
-            <img class="rupa" src="assets/img/skala/stiker-sofenir.webp" width="1400" height="280" alt="Stiker suvenir hijau turnamen tenis">
-          </li>
-          <li class="benda" style="--w:21;--h:29.7">
-            <p class="ket"><b>Sampul menu Puncak Hils</b>A4, 21 × 29,7 cm</p>
-            <img class="rupa" src="assets/img/skala/menu-puncak.webp" width="849" height="1200" alt="Sampul menu hitam Puncak Hils Resto bertuliskan Menu Hidangan">
-          </li>
-          <li class="benda" style="--w:40;--h:60">
-            <p class="ket"><b>Iklan pohon Arena Sport</b>40 × 60 cm</p>
-            <img class="rupa" src="assets/img/skala/iklan-pohon-arena.webp" width="800" height="1200" alt="Iklan pohon toko olahraga Arena Sport Station">
-          </li>
-          <li class="benda orang" style="--w:56;--h:170">
-            <p class="ket"><b>Orang dewasa</b>tinggi 170 cm</p>
-            <div class="rupa">
-              <svg viewBox="0 0 56 170" aria-hidden="true" focusable="false">
-                <g fill="#d6ece0" fill-opacity="0.38">
-                  <circle cx="28" cy="11" r="10.5"/>
-                  <rect x="24" y="19" width="8" height="9"/>
-                  <path d="M14 26H42Q50 26 51 34L54 88Q54 92 50 92Q47 92 47 88L45 46L44 92L42 168Q42 170 39 170H33Q30 170 30 167L29 108H27L26 167Q26 170 23 170H17Q14 170 14 168L12 92L11 46L9 88Q9 92 6 92Q2 92 2 88L5 34Q6 26 14 26Z"/>
-                </g>
-              </svg>
-            </div>
-          </li>
-          <li class="benda" style="--w:60;--h:160">
-            <p class="ket"><b>X-banner Cahaya Catering</b>60 × 160 cm</p>
-            <img class="rupa" src="assets/img/skala/xbanner-cahaya.webp" width="525" height="1400" alt="X-banner merah Cahaya Catering dengan foto hidangan prasmanan">
-          </li>
-          <li class="benda" style="--w:150;--h:150">
-            <p class="ket"><b>Spanduk Take Mie Box</b>150 × 150 cm</p>
-            <img class="rupa" src="assets/img/skala/take-mie-box.webp" width="1600" height="1600" alt="Spanduk menu merah Take Mie Box">
-          </li>
-          <li class="benda" style="--w:250;--h:250">
-            <p class="ket"><b>Photobooth turnamen tenis</b>250 × 250 cm</p>
-            <img class="rupa" src="assets/img/skala/photobooth-tenis.webp" width="1800" height="1800" alt="Photobooth kuning dengan logo Top Four Elite Tennis Kota Lhokseumawe">
-          </li>
-          <li class="benda" style="--w:360;--h:270">
-            <p class="ket"><b>Dinding Bakso Mami Papi</b>360 × 270 cm</p>
-            <img class="rupa" src="assets/img/skala/dinding-bakso.webp" width="2000" height="1500" alt="Desain dinding merah warung Bakso Berkah Mami Papi">
-          </li>
-          <li class="benda" style="--w:460;--h:200">
-            <p class="ket"><b>Pamflet Quick Laundry Coin</b>460 × 200 cm</p>
-            <img class="rupa" src="assets/img/skala/spanduk-laundry.webp" width="2200" height="957" alt="Pamflet biru Quick Laundry Coin dengan ikon layanan">
-          </li>
-        </ol>
+        <!-- RRI Fest 2026 -->
+        <div class="adegan" id="adegan-rri" role="tabpanel" aria-labelledby="tab-rri">
+          <ol class="deret">
+            <li class="penggaris" aria-hidden="true"></li>
+            <li class="benda" style="--w:410;--h:250">
+              <p class="ket"><b>Backdrop RRI Fest 2026</b>410 × 250 cm</p>
+              <img class="rupa" src="assets/img/skala/rri-fest-backdrop.webp" width="2000" height="1220" alt="Backdrop RRI Fest 2026 bertema Harmoni dalam Aksi, Bersama Membangun Negeri, dengan deretan logo sponsor">
+            </li>
+            <li class="benda" style="--w:500;--h:300">
+              <p class="ket"><b>Backdrop Bintang Radio</b>500 × 300 cm</p>
+              <img class="rupa" src="assets/img/skala/rri-bintang-radio.webp" width="2000" height="1200" alt="Backdrop biru Bintang Radio Indonesia 2026 dengan ilustrasi dua penyanyi">
+              <div class="orang pendamping" style="--w:56;--h:170;--x:14">
+                <p class="ket"><b>Orang dewasa</b>tinggi 170 cm</p>
+                <div class="rupa">
+                  <svg viewBox="0 0 56 170" aria-hidden="true" focusable="false">
+                    <g fill="#d6ece0" fill-opacity="0.38">
+                      <circle cx="28" cy="11" r="10.5"/>
+                      <rect x="24" y="19" width="8" height="9"/>
+                      <path d="M14 26H42Q50 26 51 34L54 88Q54 92 50 92Q47 92 47 88L45 46L44 92L42 168Q42 170 39 170H33Q30 170 30 167L29 108H27L26 167Q26 170 23 170H17Q14 170 14 168L12 92L11 46L9 88Q9 92 6 92Q2 92 2 88L5 34Q6 26 14 26Z"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </li>
+            <li class="benda" style="--w:29.7;--h:21">
+              <p class="ket"><b>Sertifikat juara</b>A4, 29,7 × 21 cm</p>
+              <img class="rupa" src="assets/img/skala/rri-sertifikat.webp" width="1400" height="970" alt="Sertifikat Terbaik 1 kategori pria Bintang Radio Indonesia 2026">
+            </li>
+          </ol>
+        </div>
+
+        <!-- ONE Pertamina Day -->
+        <div class="adegan" id="adegan-pag" role="tabpanel" aria-labelledby="tab-pag" hidden>
+          <ol class="deret rapat">
+            <li class="penggaris" aria-hidden="true"></li>
+            <li class="benda" style="--w:100;--h:200">
+              <p class="ket"><b>Panel reward kiri</b>100 × 200 cm</p>
+              <img class="rupa" src="assets/img/skala/pag-reward-kiri.webp" width="800" height="1600" alt="Panel tegak Reward, Apresiasi untuk Kinerja Terbaik, dengan piala emas">
+            </li>
+            <li class="benda" style="--w:124;--h:244">
+              <p class="ket"><b>Panel infografis</b>124 × 244 cm</p>
+              <img class="rupa" src="assets/img/skala/pag-infografis.webp" width="812" height="1600" alt="Panel tegak infografis Program Budaya PAG 2026 berisi empat program">
+            </li>
+            <li class="benda" style="--w:400;--h:255">
+              <p class="ket"><b>Backdrop utama</b>400 × 255 cm</p>
+              <img class="rupa" src="assets/img/skala/pag-utama.webp" width="1417" height="902" alt="Backdrop ONE Pertamina Day, Sosialisasi Program Budaya dan Ceremony Reward and Consequence, dengan foto kilang dan kapal LNG">
+              <div class="orang pendamping" style="--w:56;--h:170;--x:46">
+                <p class="ket"><b>Orang dewasa</b>tinggi 170 cm</p>
+                <div class="rupa">
+                  <svg viewBox="0 0 56 170" aria-hidden="true" focusable="false">
+                    <g fill="#d6ece0" fill-opacity="0.38">
+                      <circle cx="28" cy="11" r="10.5"/>
+                      <rect x="24" y="19" width="8" height="9"/>
+                      <path d="M14 26H42Q50 26 51 34L54 88Q54 92 50 92Q47 92 47 88L45 46L44 92L42 168Q42 170 39 170H33Q30 170 30 167L29 108H27L26 167Q26 170 23 170H17Q14 170 14 168L12 92L11 46L9 88Q9 92 6 92Q2 92 2 88L5 34Q6 26 14 26Z"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </li>
+            <li class="benda" style="--w:124;--h:244">
+              <p class="ket"><b>Panel empat pilar</b>124 × 244 cm</p>
+              <img class="rupa" src="assets/img/skala/pag-4pilar.webp" width="812" height="1600" alt="Panel tegak Program Budaya ONE 2026 dengan empat pilar program">
+            </li>
+            <li class="benda" style="--w:100;--h:200">
+              <p class="ket"><b>Panel reward kanan</b>100 × 200 cm</p>
+              <img class="rupa" src="assets/img/skala/pag-reward-kanan.webp" width="800" height="1600" alt="Panel tegak Reward dengan piala emas berlatar kilang LNG">
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -150,265 +156,807 @@
     <section id="karya" class="wadah bagian" aria-labelledby="karya-judul">
       <div class="karya-pengantar">
         <h2 id="karya-judul" class="judul-bagian">Karya terpilih</h2>
-        <p class="pengantar-bagian">Sebagian besar dari Afizan Printing, tempat saya bekerja sekarang. Sisanya dari PT Garuda Tri Eka, Developer Dadakan, dan pekerjaan lepas. Klik gambar untuk melihatnya lebih besar.</p>
+        <p class="pengantar-bagian">Dikelompokkan menurut tempat saya bekerja. Di tiap kelompok, materi acara dan instansi saya dahulukan. Klik gambar untuk melihatnya lebih besar.</p>
+        <ol class="bab-daftar">
+          <li><a href="#bab-afizan"><span class="bab-urut">01</span><b>CV. Afizan Printing &amp; Advertising</b><span>2025–sekarang, 14 proyek</span></a></li>
+          <li><a href="#bab-gte"><span class="bab-urut">02</span><b>PT. Garuda Tri Eka</b><span>2021–2023, 2 proyek</span></a></li>
+          <li><a href="#bab-lepas"><span class="bab-urut">03</span><b>Freelance</b><span>2024–2025, 1 proyek</span></a></li>
+        </ol>
       </div>
 
-      <!-- Tenis -->
-      <article class="proyek" aria-labelledby="p-tenis">
-        <div class="proyek-teks">
-          <h3 id="p-tenis">Top Four Elite Tennis, Wali Kota Cup Lhokseumawe 2025</h3>
-          <p>Turnamen tenis lapangan pada 3–5 Oktober 2025. Satu logo turnamen dipakai di semua kebutuhan acara: photobooth 2,5 meter, spanduk sponsor, papan juara untuk 20 kategori, stiker medali, sampai 300 stiker nasi untuk konsumsi.</p>
-          <dl class="data">
-            <dt>Di</dt><dd>Afizan Printing</dd>
-            <dt>Waktu</dt><dd>Oktober 2025</dd>
-            <dt>Dikerjakan</dt><dd>Logo acara, photobooth, spanduk, papan juara, stiker</dd>
-          </dl>
-        </div>
-        <div class="proyek-gambar">
-          <figure class="k4 b2">
-            <a class="perbesar potong" href="assets/img/skala/photobooth-tenis.webp"><img src="assets/img/skala/photobooth-tenis.webp" width="1800" height="1800" loading="lazy" alt="Photobooth kuning bertekstur dengan logo Top Four Elite Tennis"></a>
-            <figcaption><b>Photobooth</b>, 250 × 250 cm</figcaption>
-          </figure>
-          <figure class="k2">
-            <a class="perbesar potong" href="assets/img/karya/tenis-juara-stiker.webp"><img src="assets/img/karya/tenis-juara-stiker.webp" width="900" height="900" loading="lazy" alt="Stiker hijau 1st Winner Men's Doubles Open"></a>
-            <figcaption><b>Stiker juara</b>, 1 dari 20 kategori</figcaption>
-          </figure>
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/skala/stiker-medali.webp"><img src="assets/img/skala/stiker-medali.webp" width="600" height="600" loading="lazy" alt="Stiker emas bagian belakang medali"></a>
-            <figcaption><b>Stiker medali</b>, Ø 4,3 cm</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/tenis-papan-juara.webp"><img src="assets/img/karya/tenis-papan-juara.webp" width="1600" height="1067" loading="lazy" alt="Papan hadiah juara pertama Men's Doubles Open Rp4.000.000"></a>
-            <figcaption><b>Papan juara</b> untuk penyerahan hadiah</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/tenis-sponsor.webp"><img src="assets/img/karya/tenis-sponsor.webp" width="1600" height="1067" loading="lazy" alt="Spanduk hijau daftar logo sponsor turnamen"></a>
-            <figcaption><b>Spanduk sponsor</b>, 300 × 200 cm</figcaption>
-          </figure>
-        </div>
-      </article>
+      <!-- ========== 01 CV. Afizan Printing & Advertising ========== -->
+      <section class="bab" id="bab-afizan" aria-labelledby="bab-afizan-judul">
+        <p class="bab-pita" aria-hidden="true"><span><b>01</b>CV. Afizan Printing &amp; Advertising</span></p>
+        <header class="bab-kepala">
+          <p class="bab-urut">01<span> / 03</span></p>
+          <h3 id="bab-afizan-judul" class="bab-nama">CV. Afizan Printing &amp; Advertising</h3>
+          <p class="bab-info">Desainer grafis, Lhokseumawe, 2025–sekarang</p>
+          <p class="bab-ringkas">Percetakan dan advertising tempat saya bekerja sekarang. Saya mendesain untuk instansi, kampus, rumah sakit, penyelenggara acara, dan usaha lokal: backdrop panggung, sertifikat, plakat, spanduk, sampai menu, hingga siap cetak.</p>
+        </header>
 
-      <!-- Mie Sop Bacok -->
-      <article class="proyek" aria-labelledby="p-miesop">
-        <div class="proyek-teks">
-          <h3 id="p-miesop">Mie Sop Bacok Kampung Pase</h3>
-          <p>Tiga papan untuk satu warung: spanduk daftar menu lengkap dengan harga, pamflet nama memanjang di atas etalase, dan papan untuk cabang yang juga menjual seblak prasmanan.</p>
-          <dl class="data">
-            <dt>Di</dt><dd>Afizan Printing</dd>
-            <dt>Waktu</dt><dd>2026</dd>
-            <dt>Dikerjakan</dt><dd>Spanduk menu, pamflet nama, papan cabang</dd>
-          </dl>
-        </div>
-        <div class="proyek-gambar">
-          <figure>
-            <a class="perbesar potong" href="assets/img/karya/miesop-spanduk.webp"><img src="assets/img/karya/miesop-spanduk.webp" width="2000" height="1000" loading="lazy" alt="Spanduk menu Mie Sop Bacok Kampung Pase dengan kolom harga"></a>
-            <figcaption><b>Spanduk menu</b>, 400 × 200 cm</figcaption>
-          </figure>
-          <figure>
-            <a class="perbesar potong" href="assets/img/karya/miesop-pamplet.webp"><img src="assets/img/karya/miesop-pamplet.webp" width="2000" height="350" loading="lazy" alt="Pamflet nama Mie Sop Bacok berwarna merah dan kuning"></a>
-            <figcaption><b>Pamflet nama</b>, 400 × 70 cm</figcaption>
-          </figure>
-          <figure>
-            <a class="perbesar potong" href="assets/img/karya/miesop-papan.webp"><img src="assets/img/karya/miesop-papan.webp" width="2000" height="600" loading="lazy" alt="Papan Mie Sop Bacok Kampung dan Seblak Prasmanan"></a>
-            <figcaption><b>Papan cabang</b>, 200 × 60 cm</figcaption>
-          </figure>
-        </div>
-      </article>
+        <!-- RRI Fest -->
+        <article class="proyek" aria-labelledby="p-rri">
+          <div class="proyek-teks">
+            <h4 id="p-rri">RRI Fest 2026 dan Bintang Radio Indonesia</h4>
+            <p>Backdrop panggung dan sertifikat untuk dua acara LPP RRI Lhokseumawe: RRI Fest 2026, yang sponsornya antara lain Bank Indonesia, dan Bintang Radio Indonesia 2026, ajang menyanyi tahunan RRI. Backdrop terbesarnya berukuran 5 × 3 meter.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Untuk</dt><dd>LPP RRI Lhokseumawe</dd>
+              <dt>Waktu</dt><dd>September 2026</dd>
+              <dt>Dikerjakan</dt><dd>Backdrop panggung, sertifikat</dd>
+            </dl>
+            <ul class="lampiran">
+              <li><a class="video-tautan" href="https://www.instagram.com/p/Dc2XW2CTxkf/" data-ig="Dc2XW2CTxkf">Video acara 1</a></li>
+              <li><a class="video-tautan" href="https://www.instagram.com/p/Dc7986Eiwxe/" data-ig="Dc7986Eiwxe">Video acara 2</a></li>
+              <li><a class="ke-skala" href="#skala" data-adegan="rri">Lihat dalam ukuran sebenarnya</a></li>
+            </ul>
+          </div>
+          <div class="proyek-gambar">
+            <figure>
+              <a class="perbesar potong" href="assets/img/skala/rri-bintang-radio.webp"><img src="assets/img/skala/rri-bintang-radio.webp" width="2000" height="1200" loading="lazy" alt="Backdrop biru Bintang Radio Indonesia 2026 dengan ilustrasi dua penyanyi dan logo sponsor"></a>
+              <figcaption><b>Backdrop Bintang Radio Indonesia 2026</b>, 500 × 300 cm</figcaption>
+            </figure>
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/skala/rri-fest-backdrop.webp"><img src="assets/img/skala/rri-fest-backdrop.webp" width="2000" height="1220" loading="lazy" alt="Backdrop RRI Fest 2026 bertema Harmoni dalam Aksi, Bersama Membangun Negeri, dengan deretan logo sponsor termasuk Bank Indonesia"></a>
+              <figcaption><b>Backdrop RRI Fest 2026</b>, 410 × 250 cm</figcaption>
+            </figure>
+            <figure class="k2 bawah">
+              <a class="perbesar potong" href="assets/img/skala/rri-sertifikat.webp"><img src="assets/img/skala/rri-sertifikat.webp" width="1400" height="970" loading="lazy" alt="Sertifikat hijau Terbaik 1 kategori pria Bintang Radio Indonesia 2026"></a>
+              <figcaption><b>Sertifikat juara</b>, A4</figcaption>
+            </figure>
+          </div>
+        </article>
 
-      <!-- Buku menu -->
-      <article class="proyek" aria-labelledby="p-menu">
-        <div class="proyek-teks">
-          <h3 id="p-menu">Buku menu Puncak Hils Resto dan Bebekna</h3>
-          <p>Dua buku menu ukuran A4 untuk dua rumah makan. Sampulnya memakai huruf skrip besar di atas latar api, lalu tiap halaman dalam memuat satu kategori dengan foto hidangan dan harga.</p>
-          <dl class="data">
-            <dt>Di</dt><dd>Afizan Printing</dd>
-            <dt>Waktu</dt><dd>September dan Desember 2025</dd>
-            <dt>Dikerjakan</dt><dd>Sampul dan halaman menu</dd>
-          </dl>
-        </div>
-        <div class="proyek-gambar">
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/menu-puncak-cover.webp"><img src="assets/img/karya/menu-puncak-cover.webp" width="778" height="1100" loading="lazy" alt="Sampul menu Puncak Hils Resto berlatar gelap"></a>
-            <figcaption><b>Puncak Hils</b>, sampul</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/menu-puncak-mieaceh.webp"><img src="assets/img/karya/menu-puncak-mieaceh.webp" width="778" height="1100" loading="lazy" alt="Halaman menu Mie Aceh dengan foto hidangan"></a>
-            <figcaption><b>Puncak Hils</b>, halaman Mie Aceh</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/menu-bebekna-cover.webp"><img src="assets/img/karya/menu-bebekna-cover.webp" width="778" height="1100" loading="lazy" alt="Sampul menu Bebekna berwarna oranye"></a>
-            <figcaption><b>Bebekna</b>, sampul</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/menu-bebekna-bebek.webp"><img src="assets/img/karya/menu-bebekna-bebek.webp" width="778" height="1100" loading="lazy" alt="Halaman menu varian bebek dengan empat foto hidangan"></a>
-            <figcaption><b>Bebekna</b>, halaman varian bebek</figcaption>
-          </figure>
-        </div>
-      </article>
+        <!-- One Sticx -->
+        <article class="proyek" aria-labelledby="p-onesticx">
+          <div class="proyek-teks">
+            <h4 id="p-onesticx">One Sticx Billiard, Anniversary 1st</h4>
+            <p>Tempat biliar di Lhokseumawe yang merayakan ulang tahun pertamanya dengan turnamen internal pada 12–13 Desember 2026. Saya membuat backdrop, sertifikat untuk empat tingkat penghargaan, dan pratinjau plakat runner up berbentuk angka 1. Untuk turnamen seri pertama pada Agustus, saya membuat empat plakat akrilik ungu.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Untuk</dt><dd>One Sticx Billiard Lhokseumawe</dd>
+              <dt>Waktu</dt><dd>Agustus dan Desember 2026</dd>
+              <dt>Dikerjakan</dt><dd>Backdrop, sertifikat, plakat akrilik</dd>
+            </dl>
+            <ul class="lampiran">
+              <li><a class="video-tautan" href="https://www.instagram.com/p/DgF4ioZTI9Y/" data-ig="DgF4ioZTI9Y">Video acara</a></li>
+              <li><a class="ke-3d" href="#plakat-onesticx">Putar plakatnya dalam 3D</a></li>
+            </ul>
+          </div>
+          <div class="proyek-gambar">
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/onesticx-backdrop.webp"><img src="assets/img/karya/onesticx-backdrop.webp" width="1600" height="1420" loading="lazy" alt="Backdrop ungu Anniversary 1st One Sticx Billiard dengan nomor reservasi"></a>
+              <figcaption><b>Backdrop</b>, 330 × 293 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/onesticx-plakat-runnerup.webp"><img src="assets/img/karya/onesticx-plakat-runnerup.webp" width="1028" height="1400" loading="lazy" alt="Pratinjau plakat akrilik bening berbentuk angka 1 bertuliskan Runner Up Home Tourney"></a>
+              <figcaption><b>Pratinjau plakat</b> runner up</figcaption>
+            </figure>
+            <figure class="k3 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/onesticx-sertifikat-champion.webp"><img src="assets/img/karya/onesticx-sertifikat-champion.webp" width="1400" height="990" loading="lazy" alt="Sertifikat hitam ungu penghargaan Champion One Sticx Billiard"></a>
+              <figcaption><b>Sertifikat Champion</b>, A3</figcaption>
+            </figure>
+            <figure class="k3 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/onesticx-sertifikat-runnerup.webp"><img src="assets/img/karya/onesticx-sertifikat-runnerup.webp" width="1400" height="990" loading="lazy" alt="Sertifikat hitam ungu penghargaan Runner-Up One Sticx Billiard"></a>
+              <figcaption><b>Sertifikat Runner-Up</b>, A3</figcaption>
+            </figure>
+            <figure class="k3 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/onesticx-sertifikat-semifinalist.webp"><img src="assets/img/karya/onesticx-sertifikat-semifinalist.webp" width="1400" height="990" loading="lazy" alt="Sertifikat hitam ungu penghargaan Semifinalist One Sticx Billiard"></a>
+              <figcaption><b>Sertifikat Semifinalist</b>, A3</figcaption>
+            </figure>
+            <figure class="k3 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/onesticx-sertifikat-top8.webp"><img src="assets/img/karya/onesticx-sertifikat-top8.webp" width="1400" height="990" loading="lazy" alt="Sertifikat hitam ungu penghargaan Top 8 One Sticx Billiard"></a>
+              <figcaption><b>Sertifikat Top 8</b>, A3</figcaption>
+            </figure>
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/onesticx-plakat-set.webp"><img src="assets/img/karya/onesticx-plakat-set.webp" width="2000" height="672" loading="lazy" alt="Empat plakat akrilik ungu One Sticx Billiard Home Tournament seri 1 dari champion sampai peringkat empat"></a>
+              <figcaption><b>Plakat Home Tournament seri 1</b>, tinggi 16–20 cm</figcaption>
+            </figure>
+          </div>
+        </article>
 
-      <!-- Label kemasan -->
-      <article class="proyek" aria-labelledby="p-label">
-        <div class="proyek-teks">
-          <h3 id="p-label">Label dan stiker kemasan</h3>
-          <p>Label untuk produk lokal: kopi Gayo dari Rangkang Coffee dengan dua varian proses, camilan Berky Food, dan kolaborasi Lumoa dengan festival musik Melofest untuk stiker dan kaleng minuman.</p>
-          <dl class="data">
-            <dt>Di</dt><dd>Afizan Printing</dd>
-            <dt>Waktu</dt><dd>2025–2026</dd>
-            <dt>Dikerjakan</dt><dd>Label kemasan, stiker potong</dd>
-          </dl>
-        </div>
-        <div class="proyek-gambar">
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/label-rangkang-washed.webp"><img src="assets/img/karya/label-rangkang-washed.webp" width="843" height="1000" loading="lazy" alt="Label hitam Rangkang Coffee varian full washed"></a>
-            <figcaption><b>Rangkang Coffee</b>, full washed</figcaption>
-          </figure>
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/label-rangkang-natural.webp"><img src="assets/img/karya/label-rangkang-natural.webp" width="843" height="1000" loading="lazy" alt="Label hitam Rangkang Coffee varian natural"></a>
-            <figcaption><b>Rangkang Coffee</b>, natural</figcaption>
-          </figure>
-          <figure class="k2">
-            <a class="perbesar potong" href="assets/img/karya/label-oripotato.webp"><img src="assets/img/karya/label-oripotato.webp" width="1000" height="1000" loading="lazy" alt="Label bundar Ori Potato dari Berky Food"></a>
-            <figcaption><b>Berky Food</b>, Ori Potato</figcaption>
-          </figure>
-          <figure class="k2">
-            <a class="perbesar potong" href="assets/img/karya/label-lumoa.webp"><img src="assets/img/karya/label-lumoa.webp" width="1000" height="1000" loading="lazy" alt="Stiker potong Lumoa x Melofest bergambar astronaut"></a>
-            <figcaption><b>Lumoa x Melofest</b>, stiker 7 × 9 cm</figcaption>
-          </figure>
-          <figure class="k4 bawah">
-            <a class="perbesar potong" href="assets/img/karya/label-lumoa-kaleng.webp"><img src="assets/img/karya/label-lumoa-kaleng.webp" width="1600" height="534" loading="lazy" alt="Bentangan label kaleng hitam Lumoa x Melofest"></a>
-            <figcaption><b>Lumoa x Melofest</b>, label kaleng</figcaption>
-          </figure>
-        </div>
-      </article>
+        <!-- Tenis -->
+        <article class="proyek" aria-labelledby="p-tenis">
+          <div class="proyek-teks">
+            <h4 id="p-tenis">Top Four Elite Tennis, Wali Kota Cup Lhokseumawe 2025</h4>
+            <p>Turnamen tenis lapangan pada 3–5 Oktober 2025. Satu logo turnamen dipakai di semua kebutuhan acara: photobooth 2,5 meter, spanduk sponsor, papan juara untuk 20 kategori, stiker medali, sampai 300 stiker nasi untuk konsumsi.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Waktu</dt><dd>Oktober 2025</dd>
+              <dt>Dikerjakan</dt><dd>Logo acara, photobooth, spanduk, papan juara, stiker</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure class="k4 b2">
+              <a class="perbesar potong" href="assets/img/skala/photobooth-tenis.webp"><img src="assets/img/skala/photobooth-tenis.webp" width="1800" height="1800" loading="lazy" alt="Photobooth kuning bertekstur dengan logo Top Four Elite Tennis"></a>
+              <figcaption><b>Photobooth</b>, 250 × 250 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/tenis-juara-stiker.webp"><img src="assets/img/karya/tenis-juara-stiker.webp" width="900" height="900" loading="lazy" alt="Stiker hijau 1st Winner Men's Doubles Open"></a>
+              <figcaption><b>Stiker juara</b>, 1 dari 20 kategori</figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/skala/stiker-medali.webp"><img src="assets/img/skala/stiker-medali.webp" width="600" height="600" loading="lazy" alt="Stiker emas bagian belakang medali"></a>
+              <figcaption><b>Stiker medali</b>, Ø 4,3 cm</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/tenis-papan-juara.webp"><img src="assets/img/karya/tenis-papan-juara.webp" width="1600" height="1067" loading="lazy" alt="Papan hadiah juara pertama Men's Doubles Open Rp4.000.000"></a>
+              <figcaption><b>Papan juara</b> untuk penyerahan hadiah</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/tenis-sponsor.webp"><img src="assets/img/karya/tenis-sponsor.webp" width="1600" height="1067" loading="lazy" alt="Spanduk hijau daftar logo sponsor turnamen"></a>
+              <figcaption><b>Spanduk sponsor</b>, 300 × 200 cm</figcaption>
+            </figure>
+          </div>
+        </article>
 
-      <!-- Developer Dadakan -->
-      <article class="proyek" aria-labelledby="p-dd">
-        <div class="proyek-teks">
-          <h3 id="p-dd">Developer Dadakan</h3>
-          <p>Tim jasa pembuatan aplikasi web dan mobile untuk mahasiswa, UMKM, dan instansi. Saya merancang logonya, seri konten Instagram, polo tim, serta gambar untuk memperkenalkan aplikasi yang mereka buat.</p>
-          <dl class="data">
-            <dt>Untuk</dt><dd>Developer Dadakan</dd>
-            <dt>Waktu</dt><dd>2024–2025</dd>
-            <dt>Dikerjakan</dt><dd>Logo, konten media sosial, merchandise, tampilan aplikasi</dd>
-          </dl>
-        </div>
-        <div class="proyek-gambar">
-          <figure class="k4">
-            <a class="perbesar potong" href="assets/img/karya/dd-logo.webp"><img src="assets/img/karya/dd-logo.webp" width="1400" height="814" loading="lazy" alt="Logo Developer Dadakan: huruf d biru tua dengan kotak merah muda"></a>
-            <figcaption><b>Logo</b></figcaption>
-          </figure>
-          <figure class="k2">
-            <a class="perbesar potong" href="assets/img/karya/dd-polo.webp"><img src="assets/img/karya/dd-polo.webp" width="960" height="1200" loading="lazy" alt="Mockup polo biru tua Developer Dadakan"></a>
-            <figcaption><b>Polo tim</b></figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/dd-ig-1.webp"><img src="assets/img/karya/dd-ig-1.webp" width="720" height="900" loading="lazy" alt="Unggahan Instagram: Butuh bantuan proyek IT? Santai, ada kami!"></a>
-            <figcaption><b>Instagram</b>, unggahan 1 dari 5</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/dd-ig-2.webp"><img src="assets/img/karya/dd-ig-2.webp" width="720" height="900" loading="lazy" alt="Unggahan Instagram: Capek ngoding sendirian?"></a>
-            <figcaption><b>Instagram</b>, unggahan 2 dari 5</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/dd-ig-3.webp"><img src="assets/img/karya/dd-ig-3.webp" width="720" height="900" loading="lazy" alt="Unggahan Instagram: Pakai teknologi keren"></a>
-            <figcaption><b>Instagram</b>, unggahan 3 dari 5</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/dd-ig-4.webp"><img src="assets/img/karya/dd-ig-4.webp" width="720" height="900" loading="lazy" alt="Unggahan Instagram: Kenapa kami?"></a>
-            <figcaption><b>Instagram</b>, unggahan 4 dari 5</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/dd-sirehat.webp"><img src="assets/img/karya/dd-sirehat.webp" width="1600" height="800" loading="lazy" alt="Tampilan aplikasi layanan puskesmas Sirehat Cerdas"></a>
-            <figcaption><b>Sirehat Cerdas</b>, aplikasi layanan puskesmas</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/dd-vakum.webp"><img src="assets/img/karya/dd-vakum.webp" width="1600" height="800" loading="lazy" alt="Tampilan aplikasi pengendali penyedot debu Vakum"></a>
-            <figcaption><b>Vakum</b>, aplikasi penyedot debu berbasis IoT</figcaption>
-          </figure>
-        </div>
-      </article>
+        <!-- UIN -->
+        <article class="proyek" aria-labelledby="p-uin">
+          <div class="proyek-teks">
+            <h4 id="p-uin">UIN Sultanah Nahrasiyah Lhokseumawe</h4>
+            <p>Materi sepanjang 2026. Untuk LPPM: pelepasan mahasiswa KPM internasional ke Pulau Penang, Malaysia, spanduk posko, kartu peserta, dan festival lomba yang diadakan mahasiswa KPM di desa. Untuk kampus: brosur penerimaan mahasiswa baru Fakultas Ushuluddin, Adab, dan Dakwah, X-banner layanan digital UIN ONE, papan ucapan wisuda, backdrop bedah buku, dan plakat untuk pemateri seminar.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Untuk</dt><dd>UIN Sultanah Nahrasiyah Lhokseumawe dan LPPM-nya</dd>
+              <dt>Waktu</dt><dd>2026</dd>
+              <dt>Dikerjakan</dt><dd>Pamflet, spanduk, X-banner, brosur lipat, kartu peserta, papan ucapan, backdrop, plakat</dd>
+            </dl>
+            <ul class="lampiran">
+              <li><a class="ke-3d" href="#plakat-uin-hypno">Putar plakatnya dalam 3D</a></li>
+            </ul>
+          </div>
+          <div class="proyek-gambar">
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/uin-kpm-sendoff.webp"><img src="assets/img/karya/uin-kpm-sendoff.webp" width="1969" height="492" loading="lazy" alt="Pamflet Send-Off Ceremony for Students, KPM Internasional UIN Sultanah Nahrasiyah, dengan menara kembar dan bendera Malaysia"></a>
+              <figcaption><b>Pamflet pelepasan KPM internasional</b>, 400 × 100 cm</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/uin-kpm-penang.webp"><img src="assets/img/karya/uin-kpm-penang.webp" width="1600" height="800" loading="lazy" alt="Pamflet KPM Internasional di Sekolah Menengah Agama Maahad As Syakhsiyah, Pulau Penang, Malaysia"></a>
+              <figcaption><b>Pamflet KPM di Pulau Penang</b>, 200 × 100 cm</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/uin-kpm-posko.webp"><img src="assets/img/karya/uin-kpm-posko.webp" width="1600" height="1000" loading="lazy" alt="Spanduk Posko Mahasiswa KPM dengan kolom nama gampong, kecamatan, dan kabupaten"></a>
+              <figcaption><b>Spanduk posko KPM</b>, 160 × 100 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/uin-kpm-xbanner.webp"><img src="assets/img/karya/uin-kpm-xbanner.webp" width="600" height="1600" loading="lazy" alt="X-banner program KPM UIN Sultanah Nahrasiyah dengan foto kegiatan di Thailand dan Malaysia"></a>
+              <figcaption><b>X-banner KPM</b>, 60 × 160 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/uin-fuad-xbanner.webp"><img src="assets/img/karya/uin-fuad-xbanner.webp" width="600" height="1600" loading="lazy" alt="X-banner hijau Ayo Kuliah di FUAD dengan daftar program studi"></a>
+              <figcaption><b>X-banner FUAD</b>, 60 × 160 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/uin-one-xbanner.webp"><img src="assets/img/karya/uin-one-xbanner.webp" width="600" height="1600" loading="lazy" alt="X-banner Akses Layanan Lebih Mudah melalui UIN ONE dengan tampilan aplikasi di ponsel"></a>
+              <figcaption><b>X-banner UIN ONE</b>, 60 × 160 cm</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/uin-fuad-brosur-luar.webp"><img src="assets/img/karya/uin-fuad-brosur-luar.webp" width="1600" height="1132" loading="lazy" alt="Sisi luar brosur lipat tiga penerimaan mahasiswa baru UIN Sultanah Nahrasiyah tahun akademik 2027–2028"></a>
+              <figcaption><b>Brosur FUAD</b>, sisi luar, A4 lipat tiga</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/uin-fuad-brosur-dalam.webp"><img src="assets/img/karya/uin-fuad-brosur-dalam.webp" width="1600" height="1132" loading="lazy" alt="Sisi dalam brosur berisi jalur pendaftaran dan program studi Fakultas Ushuluddin, Adab, dan Dakwah"></a>
+              <figcaption><b>Brosur FUAD</b>, sisi dalam</figcaption>
+            </figure>
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/uin-tingkeum.webp"><img src="assets/img/karya/uin-tingkeum.webp" width="2000" height="1094" loading="lazy" alt="Pamflet biru Tingkeum Meusyehu Fair, perlombaan antar tiga balai pengajian dengan ikon cabang lomba"></a>
+              <figcaption><b>Tingkeum Meusyehu Fair</b>, lomba balai pengajian oleh mahasiswa KPM</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/uin-kpm-idcard-reguler.webp"><img src="assets/img/karya/uin-kpm-idcard-reguler.webp" width="746" height="1200" loading="lazy" alt="Kartu peserta KPM 2026 program reguler dengan bingkai foto dan kolom nama, NIM, dan desa"></a>
+              <figcaption><b>Kartu peserta KPM</b></figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/uin-wisuda-rektor.webp"><img src="assets/img/karya/uin-wisuda-rektor.webp" width="1600" height="800" loading="lazy" alt="Papan ucapan Selamat dan Sukses Wisuda Sarjana dan Magister dari Rektor UIN Sultanah Nahrasiyah"></a>
+              <figcaption><b>Papan ucapan wisuda</b> dari rektor, 400 × 200 cm</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/uin-wisuda-warek.webp"><img src="assets/img/karya/uin-wisuda-warek.webp" width="1600" height="800" loading="lazy" alt="Papan ucapan wisuda dari Wakil Rektor Bidang Akademik dan Kelembagaan"></a>
+              <figcaption><b>Papan ucapan wisuda</b> dari wakil rektor, 400 × 200 cm</figcaption>
+            </figure>
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/uin-bedah-buku.webp"><img src="assets/img/karya/uin-bedah-buku.webp" width="2000" height="848" loading="lazy" alt="Backdrop Bedah Buku Antropologi Hukum dengan sampul buku dan para narasumber"></a>
+              <figcaption><b>Backdrop bedah buku</b>, 330 × 140 cm</figcaption>
+            </figure>
+          </div>
+        </article>
 
-      <!-- GTE Smart ID Card -->
-      <article class="proyek" aria-labelledby="p-gte">
-        <div class="proyek-teks">
-          <h3 id="p-gte">Smart ID Card Presensi Digital</h3>
-          <p>Kartu pelajar yang tersambung ke sistem presensi digital sekolah, produk PT Garuda Tri Eka. Saya mengerjakan materi pemasarannya: flyer, proposal kemitraan, lembar paket, dan mockup kartu. Saya juga menata buku panduan untuk aplikasi Penerimaan Santri Baru dan Ujian Online.</p>
-          <dl class="data">
-            <dt>Di</dt><dd>PT Garuda Tri Eka</dd>
-            <dt>Waktu</dt><dd>2022</dd>
-            <dt>Dikerjakan</dt><dd>Flyer, proposal, lembar paket, buku panduan</dd>
-          </dl>
-        </div>
-        <div class="proyek-gambar">
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-mockup-brosur.webp"><img src="assets/img/karya/gte-mockup-brosur.webp" width="1400" height="1050" loading="lazy" alt="Mockup brosur lipat Smart ID Card"></a>
-            <figcaption><b>Brosur lipat</b></figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-mockup-idcard.webp"><img src="assets/img/karya/gte-mockup-idcard.webp" width="1400" height="1050" loading="lazy" alt="Mockup dua kartu pelajar biru dengan tali"></a>
-            <figcaption><b>Kartu pelajar</b></figcaption>
-          </figure>
-          <figure class="k2">
-            <a class="perbesar potong" href="assets/img/karya/gte-flyer.webp"><img src="assets/img/karya/gte-flyer.webp" width="1000" height="1000" loading="lazy" alt="Flyer ungu Smart ID Card Presensi Digital"></a>
-            <figcaption><b>Flyer</b></figcaption>
-          </figure>
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-proposal.webp"><img src="assets/img/karya/gte-proposal.webp" width="707" height="1000" loading="lazy" alt="Sampul proposal Hybrid Smart ID Card Presensi Digital"></a>
-            <figcaption><b>Sampul proposal</b></figcaption>
-          </figure>
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-paket.webp"><img src="assets/img/karya/gte-paket.webp" width="707" height="1000" loading="lazy" alt="Lembar Paket HPD-01 dengan daftar fitur dan layanan"></a>
-            <figcaption><b>Lembar paket</b> HPD-01</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-buku-1.webp"><img src="assets/img/karya/gte-buku-1.webp" width="1200" height="900" loading="lazy" alt="Mockup buku panduan aplikasi terbuka"></a>
-            <figcaption><b>Buku panduan</b> aplikasi</figcaption>
-          </figure>
-          <figure class="k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-buku-2.webp"><img src="assets/img/karya/gte-buku-2.webp" width="1200" height="900" loading="lazy" alt="Mockup sampul buku Pengantar Pembelajaran Informatika"></a>
-            <figcaption><b>Sampul buku</b> Pengantar Pembelajaran Informatika</figcaption>
-          </figure>
-        </div>
-      </article>
+        <!-- PAG -->
+        <article class="proyek" aria-labelledby="p-pag">
+          <div class="proyek-teks">
+            <h4 id="p-pag">ONE Pertamina Day, PT Perta Arun Gas</h4>
+            <p>Sosialisasi Program Budaya dan Ceremony Reward and Consequence di PT Perta Arun Gas, anak usaha Pertamina di Lhokseumawe. Panggungnya terdiri dari lima bidang: backdrop utama, panel infografis, panel empat pilar, dan dua panel reward. Saya juga membuat sertifikat untuk tiap program dan pin logo program. Untuk program Pertamina Energi Negeri 2026, saya membuat plakat apresiasi dari akrilik.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Untuk</dt><dd>PT Perta Arun Gas</dd>
+              <dt>Waktu</dt><dd>Juli 2026</dd>
+              <dt>Dikerjakan</dt><dd>Backdrop panggung, panel samping, sertifikat, pin, plakat</dd>
+            </dl>
+            <ul class="lampiran">
+              <li><a class="ke-skala" href="#skala" data-adegan="pag">Lihat panggungnya dalam ukuran sebenarnya</a></li>
+              <li><a class="ke-3d" href="#plakat-pertamina">Putar plakatnya dalam 3D</a></li>
+            </ul>
+          </div>
+          <div class="proyek-gambar">
+            <figure>
+              <a class="perbesar potong" href="assets/img/skala/pag-utama.webp"><img src="assets/img/skala/pag-utama.webp" width="1417" height="902" loading="lazy" alt="Backdrop ONE Pertamina Day, Sosialisasi Program Budaya dan Ceremony Reward and Consequence, dengan foto kilang dan kapal LNG"></a>
+              <figcaption><b>Backdrop utama</b>, 400 × 255 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/skala/pag-infografis.webp"><img src="assets/img/skala/pag-infografis.webp" width="812" height="1600" loading="lazy" alt="Panel infografis Program Budaya PAG 2026 berisi program One Serve, One Look, One Vision Zero, dan One Kolab"></a>
+              <figcaption><b>Panel infografis</b>, 124 × 244 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/skala/pag-4pilar.webp"><img src="assets/img/skala/pag-4pilar.webp" width="812" height="1600" loading="lazy" alt="Panel Program Budaya ONE 2026 dengan empat kolom pilar berwarna"></a>
+              <figcaption><b>Panel empat pilar</b>, 124 × 244 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/skala/pag-reward-kanan.webp"><img src="assets/img/skala/pag-reward-kanan.webp" width="800" height="1600" loading="lazy" alt="Panel Reward, Apresiasi untuk Kinerja Terbaik, dengan piala emas berlatar kilang LNG"></a>
+              <figcaption><b>Panel reward</b>, 100 × 200 cm</figcaption>
+            </figure>
+            <figure class="k3 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/pag-sertifikat-kompas.webp"><img src="assets/img/karya/pag-sertifikat-kompas.webp" width="1400" height="990" loading="lazy" alt="Sertifikat penghargaan Juara 1 program One Serve, KOMPAS"></a>
+              <figcaption><b>Sertifikat</b> program One Serve</figcaption>
+            </figure>
+            <figure class="k3 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/pag-sertifikat-onelook.webp"><img src="assets/img/karya/pag-sertifikat-onelook.webp" width="1400" height="990" loading="lazy" alt="Sertifikat penghargaan Juara 1 program One Look"></a>
+              <figcaption><b>Sertifikat</b> program One Look</figcaption>
+            </figure>
+            <figure class="k3 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/pag-sertifikat-gensafe.webp"><img src="assets/img/karya/pag-sertifikat-gensafe.webp" width="1400" height="934" loading="lazy" alt="Sertifikat penghargaan Juara 1 program One Vision Zero, Gen Safe"></a>
+              <figcaption><b>Sertifikat</b> program One Vision Zero</figcaption>
+            </figure>
+            <figure class="k3 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/pag-sertifikat-sprint.webp"><img src="assets/img/karya/pag-sertifikat-sprint.webp" width="1400" height="934" loading="lazy" alt="Sertifikat penghargaan Juara 1 program One Kolab, Sprint"></a>
+              <figcaption><b>Sertifikat</b> program One Kolab</figcaption>
+            </figure>
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/pag-pin.webp"><img src="assets/img/karya/pag-pin.webp" width="1600" height="520" loading="lazy" alt="Empat logo program untuk pin: One Look, One Vision Zero, One Serve, dan One Kolab"></a>
+              <figcaption><b>Pin</b> empat program budaya</figcaption>
+            </figure>
+          </div>
+        </article>
 
-      <!-- GTE konten -->
-      <article class="proyek" aria-labelledby="p-gte-konten">
-        <div class="proyek-teks">
-          <h3 id="p-gte-konten">Konten media sosial dan kelas belajar</h3>
-          <p>Ucapan hari besar untuk akun PT Garuda Tri Eka, ditambah poster untuk kelas belajar yang mereka adakan di Lhokseumawe, salah satunya workshop desain grafis untuk pemula.</p>
-          <dl class="data">
-            <dt>Di</dt><dd>PT Garuda Tri Eka</dd>
-            <dt>Waktu</dt><dd>2022</dd>
-            <dt>Dikerjakan</dt><dd>Unggahan Instagram, poster acara</dd>
-          </dl>
-        </div>
-        <div class="proyek-gambar">
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-dirgahayu.webp"><img src="assets/img/karya/gte-dirgahayu.webp" width="900" height="900" loading="lazy" alt="Ucapan Dirgahayu Indonesia ke-77 merah putih"></a>
-            <figcaption><b>HUT RI ke-77</b></figcaption>
-          </figure>
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-hariguru.webp"><img src="assets/img/karya/gte-hariguru.webp" width="900" height="900" loading="lazy" alt="Ucapan Hari Guru Nasional dengan ilustrasi buku dan alat tulis"></a>
-            <figcaption><b>Hari Guru Nasional</b></figcaption>
-          </figure>
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-iduladha.webp"><img src="assets/img/karya/gte-iduladha.webp" width="900" height="900" loading="lazy" alt="Ucapan Idul Adha 1443 H biru malam"></a>
-            <figcaption><b>Idul Adha 1443 H</b></figcaption>
-          </figure>
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-workshop.webp"><img src="assets/img/karya/gte-workshop.webp" width="900" height="900" loading="lazy" alt="Poster Workshop Desain Grafis untuk Pemula"></a>
-            <figcaption><b>Workshop desain grafis</b></figcaption>
-          </figure>
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-youtuber.webp"><img src="assets/img/karya/gte-youtuber.webp" width="900" height="900" loading="lazy" alt="Poster kelas Cara Kilat Youtuber Menghasilkan Uang"></a>
-            <figcaption><b>Kelas YouTuber</b></figcaption>
-          </figure>
-          <figure class="k2 hp-k3">
-            <a class="perbesar potong" href="assets/img/karya/gte-liburan.webp"><img src="assets/img/karya/gte-liburan.webp" width="636" height="900" loading="lazy" alt="Poster Program Liburan Sekolah Generasi Open Minded"></a>
-            <figcaption><b>Program liburan sekolah</b></figcaption>
-          </figure>
-        </div>
-      </article>
+        <!-- RS Cut Meutia -->
+        <article class="proyek" aria-labelledby="p-rs">
+          <div class="proyek-teks">
+            <h4 id="p-rs">Leaflet diet, RSUD Cut Meutia Aceh Utara</h4>
+            <p>Tiga leaflet lipat tiga untuk Instalasi Gizi: diet rendah protein, diet gagal ginjal kronik dengan hemodialisis, dan tanpa hemodialisis. Isinya padat, jadi saya membaginya per panel: tujuan diet, bahan yang dianjurkan dan dibatasi, contoh menu sehari, sampai kolom isian untuk ahli gizi. Ditambah stiker informasi layanan BPJS Kesehatan di rumah sakit.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Untuk</dt><dd>RSUD Cut Meutia Aceh Utara</dd>
+              <dt>Waktu</dt><dd>2026</dd>
+              <dt>Dikerjakan</dt><dd>Leaflet lipat tiga, stiker informasi</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/rs-brosur-hd.webp"><img src="assets/img/karya/rs-brosur-hd.webp" width="1400" height="990" loading="lazy" alt="Sisi luar leaflet biru Diet Penyakit Ginjal Kronik dengan Hemodialisis"></a>
+              <figcaption><b>Diet ginjal kronik dengan hemodialisis</b>, sisi luar</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/rs-brosur-hd-dalam.webp"><img src="assets/img/karya/rs-brosur-hd-dalam.webp" width="1400" height="990" loading="lazy" alt="Sisi dalam leaflet biru berisi nilai gizi, tujuan diet, dan bahan makanan yang dianjurkan"></a>
+              <figcaption><b>Diet ginjal kronik dengan hemodialisis</b>, sisi dalam</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/rs-brosur-nonhd.webp"><img src="assets/img/karya/rs-brosur-nonhd.webp" width="1400" height="990" loading="lazy" alt="Sisi luar leaflet cokelat Diet Penyakit Gagal Ginjal Kronik Non Hemodialisis"></a>
+              <figcaption><b>Diet gagal ginjal kronik tanpa hemodialisis</b>, sisi luar</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/rs-brosur-nonhd-dalam.webp"><img src="assets/img/karya/rs-brosur-nonhd-dalam.webp" width="1400" height="990" loading="lazy" alt="Sisi dalam leaflet cokelat berisi tujuan diet, rekomendasi asupan, dan pembagian makanan sehari"></a>
+              <figcaption><b>Diet gagal ginjal kronik tanpa hemodialisis</b>, sisi dalam</figcaption>
+            </figure>
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/rs-brosur-protein.webp"><img src="assets/img/karya/rs-brosur-protein.webp" width="1400" height="990" loading="lazy" alt="Sisi luar leaflet oranye Daftar Diit Rendah Protein dengan contoh menu sehari"></a>
+              <figcaption><b>Diet rendah protein</b>, sisi luar</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/rs-stiker-bpjs.webp"><img src="assets/img/karya/rs-stiker-bpjs.webp" width="1066" height="1600" loading="lazy" alt="Stiker biru informasi layanan BPJS Kesehatan di RSUD Cut Meutia dengan dua petugas"></a>
+              <figcaption><b>Stiker BPJS Kesehatan</b>, 40 × 60 cm</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Mandiri Utama Finance -->
+        <article class="proyek" aria-labelledby="p-mandiri">
+          <div class="proyek-teks">
+            <h4 id="p-mandiri">Perlengkapan kantor Mandiri Utama Finance</h4>
+            <p>Perlengkapan kantor cabang yang harus mengikuti standar merek dari kantor pusat. Saya menyiapkan file cetak kartu nomor antrian, label kotak antrian, papan penanda kasir, dan papan nama meja staf sesuai ukuran di lembar standarnya.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Untuk</dt><dd>Mandiri Utama Finance</dd>
+              <dt>Waktu</dt><dd>2026</dd>
+              <dt>Dikerjakan</dt><dd>Kartu antrian, label, papan penanda, papan nama</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/mandiri-nomor.webp"><img src="assets/img/karya/mandiri-nomor.webp" width="1600" height="730" loading="lazy" alt="Sepuluh kartu nomor antrian customer service 001 sampai 010 dengan garis biru, kuning, dan merah"></a>
+              <figcaption><b>Kartu nomor antrian</b> customer service</figcaption>
+            </figure>
+            <figure class="k2 b2">
+              <a class="perbesar potong" href="assets/img/karya/mandiri-papan-nama.webp"><img src="assets/img/karya/mandiri-papan-nama.webp" width="1128" height="1400" loading="lazy" alt="Tiga papan nama meja putih dengan sudut biru, kuning, dan merah untuk collateral staff, kasir, dan customer service"></a>
+              <figcaption><b>Papan nama meja</b>, 30 × 7 cm</figcaption>
+            </figure>
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/mandiri-label-kotak.webp"><img src="assets/img/karya/mandiri-label-kotak.webp" width="1600" height="500" loading="lazy" alt="Label berbingkai biru Silahkan Mengambil Nomor Antrian"></a>
+              <figcaption><b>Label kotak antrian</b>, 16 × 5 cm</figcaption>
+            </figure>
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/mandiri-kasir.webp"><img src="assets/img/karya/mandiri-kasir.webp" width="1400" height="700" loading="lazy" alt="Papan penanda bertuliskan KASIR biru dengan sudut biru, kuning, dan merah"></a>
+              <figcaption><b>Papan penanda kasir</b>, 30 × 15 cm</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Kuliner -->
+        <article class="proyek" aria-labelledby="p-kuliner">
+          <div class="proyek-teks">
+            <h4 id="p-kuliner">Up Burger dan kedai makanan lain</h4>
+            <p>Materi untuk kedai makanan dan minuman: menu meja, pamflet, dan X-banner Up Burger, stiker daftar menu Street Burger, pamflet mini booth Lapak Nyemilku, menu Matcha Kyoto, dan poster paket makan siang Stekko. Fotonya harus menggugah selera, harganya harus terbaca sekilas.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Waktu</dt><dd>2026</dd>
+              <dt>Dikerjakan</dt><dd>Menu, pamflet, X-banner, stiker menu, poster</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/upburger-menu-1.webp"><img src="assets/img/karya/upburger-menu-1.webp" width="1400" height="990" loading="lazy" alt="Menu meja Up Burger berisi lima varian burger dengan harga"></a>
+              <figcaption><b>Up Burger</b>, menu meja 1</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/upburger-menu-2.webp"><img src="assets/img/karya/upburger-menu-2.webp" width="1400" height="990" loading="lazy" alt="Menu meja Up Burger berisi Beefstir Fries dan dua varian rice bowl"></a>
+              <figcaption><b>Up Burger</b>, menu meja 2</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/upburger-pamflet.webp"><img src="assets/img/karya/upburger-pamflet.webp" width="712" height="1600" loading="lazy" alt="Pamflet tegak Up Burger berisi daftar burger, Beefstir Fries, dan rice bowl"></a>
+              <figcaption><b>Up Burger</b>, pamflet 40 × 90 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/upburger-xbanner.webp"><img src="assets/img/karya/upburger-xbanner.webp" width="600" height="1600" loading="lazy" alt="X-banner Up Burger dengan foto burger dan harga"></a>
+              <figcaption><b>Up Burger</b>, X-banner 60 × 160 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/lapak-nyemilku.webp"><img src="assets/img/karya/lapak-nyemilku.webp" width="622" height="1600" loading="lazy" alt="Pamflet krem mini booth Lapak Nyemilku dengan jam buka dan foto aneka kue"></a>
+              <figcaption><b>Lapak Nyemilku</b>, pamflet 70 × 180 cm</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/streetburger-besar.webp"><img src="assets/img/karya/streetburger-besar.webp" width="1028" height="1400" loading="lazy" alt="Stiker daftar menu hijau Street Burger berisi burger beef dan burger chicken crispy"></a>
+              <figcaption><b>Street Burger</b>, stiker menu 61 × 83 cm</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/streetburger-kecil.webp"><img src="assets/img/karya/streetburger-kecil.webp" width="1200" height="1042" loading="lazy" alt="Stiker daftar menu hijau Street Burger versi melebar"></a>
+              <figcaption><b>Street Burger</b>, stiker menu 61 × 53 cm</figcaption>
+            </figure>
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/matcha-kyoto.webp"><img src="assets/img/karya/matcha-kyoto.webp" width="1400" height="990" loading="lazy" alt="Menu Best Menu of Matcha Kyoto dengan foto gelas minuman matcha"></a>
+              <figcaption><b>Matcha Kyoto</b>, menu A4</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/stekko-paket.webp"><img src="assets/img/karya/stekko-paket.webp" width="990" height="1400" loading="lazy" alt="Poster cokelat Paket Makan Siang Stekko dengan foto rice bowl"></a>
+              <figcaption><b>Stekko</b>, poster A4</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Buku resep PKK -->
+        <article class="proyek" aria-labelledby="p-pkk">
+          <div class="proyek-teks">
+            <h4 id="p-pkk">Buku resep masakan, TP PKK Kecamatan Seunuddon</h4>
+            <p>Buku resep berbahan dasar tuna untuk Tim Penggerak PKK Kecamatan Seunuddon, Aceh Utara. Resepnya dikelompokkan menjadi menu keluarga, menu balita, dan kudapan. Tiap resep mendapat satu halaman foto dan bahan, lalu satu halaman cara memasak.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Untuk</dt><dd>TP PKK Kecamatan Seunuddon</dd>
+              <dt>Waktu</dt><dd>2026</dd>
+              <dt>Dikerjakan</dt><dd>Sampul dan tata letak isi</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/pkk-resep-sampul.webp"><img src="assets/img/karya/pkk-resep-sampul.webp" width="986" height="1400" loading="lazy" alt="Sampul oranye Buku Resep Masakan TP PKK Kecamatan Seunuddon dengan foto hidangan"></a>
+              <figcaption><b>Sampul</b></figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/pkk-resep-tuna.webp"><img src="assets/img/karya/pkk-resep-tuna.webp" width="986" height="1400" loading="lazy" alt="Halaman resep Tuna Mozaik with Yellow Curry Sauce berisi daftar bahan"></a>
+              <figcaption><b>Halaman bahan</b>, menu keluarga</figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/pkk-resep-canai.webp"><img src="assets/img/karya/pkk-resep-canai.webp" width="986" height="1400" loading="lazy" alt="Halaman resep Canai Tuna Manggo Salsa dengan foto hidangan berlapis"></a>
+              <figcaption><b>Halaman bahan</b>, kudapan</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Spanduk toko -->
+        <article class="proyek" aria-labelledby="p-toko">
+          <div class="proyek-teks">
+            <h4 id="p-toko">Pamflet dan spanduk toko</h4>
+            <p>Pamflet nama dan spanduk untuk toko di Lhokseumawe. Karena dibaca dari seberang jalan, nama toko dan layanannya saya buat besar, sisanya secukupnya.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Waktu</dt><dd>2025–2026</dd>
+              <dt>Dikerjakan</dt><dd>Pamflet nama, spanduk</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure>
+              <a class="perbesar potong" href="assets/img/skala/spanduk-laundry.webp"><img src="assets/img/skala/spanduk-laundry.webp" width="2200" height="957" loading="lazy" alt="Pamflet biru Quick Laundry Coin dengan ikon layanan"></a>
+              <figcaption><b>Quick Laundry Coin</b>, pamflet 460 × 200 cm</figcaption>
+            </figure>
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/sm-mutiara.webp"><img src="assets/img/karya/sm-mutiara.webp" width="2000" height="300" loading="lazy" alt="Pamflet nama Toko Perabot SM Mutiara dengan ilustrasi perabot rumah"></a>
+              <figcaption><b>Toko Perabot SM Mutiara</b>, pamflet 400 × 60 cm</figcaption>
+            </figure>
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/eliza-phone.webp"><img src="assets/img/karya/eliza-phone.webp" width="2000" height="556" loading="lazy" alt="Spanduk ungu Eliza Phone Service, ganti kaca LCD dan repair glass, dengan deretan merek ponsel"></a>
+              <figcaption><b>Eliza Phone Service</b>, spanduk 360 × 100 cm</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Instansi dan sekolah -->
+        <article class="proyek" aria-labelledby="p-instansi">
+          <div class="proyek-teks">
+            <h4 id="p-instansi">Spanduk dan backdrop untuk instansi dan sekolah</h4>
+            <p>Pekerjaan harian di percetakan untuk kantor pemerintah, kampus, dan sekolah: spanduk acara, backdrop peringatan, papan ucapan, sampai papan visi misi. Tenggatnya biasanya pendek, sementara logo instansi, nama jabatan, dan tanggal harus tepat.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Untuk</dt><dd>Kantor Pertanahan Aceh Utara, Kementerian Pertanian, SMA Negeri 1 Lhokseumawe, MTsN 1 Kota Lhokseumawe, dan lainnya</dd>
+              <dt>Waktu</dt><dd>2026</dd>
+              <dt>Dikerjakan</dt><dd>Spanduk, backdrop, pamflet, papan ucapan</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/sekolah-hardikda.webp"><img src="assets/img/karya/sekolah-hardikda.webp" width="2000" height="1200" loading="lazy" alt="Backdrop merah Peringatan Hardikda Aceh ke-67, 2 September 2026"></a>
+              <figcaption><b>Backdrop Hardikda Aceh ke-67</b></figcaption>
+            </figure>
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/sekolah-hutri81.webp"><img src="assets/img/karya/sekolah-hutri81.webp" width="2000" height="364" loading="lazy" alt="Pamflet merah putih Dirgahayu Republik Indonesia ke-81 SMA Negeri 1 Lhokseumawe"></a>
+              <figcaption><b>Pamflet HUT ke-81 RI</b>, SMA Negeri 1 Lhokseumawe, 550 × 100 cm</figcaption>
+            </figure>
+            <figure class="k2 b2">
+              <a class="perbesar potong" href="assets/img/karya/sekolah-visimisi.webp"><img src="assets/img/karya/sekolah-visimisi.webp" width="858" height="1400" loading="lazy" alt="Papan oranye Visi dan Misi SMA Negeri 1 Lhokseumawe dengan delapan butir misi"></a>
+              <figcaption><b>Papan visi dan misi</b>, 150 × 245 cm</figcaption>
+            </figure>
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/bpn-pelantikan.webp"><img src="assets/img/karya/bpn-pelantikan.webp" width="1600" height="800" loading="lazy" alt="Spanduk hijau Pengambilan Sumpah dan Pelantikan Pejabat, Kantor Pertanahan Kabupaten Aceh Utara"></a>
+              <figcaption><b>Spanduk pelantikan pejabat</b>, Kantor Pertanahan Aceh Utara, 200 × 100 cm</figcaption>
+            </figure>
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/kementan-rakor.webp"><img src="assets/img/karya/kementan-rakor.webp" width="1800" height="600" loading="lazy" alt="Spanduk Rapat Koordinasi Program Strategis Kementerian Pertanian untuk penyuluh pertanian Aceh Utara"></a>
+              <figcaption><b>Spanduk rapat koordinasi</b>, Kementerian Pertanian, 300 × 100 cm</figcaption>
+            </figure>
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/sekolah-mop.webp"><img src="assets/img/karya/sekolah-mop.webp" width="2000" height="500" loading="lazy" alt="Spanduk krem Masa Orientasi Pramuka MTsN 1 Kota Lhokseumawe"></a>
+              <figcaption><b>Spanduk Masa Orientasi Pramuka</b>, MTsN 1 Kota Lhokseumawe, 400 × 100 cm</figcaption>
+            </figure>
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/sekolah-iht.webp"><img src="assets/img/karya/sekolah-iht.webp" width="1800" height="600" loading="lazy" alt="Spanduk In House Training Pembelajaran Menggunakan Digitalisasi, SMA Negeri 1 Lhokseumawe"></a>
+              <figcaption><b>Spanduk pelatihan guru</b>, SMA Negeri 1 Lhokseumawe, 300 × 100 cm</figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/akper-hoaks.webp"><img src="assets/img/karya/akper-hoaks.webp" width="1166" height="1400" loading="lazy" alt="Poster edukasi Hoax dan Ujaran Kebencian dengan foto mahasiswa Akper Kesdam Iskandar Muda"></a>
+              <figcaption><b>Poster edukasi hoaks</b>, 100 × 120 cm</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/pesantren-panggung-gembira.webp"><img src="assets/img/karya/pesantren-panggung-gembira.webp" width="1600" height="1066" loading="lazy" alt="Papan ucapan hijau tua Selamat dan Sukses Panggung Gembira Invictus Nexus Generation 630"></a>
+              <figcaption><b>Papan ucapan Panggung Gembira</b>, 300 × 200 cm</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/maba-manajemen.webp"><img src="assets/img/karya/maba-manajemen.webp" width="1600" height="1066" loading="lazy" alt="Backdrop hitam perpisahan Maba Manajemen 2022 dengan foto dan nama para wisudawan"></a>
+              <figcaption><b>Backdrop perpisahan wisudawan</b>, 300 × 200 cm</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Plakat -->
+        <article class="proyek proyek-plakat" id="plakat" aria-labelledby="p-plakat">
+          <div class="proyek-teks">
+            <h4 id="p-plakat">Plakat akrilik</h4>
+            <p>Plakat dicetak UV satu sisi di atas akrilik 5 mm, lalu dipotong laser mengikuti bentuk desainnya. Pilih plakatnya, lalu seret untuk memutar dan melihat ketebalannya.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Untuk</dt><dd>PT Perta Arun Gas, Pemerintah Kota Lhokseumawe, PLN, UIN Sultanah Nahrasiyah, dan beberapa usaha serta acara lokal</dd>
+              <dt>Waktu</dt><dd>2026</dd>
+              <dt>Dikerjakan</dt><dd>Desain plakat dan bentuk potongnya</dd>
+            </dl>
+          </div>
+          <div class="potong plakat-bingkai">
+            <div class="plakat-panggung">
+              <div class="plakat-model">
+                <img class="plakat-diam" src="assets/img/plakat/pertamina.webp" width="1000" height="734" alt="Plakat akrilik Pertamina Energi Negeri 2026 dengan ilustrasi pekerja Pertamina dan anak sekolah">
+              </div>
+              <p class="plakat-petunjuk" aria-hidden="true">Seret untuk memutar</p>
+            </div>
+          </div>
+
+          <ul class="plakat-daftar" aria-label="Pilih plakat">
+            <li>
+              <button type="button" class="plakat-pilih" id="plakat-pertamina" aria-pressed="true"
+                data-depan="assets/img/plakat/pertamina.webp" data-sisi="assets/img/plakat/pertamina-sisi.webp" data-tepi="assets/img/plakat/pertamina-tepi.webp" data-ukuran="14.3 10.5 0.5"
+                data-alas="14 2.8 5" data-alas-depan="assets/img/plakat/pertamina-alas.webp" data-alas-sisi="assets/img/plakat/pertamina-alas-sisi.webp">
+                <img src="assets/img/plakat/pertamina.webp" width="1000" height="734" loading="lazy" alt="">
+                <span><b>Pertamina Energi Negeri 2026</b>Plakat apresiasi, PT Perta Arun Gas. Akrilik 5 mm, 15 × 11 cm, di atas alas.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="plakat-pilih" id="plakat-walikota" aria-pressed="false"
+                data-depan="assets/img/plakat/walikota.webp" data-sisi="assets/img/plakat/walikota-sisi.webp" data-tepi="assets/img/plakat/walikota-tepi.webp" data-ukuran="12.9 15.7 0.5"
+                data-alas="13.3 2.8 6" data-alas-warna="#161616">
+                <img src="assets/img/plakat/walikota.webp" width="820" height="1000" loading="lazy" alt="">
+                <span><b>Cenderamata Wali Kota Lhokseumawe</b>Plakat perisai hitam berbingkai emas, Pemerintah Kota Lhokseumawe. 13 × 16 cm.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="plakat-pilih" id="plakat-pln-umkm" aria-pressed="false"
+                data-depan="assets/img/plakat/pln-umkm.webp" data-sisi="assets/img/plakat/pln-umkm-sisi.webp" data-tepi="assets/img/plakat/pln-umkm-tepi.webp" data-ukuran="15 19.9 0.5"
+                data-alas="14 1 6" data-alas-warna="#cfe3df">
+                <img src="assets/img/plakat/pln-umkm.webp" width="752" height="1000" loading="lazy" alt="">
+                <span><b>Kelas UMKM Rumah BUMN PLN</b>Plakat narasumber, kolaborasi PLN dan PT Pupuk Iskandar Muda. 15 × 20 cm.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="plakat-pilih" id="plakat-pln-soccer" aria-pressed="false"
+                data-depan="assets/img/plakat/pln-soccer.webp" data-sisi="assets/img/plakat/pln-soccer-sisi.webp" data-tepi="assets/img/plakat/pln-soccer-tepi.webp" data-ukuran="10 17 0.5"
+                data-alas="15 3 6" data-alas-depan="assets/img/plakat/pln-soccer-alas.webp" data-alas-sisi="assets/img/plakat/pln-soccer-alas-sisi.webp">
+                <img src="assets/img/plakat/pln-soccer.webp" width="588" height="1000" loading="lazy" alt="">
+                <span><b>Mini Soccer PLN UP3 Lhokseumawe</b>Plakat juara 1 dari satu set juara 1 sampai 3. Tinggi 20 cm dengan alas.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="plakat-pilih" id="plakat-uin-hypno" aria-pressed="false"
+                data-depan="assets/img/plakat/uin-hypno.webp" data-sisi="assets/img/plakat/uin-hypno-sisi.webp" data-tepi="assets/img/plakat/uin-hypno-tepi.webp" data-ukuran="12.5 20 0.5"
+                data-alas="14.2 2.4 6; 9.2 0.6 2.4" data-alas-warna="#c9cbce; #16295e">
+                <img src="assets/img/plakat/uin-hypno.webp" width="624" height="1000" loading="lazy" alt="">
+                <span><b>Workshop Hypnocounseling, UIN</b>Plakat pemateri, Prodi Bimbingan dan Konseling Islam. 12,5 × 20 cm.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="plakat-pilih" id="plakat-uin-ayat" aria-pressed="false"
+                data-depan="assets/img/plakat/uin-ayat.webp" data-sisi="assets/img/plakat/uin-ayat-sisi.webp" data-tepi="assets/img/plakat/uin-ayat-tepi.webp" data-ukuran="10.7 17.7 0.5"
+                data-alas="14.2 2.4 6; 9.2 0.6 2.4" data-alas-warna="#c9cbce; #16295e">
+                <img src="assets/img/plakat/uin-ayat.webp" width="608" height="1000" loading="lazy" alt="">
+                <span><b>Ketika Tangan Bertutur Ayat, UIN</b>Plakat pemateri seminar Mushaf Al-Qur'an Isyarat. 11 × 18 cm.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="plakat-pilih" id="plakat-onesticx" aria-pressed="false"
+                data-depan="assets/img/plakat/onesticx.webp" data-sisi="assets/img/plakat/onesticx-sisi.webp" data-tepi="assets/img/plakat/onesticx-tepi.webp" data-ukuran="11.8 20 0.5"
+                data-alas="13.3 0.6 6; 12 0.6 5" data-alas-warna="#1d1c24">
+                <img src="assets/img/plakat/onesticx.webp" width="588" height="1000" loading="lazy" alt="">
+                <span><b>One Sticx Home Tournament seri 1</b>Plakat champion, One Sticx Billiard. Tinggi 20 cm.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="plakat-pilih" id="plakat-crownine" aria-pressed="false"
+                data-depan="assets/img/plakat/crownine.webp" data-sisi="assets/img/plakat/crownine-sisi.webp" data-tepi="assets/img/plakat/crownine-tepi.webp" data-ukuran="15.7 16 0.5"
+                data-alas="13.3 0.6 6; 12 0.6 5" data-alas-warna="#1d1c24">
+                <img src="assets/img/plakat/crownine.webp" width="984" height="1000" loading="lazy" alt="">
+                <span><b>Crownine Fun Billiard Tournament</b>Plakat juara 1, Crownine Pool. Bundar 16 cm.</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="plakat-pilih" id="plakat-gga" aria-pressed="false"
+                data-depan="assets/img/plakat/gga.webp" data-sisi="assets/img/plakat/gga-sisi.webp" data-tepi="assets/img/plakat/gga-tepi.webp" data-ukuran="17.1 19.3 0.5"
+                data-alas="16 0.8 6" data-alas-warna="#2a1d17">
+                <img src="assets/img/plakat/gga.webp" width="888" height="1000" loading="lazy" alt="">
+                <span><b>Gendang Guro-Guro Aron</b>Plakat kenang-kenangan bermotif rumah adat Karo. 17 × 19 cm.</span>
+              </button>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Mie Sop Bacok -->
+        <article class="proyek" aria-labelledby="p-miesop">
+          <div class="proyek-teks">
+            <h4 id="p-miesop">Mie Sop Bacok Kampung Pase</h4>
+            <p>Tiga papan untuk satu warung: spanduk daftar menu lengkap dengan harga, pamflet nama memanjang di atas etalase, dan papan untuk cabang yang juga menjual seblak prasmanan.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Waktu</dt><dd>2026</dd>
+              <dt>Dikerjakan</dt><dd>Spanduk menu, pamflet nama, papan cabang</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/miesop-spanduk.webp"><img src="assets/img/karya/miesop-spanduk.webp" width="2000" height="1000" loading="lazy" alt="Spanduk menu Mie Sop Bacok Kampung Pase dengan kolom harga"></a>
+              <figcaption><b>Spanduk menu</b>, 400 × 200 cm</figcaption>
+            </figure>
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/miesop-pamplet.webp"><img src="assets/img/karya/miesop-pamplet.webp" width="2000" height="350" loading="lazy" alt="Pamflet nama Mie Sop Bacok berwarna merah dan kuning"></a>
+              <figcaption><b>Pamflet nama</b>, 400 × 70 cm</figcaption>
+            </figure>
+            <figure>
+              <a class="perbesar potong" href="assets/img/karya/miesop-papan.webp"><img src="assets/img/karya/miesop-papan.webp" width="2000" height="600" loading="lazy" alt="Papan Mie Sop Bacok Kampung dan Seblak Prasmanan"></a>
+              <figcaption><b>Papan cabang</b>, 200 × 60 cm</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Buku menu -->
+        <article class="proyek" aria-labelledby="p-menu">
+          <div class="proyek-teks">
+            <h4 id="p-menu">Buku menu Puncak Hils Resto dan Bebekna</h4>
+            <p>Dua buku menu ukuran A4 untuk dua rumah makan. Sampulnya memakai huruf skrip besar di atas latar api, lalu tiap halaman dalam memuat satu kategori dengan foto hidangan dan harga.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>CV. Afizan Printing &amp; Advertising</dd>
+              <dt>Waktu</dt><dd>September dan Desember 2025</dd>
+              <dt>Dikerjakan</dt><dd>Sampul dan halaman menu</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/menu-puncak-cover.webp"><img src="assets/img/karya/menu-puncak-cover.webp" width="778" height="1100" loading="lazy" alt="Sampul menu Puncak Hils Resto berlatar gelap"></a>
+              <figcaption><b>Puncak Hils</b>, sampul</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/menu-puncak-mieaceh.webp"><img src="assets/img/karya/menu-puncak-mieaceh.webp" width="778" height="1100" loading="lazy" alt="Halaman menu Mie Aceh dengan foto hidangan"></a>
+              <figcaption><b>Puncak Hils</b>, halaman Mie Aceh</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/menu-bebekna-cover.webp"><img src="assets/img/karya/menu-bebekna-cover.webp" width="778" height="1100" loading="lazy" alt="Sampul menu Bebekna berwarna oranye"></a>
+              <figcaption><b>Bebekna</b>, sampul</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/menu-bebekna-bebek.webp"><img src="assets/img/karya/menu-bebekna-bebek.webp" width="778" height="1100" loading="lazy" alt="Halaman menu varian bebek dengan empat foto hidangan"></a>
+              <figcaption><b>Bebekna</b>, halaman varian bebek</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========== 02 PT. Garuda Tri Eka ========== -->
+      <section class="bab" id="bab-gte" aria-labelledby="bab-gte-judul">
+        <p class="bab-pita" aria-hidden="true"><span><b>02</b>PT. Garuda Tri Eka</span></p>
+        <header class="bab-kepala">
+          <p class="bab-urut">02<span> / 03</span></p>
+          <h3 id="bab-gte-judul" class="bab-nama">PT. Garuda Tri Eka</h3>
+          <p class="bab-info">Desainer grafis, 2021–2023</p>
+          <p class="bab-ringkas">Perusahaan teknologi pendidikan. Saya mengerjakan materi pemasaran produk, buku panduan aplikasi, dan konten media sosial. Logo Ulon Coffee dan Kereta Beasiswa ada di bagian <a href="#logo">Logo</a>.</p>
+        </header>
+
+        <!-- GTE Smart ID Card -->
+        <article class="proyek" aria-labelledby="p-gte">
+          <div class="proyek-teks">
+            <h4 id="p-gte">Smart ID Card Presensi Digital</h4>
+            <p>Kartu pelajar yang tersambung ke sistem presensi digital sekolah, produk PT. Garuda Tri Eka. Saya mengerjakan materi pemasarannya: flyer, proposal kemitraan, lembar paket, dan mockup kartu. Saya juga menata buku panduan untuk aplikasi Penerimaan Santri Baru dan Ujian Online.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>PT. Garuda Tri Eka</dd>
+              <dt>Waktu</dt><dd>2022</dd>
+              <dt>Dikerjakan</dt><dd>Flyer, proposal, lembar paket, buku panduan</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-mockup-brosur.webp"><img src="assets/img/karya/gte-mockup-brosur.webp" width="1400" height="1050" loading="lazy" alt="Mockup brosur lipat Smart ID Card"></a>
+              <figcaption><b>Brosur lipat</b></figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-mockup-idcard.webp"><img src="assets/img/karya/gte-mockup-idcard.webp" width="1400" height="1050" loading="lazy" alt="Mockup dua kartu pelajar biru dengan tali"></a>
+              <figcaption><b>Kartu pelajar</b></figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/gte-flyer.webp"><img src="assets/img/karya/gte-flyer.webp" width="1000" height="1000" loading="lazy" alt="Flyer ungu Smart ID Card Presensi Digital"></a>
+              <figcaption><b>Flyer</b></figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-proposal.webp"><img src="assets/img/karya/gte-proposal.webp" width="707" height="1000" loading="lazy" alt="Sampul proposal Hybrid Smart ID Card Presensi Digital"></a>
+              <figcaption><b>Sampul proposal</b></figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-paket.webp"><img src="assets/img/karya/gte-paket.webp" width="707" height="1000" loading="lazy" alt="Lembar Paket HPD-01 dengan daftar fitur dan layanan"></a>
+              <figcaption><b>Lembar paket</b> HPD-01</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-buku-1.webp"><img src="assets/img/karya/gte-buku-1.webp" width="1200" height="900" loading="lazy" alt="Mockup buku panduan aplikasi terbuka"></a>
+              <figcaption><b>Buku panduan</b> aplikasi</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-buku-2.webp"><img src="assets/img/karya/gte-buku-2.webp" width="1200" height="900" loading="lazy" alt="Mockup sampul buku Pengantar Pembelajaran Informatika"></a>
+              <figcaption><b>Sampul buku</b> Pengantar Pembelajaran Informatika</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- GTE konten -->
+        <article class="proyek" aria-labelledby="p-gte-konten">
+          <div class="proyek-teks">
+            <h4 id="p-gte-konten">Konten media sosial dan kelas belajar</h4>
+            <p>Ucapan hari besar untuk akun PT. Garuda Tri Eka, ditambah poster untuk kelas belajar yang mereka adakan di Lhokseumawe, salah satunya workshop desain grafis untuk pemula.</p>
+            <dl class="data">
+              <dt>Di</dt><dd>PT. Garuda Tri Eka</dd>
+              <dt>Waktu</dt><dd>2022</dd>
+              <dt>Dikerjakan</dt><dd>Unggahan Instagram, poster acara</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-dirgahayu.webp"><img src="assets/img/karya/gte-dirgahayu.webp" width="900" height="900" loading="lazy" alt="Ucapan Dirgahayu Indonesia ke-77 merah putih"></a>
+              <figcaption><b>HUT RI ke-77</b></figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-hariguru.webp"><img src="assets/img/karya/gte-hariguru.webp" width="900" height="900" loading="lazy" alt="Ucapan Hari Guru Nasional dengan ilustrasi buku dan alat tulis"></a>
+              <figcaption><b>Hari Guru Nasional</b></figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-iduladha.webp"><img src="assets/img/karya/gte-iduladha.webp" width="900" height="900" loading="lazy" alt="Ucapan Idul Adha 1443 H biru malam"></a>
+              <figcaption><b>Idul Adha 1443 H</b></figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-workshop.webp"><img src="assets/img/karya/gte-workshop.webp" width="900" height="900" loading="lazy" alt="Poster Workshop Desain Grafis untuk Pemula"></a>
+              <figcaption><b>Workshop desain grafis</b></figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-youtuber.webp"><img src="assets/img/karya/gte-youtuber.webp" width="900" height="900" loading="lazy" alt="Poster kelas Cara Kilat Youtuber Menghasilkan Uang"></a>
+              <figcaption><b>Kelas YouTuber</b></figcaption>
+            </figure>
+            <figure class="k2 hp-k3">
+              <a class="perbesar potong" href="assets/img/karya/gte-liburan.webp"><img src="assets/img/karya/gte-liburan.webp" width="636" height="900" loading="lazy" alt="Poster Program Liburan Sekolah Generasi Open Minded"></a>
+              <figcaption><b>Program liburan sekolah</b></figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========== 03 Freelance ========== -->
+      <section class="bab" id="bab-lepas" aria-labelledby="bab-lepas-judul">
+        <p class="bab-pita" aria-hidden="true"><span><b>03</b>Freelance</span></p>
+        <header class="bab-kepala">
+          <p class="bab-urut">03<span> / 03</span></p>
+          <h3 id="bab-lepas-judul" class="bab-nama">Freelance</h3>
+          <p class="bab-info">Desainer grafis lepas, 2024–2025</p>
+          <p class="bab-ringkas">Pekerjaan lepas di luar kantor. Untuk Developer Dadakan saya mengerjakan identitas, konten, dan tampilan aplikasinya. Logo News to Gen Z dan Generasi Developer ada di bagian <a href="#logo">Logo</a>.</p>
+        </header>
+
+        <!-- Developer Dadakan -->
+        <article class="proyek" aria-labelledby="p-dd">
+          <div class="proyek-teks">
+            <h4 id="p-dd">Developer Dadakan</h4>
+            <p>Tim jasa pembuatan aplikasi web dan mobile untuk mahasiswa, UMKM, dan instansi. Saya merancang logonya, seri konten Instagram, polo tim, serta gambar untuk memperkenalkan aplikasi yang mereka buat.</p>
+            <dl class="data">
+              <dt>Untuk</dt><dd>Developer Dadakan</dd>
+              <dt>Waktu</dt><dd>2024–2025</dd>
+              <dt>Dikerjakan</dt><dd>Logo, konten media sosial, merchandise, tampilan aplikasi</dd>
+            </dl>
+          </div>
+          <div class="proyek-gambar">
+            <figure class="k4">
+              <a class="perbesar potong" href="assets/img/karya/dd-logo.webp"><img src="assets/img/karya/dd-logo.webp" width="1400" height="814" loading="lazy" alt="Logo Developer Dadakan: huruf d biru tua dengan kotak merah muda"></a>
+              <figcaption><b>Logo</b></figcaption>
+            </figure>
+            <figure class="k2">
+              <a class="perbesar potong" href="assets/img/karya/dd-polo.webp"><img src="assets/img/karya/dd-polo.webp" width="960" height="1200" loading="lazy" alt="Mockup polo biru tua Developer Dadakan"></a>
+              <figcaption><b>Polo tim</b></figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/dd-ig-1.webp"><img src="assets/img/karya/dd-ig-1.webp" width="720" height="900" loading="lazy" alt="Unggahan Instagram: Butuh bantuan proyek IT? Santai, ada kami!"></a>
+              <figcaption><b>Instagram</b>, unggahan 1 dari 5</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/dd-ig-2.webp"><img src="assets/img/karya/dd-ig-2.webp" width="720" height="900" loading="lazy" alt="Unggahan Instagram: Capek ngoding sendirian?"></a>
+              <figcaption><b>Instagram</b>, unggahan 2 dari 5</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/dd-ig-3.webp"><img src="assets/img/karya/dd-ig-3.webp" width="720" height="900" loading="lazy" alt="Unggahan Instagram: Pakai teknologi keren"></a>
+              <figcaption><b>Instagram</b>, unggahan 3 dari 5</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/dd-ig-4.webp"><img src="assets/img/karya/dd-ig-4.webp" width="720" height="900" loading="lazy" alt="Unggahan Instagram: Kenapa kami?"></a>
+              <figcaption><b>Instagram</b>, unggahan 4 dari 5</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/dd-sirehat.webp"><img src="assets/img/karya/dd-sirehat.webp" width="1600" height="800" loading="lazy" alt="Tampilan aplikasi layanan puskesmas Sirehat Cerdas"></a>
+              <figcaption><b>Sirehat Cerdas</b>, aplikasi layanan puskesmas</figcaption>
+            </figure>
+            <figure class="k3">
+              <a class="perbesar potong" href="assets/img/karya/dd-vakum.webp"><img src="assets/img/karya/dd-vakum.webp" width="1600" height="800" loading="lazy" alt="Tampilan aplikasi pengendali penyedot debu Vakum"></a>
+              <figcaption><b>Vakum</b>, aplikasi penyedot debu berbasis IoT</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
     </section>
 
     <!-- ================= Logo ================= -->
@@ -418,7 +966,7 @@
 
       <div class="lembar-logo">
         <figure>
-          <div class="panel"><img src="assets/img/logo/n2z.webp" width="1000" height="1000" loading="lazy" alt="Logo News to Gen Z: huruf N, O, N ungu yang saling mengait"></div>
+          <div class="panel"><img src="assets/img/logo/n2z.webp" width="777" height="190" loading="lazy" alt="Logo News to Gen Z: huruf N, O, N ungu yang saling mengait"></div>
           <figcaption><b>News to Gen Z</b>, portal berita. Lepas, 2025.</figcaption>
         </figure>
         <figure>
@@ -426,16 +974,16 @@
           <figcaption><b>Generasi Developer</b>, komunitas pengembang. 2025.</figcaption>
         </figure>
         <figure>
-          <div class="panel"><img src="assets/img/logo/dd.webp" width="1000" height="1000" loading="lazy" alt="Logo Developer Dadakan"></div>
+          <div class="panel"><img src="assets/img/logo/dd.webp" width="662" height="483" loading="lazy" alt="Logo Developer Dadakan"></div>
           <figcaption><b>Developer Dadakan</b>, jasa pembuatan aplikasi. 2024.</figcaption>
         </figure>
         <figure>
           <div class="panel ulon"><img src="assets/img/logo/ulon.webp" width="1000" height="1000" loading="lazy" alt="Logo Ulon Coffee putih di atas hijau tua"></div>
-          <figcaption><b>Ulon Coffee</b>, kedai kopi. Di PT Garuda Tri Eka, 2023.</figcaption>
+          <figcaption><b>Ulon Coffee</b>, kedai kopi. Di PT. Garuda Tri Eka, 2023.</figcaption>
         </figure>
         <figure>
-          <div class="panel"><img src="assets/img/logo/kereta-beasiswa.webp" width="1000" height="242" loading="lazy" alt="Logo Kereta Beasiswa dengan burung biru"></div>
-          <figcaption><b>Kereta Beasiswa</b>, program beasiswa. Di PT Garuda Tri Eka, 2022.</figcaption>
+          <div class="panel"><img src="assets/img/logo/kereta-beasiswa.webp" width="926" height="233" loading="lazy" alt="Logo Kereta Beasiswa dengan burung biru"></div>
+          <figcaption><b>Kereta Beasiswa</b>, program beasiswa. Di PT. Garuda Tri Eka, 2022.</figcaption>
         </figure>
         <figure>
           <div class="panel biru"><img src="assets/img/logo/sss.webp" width="1000" height="379" loading="lazy" alt="Logo Second Shift Studio bergaya stiker"></div>
@@ -569,7 +1117,7 @@
             </li>
             <li>
               <time>2025–sekarang</time>
-              <div><b>Afizan Printing, Lhokseumawe</b><span>Desainer grafis. Spanduk, kemasan, menu, stiker, dan papan untuk usaha lokal dan instansi.</span></div>
+              <div><b>CV. Afizan Printing &amp; Advertising, Lhokseumawe</b><span>Desainer grafis. Materi acara, plakat, spanduk, kemasan, dan menu untuk instansi dan usaha lokal.</span></div>
             </li>
             <li>
               <time>2025</time>
@@ -585,7 +1133,7 @@
             </li>
             <li>
               <time>2021–2023</time>
-              <div><b>PT Garuda Tri Eka</b><span>Desainer grafis. Materi pemasaran produk, buku panduan aplikasi, dan konten media sosial.</span></div>
+              <div><b>PT. Garuda Tri Eka</b><span>Desainer grafis. Materi pemasaran produk, buku panduan aplikasi, dan konten media sosial.</span></div>
             </li>
             <li>
               <time>2022</time>
@@ -625,6 +1173,14 @@
     <div class="pratinjau-isi">
       <img src="" alt="">
       <p></p>
+    </div>
+  </dialog>
+
+  <dialog class="pemutar" aria-label="Video dokumentasi acara">
+    <button type="button" class="tutup">Tutup</button>
+    <div class="pemutar-isi">
+      <iframe title="Video dokumentasi acara" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <p><a class="pemutar-buka" href="https://www.instagram.com/" target="_blank" rel="noopener">Buka di Instagram</a></p>
     </div>
   </dialog>
 

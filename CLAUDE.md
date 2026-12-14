@@ -10,6 +10,33 @@ Sapa Zikra dalam bahasa Indonesia.
 
 - **2026-12-12: konsep disetujui.** Konsepnya adalah alas potong berskala, tanda potong, huruf Archivo, serta warna kertas dan indigo.
 - **Konten masih akan diseleksi ulang oleh Zikra.** Ubah konten sesuai daftar yang ia berikan. Jangan ubah konsep atau gaya kecuali ia memintanya.
+- **2026-12-14: versi lamaran Bank Indonesia (Desainer Grafis).** Atas permintaan Zikra:
+  - Proyek baru di depan `#karya` dengan urutan RRI Fest → One Sticx → UIN → PAG → RS Cut Meutia → Mandiri Utama Finance → usaha (kuliner, buku resep PKK, spanduk toko) → instansi dan sekolah. Sesudahnya karya lama, dimulai dari tenis.
+  - Alas potong kini menampilkan dua acara (RRI Fest 2026 dan ONE Pertamina Day), bukan campuran benda yang diurutkan menurut ukuran.
+  - Bagian baru `#plakat` dengan pratinjau 3D.
+  - Tautan video dokumentasi Instagram dibuat kecil dan baru dimuat saat diklik.
+  - Agam Inong dan BPJS Ketenagakerjaan tidak dipakai. Stiker di RS Cut Meutia adalah BPJS Kesehatan, jadi tetap dipakai.
+- **2026-12-14, revisi kedua.** Atas permintaan Zikra:
+  - `#karya` dibagi menjadi tiga bab menurut tempat kerja: 01 CV. Afizan Printing & Advertising, 02 PT. Garuda Tri Eka, 03 Freelance (Developer Dadakan).
+  - Plakat 3D tidak lagi menjadi bagian sendiri. Sekarang ia salah satu proyek di bab Afizan (`article#plakat`).
+  - Tenis dipindah tepat sesudah One Sticx.
+  - "Label dan stiker kemasan" serta name tag Healing Space dihapus.
+  - Nama tempat kerja ditulis lengkap: "CV. Afizan Printing & Advertising" dan "PT. Garuda Tri Eka" (pakai titik).
+  - Lima plakat ditambahkan dari `F:\WORK ORDER 2026\PLAKAT`: Cenderamata Wali Kota, PLN Kelas UMKM, PLN Mini Soccer, UIN Workshop Hypnocounseling, dan UIN Ketika Tangan Bertutur Ayat.
+  - Plakat 3D digambar sebagai akrilik bening yang dicetak UV di satu sisi. Area kontur yang tidak dicetak tetap bening. Dari belakang hanya terlihat tinta putih seluas area cetak, bukan cerminan gambar depan.
+  - Plakat UIN dan PLN memuat nama narasumber. Ini bukan wajah, jadi tidak melanggar aturan kurasi, tapi ikut ditinjau saat revisi kurasi nanti.
+- **Pelanggaran kurasi yang sengaja dipakai dulu (2026-12-14), akan direvisi bersama Zikra:**
+  - backdrop Bintang Radio RRI (ilustrasi penyanyi; sebelumnya masuk daftar "Backdrop RRI")
+  - papan ucapan wisuda UIN (foto rektor dan wakil rektor)
+  - backdrop bedah buku UIN (foto narasumber)
+  - brosur FUAD (foto pimpinan dan mahasiswa)
+  - X-banner KPM (foto kegiatan mahasiswa)
+  - stiker BPJS Kesehatan RS Cut Meutia (foto dua petugas dan nomor telepon)
+  - spanduk Kementerian Pertanian (foto petani)
+  - poster hoaks Akper Kesdam (foto mahasiswa)
+  - backdrop perpisahan Maba Manajemen (foto dan nama wisudawan)
+  - pratinjau plakat runner up One Sticx (render, mungkin dibuat AI)
+  - pin logo program PAG (belum pasti siapa pembuat logonya)
 
 ## Struktur
 
@@ -17,20 +44,21 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
 
 - `index.html`: semua konten. Urutan bagiannya:
   1. pembuka
-  2. `#skala` (alas potong)
-  3. `#karya`
+  2. `#skala` (alas potong, dua acara)
+  3. `#karya`, dibagi tiga bab: `#bab-afizan`, `#bab-gte`, `#bab-lepas`. Plakat 3D (`#plakat`) ada di bab Afizan.
   4. `#logo`
   5. `#uiux`
   6. `#sss` (Second Shift Studio)
   7. `#tentang`
   8. `#kontak`
-- `assets/css/style.css` dan `assets/js/main.js`. JS-nya mengatur zoom skala, geser dengan mouse, dan lightbox `<dialog>`.
-- `assets/img/{skala,karya,logo,uiux,sss,diri}/`: semua gambar dalam format WebP.
+- `assets/css/style.css` dan `assets/js/main.js`. JS-nya mengatur tab acara, zoom skala, geser dengan mouse, lightbox `<dialog>`, dialog video, plakat 3D, dan pita nama bab.
+- `assets/img/{skala,karya,plakat,logo,uiux,sss,diri}/`: semua gambar dalam format WebP.
+- Beberapa gambar lama di `assets/img/skala/` tidak dipakai lagi sejak alas potong berganti menjadi dua acara (stiker nasi, kartu GTE, Mood Brew, layar chatbot, stiker suvenir, menu Puncak, iklan Arena, X-banner Cahaya, Take Mie Box, dinding bakso). File-filenya dibiarkan dulu. Begitu juga `assets/img/karya/label-*.webp` sejak proyek label kemasan dihapus.
 
 ## Konsep desain
 
 - **Kosakata percetakan.** Setiap gambar karya diberi tanda potong (kelas `.potong`, dibuat dari gradient CSS). Keterangannya menyebut ukuran cetak.
-- **Satu elemen yang berani: alas potong hijau di `#skala`.** Karya dijajarkan dalam ukuran relatif aslinya, dari stiker 3 cm sampai spanduk 4,6 m, di samping siluet manusia 170 cm.
+- **Satu elemen yang berani: alas potong hijau di `#skala`.** Materi dari satu acara dijajarkan seperti saat dipasang, dalam ukuran relatif aslinya, dengan siluet manusia 170 cm berdiri di depan panggung. Pengunjung memilih acaranya lewat tab.
   - Kontrolnya: slider zoom (dari "muat" sampai 1:1, dengan 1 cm = 96/2,54 px), tombol "Muat semua", dan tombol "Ukuran asli".
   - Selain alas potong, semua elemen dibuat tenang.
 - **Warna:**
@@ -51,7 +79,18 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
 - Tulis `width` dan `height` asli di tag `<img>`, beri `loading="lazy"`, dan tulis `alt` dalam bahasa Indonesia yang menjelaskan isi gambar.
 
 **Karya** (`#karya`)
-- Satu proyek = satu `<article class="proyek">`, berisi `.proyek-teks` (h3, paragraf, `dl.data` Di/Waktu/Dikerjakan) dan `.proyek-gambar`.
+- Satu bab = satu `<section class="bab" id="bab-X">` per tempat kerja, berisi:
+  - `p.bab-pita`: judul berjalan yang muncul di bawah kepala situs selama pengunjung berada di bab itu
+  - `header.bab-kepala`: nomor besar, `h3.bab-nama`, `p.bab-info` (peran dan tahun), `p.bab-ringkas`
+  - lalu proyek-proyeknya
+- Kalau bab atau jumlah proyeknya berubah, perbarui juga daftar isi `ol.bab-daftar` di bawah judul Karya.
+- Di setiap bab, materi acara dan instansi didahulukan.
+- `Di` ditulis lengkap: "CV. Afizan Printing &amp; Advertising" atau "PT. Garuda Tri Eka". Proyek freelance tidak memakai `Di`.
+- Satu proyek = satu `<article class="proyek">`, berisi `.proyek-teks` (h4, paragraf, `dl.data` Di/Untuk/Waktu/Dikerjakan) dan `.proyek-gambar`.
+- Tautan tambahan ditaruh di `ul.lampiran` di bawah `dl.data`:
+  - video Instagram: `<a class="video-tautan" href="URL post" data-ig="KODE">`
+  - ke acara di alas potong: `<a class="ke-skala" href="#skala" data-adegan="rri|pag">`
+  - ke plakat 3D: `<a class="ke-3d" href="#plakat-ID">`
 - `.proyek-gambar` adalah grid 6 kolom, diatur lewat kelas pada `<figure>`:
   - `k2`, `k3`, `k4`: lebar 2, 3, atau 4 kolom. Tanpa kelas, figure memakai 6 kolom penuh.
   - `b2`: tinggi 2 baris.
@@ -60,10 +99,30 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
 - Setiap gambar dibungkus `<a class="perbesar potong" href="gambar">` supaya bisa dibuka di lightbox. Isi `<figcaption>` (atau `alt` kalau tidak ada figcaption) menjadi keterangan di lightbox.
 
 **Alas potong** (`#skala`)
-- Satu benda = `<li class="benda" style="--w:LEBAR;--h:TINGGI">`, dengan ukuran dalam cm.
-- Urutkan dari yang terkecil ke yang terbesar.
+- Satu acara = satu tombol `role="tab"` di `.adegan-pilih` dan satu `<div class="adegan" id="adegan-X" role="tabpanel">` di `.matras`, berisi `ol.deret` dengan `li.penggaris` di awal.
+- Satu benda = `<li class="benda" style="--w:LEBAR;--h:TINGGI">`, dengan ukuran dalam cm. Urutkan seperti saat dipasang di acara, bukan menurut ukuran.
 - Isinya `<p class="ket"><b>Nama</b>ukuran</p>` dan `<img class="rupa">`. Stiker bundar diberi tambahan kelas `bulat`.
-- Skala "muat" dihitung otomatis dari benda yang paling tinggi.
+- `ol.deret.rapat` membuat bidang-bidang berdiri berdekatan seperti panggung. Jaraknya diatur `--jarak` dalam cm (bawaan 12).
+- Siluet orang di depan bidang: `<div class="orang pendamping" style="--w:56;--h:170;--x:POSISI">` di dalam `li.benda`, dengan `--x` diukur dalam cm dari tepi kiri bidang. Siluetnya tembus pandang agar desain tetap terbaca.
+- Skala "muat" dihitung otomatis dari benda tertinggi di acara yang sedang dipilih.
+
+**Plakat 3D** (`article.proyek.proyek-plakat#plakat` di bab Afizan)
+- Teks di kiri dan panggung 3D di kanan. Daftar plakat ada di bawahnya, berupa grid 3 kolom. Sekarang isinya 9 plakat, jadi kalau menambah plakat, usahakan jumlahnya tetap kelipatan 3.
+- Model akriliknya mengikuti cara Zikra mencetak: akrilik bening, dicetak UV di satu sisi.
+  - Area kontur (antara cetakan dan garis potong) tetap bening.
+  - Dari belakang terlihat tinta putih seluas area cetak, bukan cerminan gambar depan.
+  - Fungsinya `akrilik()` di main.js. Lapisannya: tepi dari tumpukan cincin kontur, lalu tinta putih (`.lapis.putih`, dari gambar depan yang diputihkan lewat CSS), kaca tipis (`.lapis.kaca`), dan cetakan (`.lapis.cetak`).
+- Satu plakat = satu `button.plakat-pilih` di `ul.plakat-daftar`. Ketiga gambarnya harus berukuran piksel sama, dengan bingkai seluas garis potong:
+  - `data-depan`: hanya area cetak, latar transparan. Bagian yang tidak dicetak harus transparan.
+  - `data-sisi`: siluet bentuk potong penuh, warna polos `#c9e4df`, dipakai sebagai kaca
+  - `data-tepi`: cincin kontur bentuk potong, warna `#a8d2ca`, lebar sekitar 5 px pada gambar 600 px. Dibuat dengan ffmpeg: `alphaextract`, `erosion` ×5, lalu dikurangkan dari alfa aslinya. Beri `pad` 8 px dulu supaya kontur yang menyentuh tepi gambar tidak putus.
+  - `data-ukuran="LEBAR TINGGI TEBAL"` dalam cm
+  - `data-alas="L T D; L T D"`: balok alas dari bawah ke atas.
+    - Warnanya diambil dari `data-alas-warna`. Bisa satu warna untuk semua balok, atau satu warna per balok dipisah titik koma, misalnya `"#c9cbce; #16295e"`.
+    - Untuk alas bergambar, pakai satu alas saja dengan `data-alas-depan` dan `data-alas-sisi`. Alas trapesium dibuat dengan cara ini.
+- Gambar akriliknya diekspor dari file CDR dengan latar transparan. Yang dipilih hanya objek plakatnya: tanpa alas, foto referensi, dan garis ukur. Garis potong luarnya diekspor dua kali:
+  - untuk `data-depan`: tanpa isi dan tanpa garis tepi, tapi tetap ikut dipilih supaya bingkainya sama
+  - untuk siluet (`data-sisi` dan `data-tepi`): diisi putih tanpa garis tepi
 
 ## Aturan kurasi
 
@@ -81,7 +140,7 @@ Yang ditampilkan hanya karya terpilih.
 - Semua yang menampilkan wajah staf atau pejabat: kartu identitas, Anita Skin, spanduk Poltek dan Wali Kota, poster Hari Pendidikan, Sharing Session, dan Kurikulum, avatar tim DD, serta foto dan testimoni pelanggan SSS.
 - Unggahan SSS yang memuat foto Jokowi, merek Roblox, atau gambar chibi AI.
 - Logo GTE, Arena, Puncak Hils, dan Jabal Nur: belum pasti siapa pembuatnya.
-- Backdrop RRI: ada orangnya.
+- Backdrop RRI: ada orangnya. (Sementara dipakai lagi per 2026-12-14, lihat Status.)
 
 **Yang tetap boleh:** foto makanan dan ilustrasi buatan AI di dalam layout karya Zikra sendiri, karena itu praktik biasa di percetakan.
 
@@ -95,11 +154,13 @@ Folder sumber ini hanya ada di laptop utama, tidak ikut ke repo:
 - `D:\02 - Freelance\2025\Developer Dadakan` dan `D:\02 - Freelance\2025\News to Gen Z`
 - `D:\00 - Second Shift Studio`: usaha milik Zikra (gantungan kunci akrilik, IG @secondshift.std)
 - `porto-old/` (dua PDF portofolio lama) dan `foto-profile/` ada di folder lokal tapi dikecualikan lewat `.gitignore`
+- `bahan-bi/`: salinan file final yang dipilih Zikra dari `F:\WORK ORDER 2026` untuk versi lamaran Bank Indonesia, satu subfolder per proyek. Juga dikecualikan lewat `.gitignore`. Yang masuk repo hanya hasil olahannya (WebP di `assets/img/`). Sekolah dan plakat diambil langsung dari `F:\WORK ORDER 2026\SEKOLAH` dan `F:\WORK ORDER 2026\PLAKAT`.
+- File CDR bisa diekspor lewat COM CorelDRAW 2026 (`CorelDRAW.Application.27`) dengan `doc.ExportEx(file, 802, range, opsi, Nothing)`. Argumen palet harus diisi `Nothing`; kalau dikosongkan, hasilnya type mismatch. Jangan pernah menutup atau menyembunyikan dokumen milik Zikra yang sedang terbuka.
 
 ## Publikasi
 
 - **GitHub:** repo privat `zikraaf/portofolio`, branch `main`.
-- **Artifact claude.ai:** slug `39173158-4140-44c6-9102-c7f4a8efda60` (https://claude.ai/artifact/83tVgPVZPaRWvGP9K1b4VD). Artifact ini tidak ikut berubah saat ada push ke GitHub. Terbitkan ulang lewat `publish_files` dengan slug tersebut, dan jangan sertakan `porto-old/`, `foto-profile/`, atau file ini.
+- **Artifact claude.ai:** slug `39173158-4140-44c6-9102-c7f4a8efda60` (https://claude.ai/artifact/83tVgPVZPaRWvGP9K1b4VD). Artifact ini tidak ikut berubah saat ada push ke GitHub. Terbitkan ulang lewat `publish_files` dengan slug tersebut, dan jangan sertakan `porto-old/`, `foto-profile/`, `bahan-bi/`, atau file ini.
 - **Rencana go-live, setelah konten selesai diseleksi:**
   1. Hapus file ini.
   2. Ringkas riwayat commit jadi satu, supaya gambar yang sudah dibuang tidak tersisa di riwayat.
