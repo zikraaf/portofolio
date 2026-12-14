@@ -54,6 +54,7 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
 - `assets/css/style.css` dan `assets/js/main.js`. JS-nya mengatur tab acara, zoom skala, geser dengan mouse, lightbox `<dialog>`, dialog video, plakat 3D, dan pita nama bab.
 - `assets/img/{skala,karya,plakat,logo,uiux,sss,diri}/`: semua gambar dalam format WebP.
 - Beberapa gambar lama di `assets/img/skala/` tidak dipakai lagi sejak alas potong berganti menjadi dua acara (stiker nasi, kartu GTE, Mood Brew, layar chatbot, stiker suvenir, menu Puncak, iklan Arena, X-banner Cahaya, Take Mie Box, dinding bakso). File-filenya dibiarkan dulu. Begitu juga `assets/img/karya/label-*.webp` sejak proyek label kemasan dihapus.
+- **Responsif (2026-12-14).** Batas layarnya ≤960 (tablet), ≤640 (ponsel), ≤420, dan ≤359 (ponsel 320 px). Hasilnya sudah dicek di lebar 320–1180 px: tidak ada yang meluber ke samping, tidak ada teks di bawah 12 px, dan setiap tautan serta tombol bisa disentuh minimal 32 px. Pertahankan ketiganya saat mengubah tampilan. Kalau ada alamat atau tautan panjang baru, pastikan bisa terpotong ke baris berikutnya (`overflow-wrap: anywhere`).
 
 ## Konsep desain
 
@@ -96,6 +97,8 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   - `b2`: tinggi 2 baris.
   - `bawah`: rata bawah.
   - `hp-k3`: di ponsel memakai setengah lebar.
+  - `hp-k2`: di ponsel memakai sepertiga lebar.
+  - `hp-k3` dan `hp-k2` hanya dipakai untuk deretan gambar tegak atau persegi yang sejenis, misalnya tiga X-banner atau empat halaman menu. Gambar lebar dan gambar tunggal tetap selebar layar di ponsel.
 - Setiap gambar dibungkus `<a class="perbesar potong" href="gambar">` supaya bisa dibuka di lightbox. Isi `<figcaption>` (atau `alt` kalau tidak ada figcaption) menjadi keterangan di lightbox.
 
 **Alas potong** (`#skala`)
