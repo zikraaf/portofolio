@@ -25,6 +25,10 @@ Sapa Zikra dalam bahasa Indonesia.
   - Lima plakat ditambahkan dari `F:\WORK ORDER 2026\PLAKAT`: Cenderamata Wali Kota, PLN Kelas UMKM, PLN Mini Soccer, UIN Workshop Hypnocounseling, dan UIN Ketika Tangan Bertutur Ayat.
   - Plakat 3D digambar sebagai akrilik bening yang dicetak UV di satu sisi. Area kontur yang tidak dicetak tetap bening. Dari belakang hanya terlihat tinta putih seluas area cetak, bukan cerminan gambar depan.
   - Plakat UIN dan PLN memuat nama narasumber. Ini bukan wajah, jadi tidak melanggar aturan kurasi, tapi ikut ditinjau saat revisi kurasi nanti.
+- **2026-12-14, gerak.** Atas permintaan Zikra:
+  - Headline pembuka diganti dari "Zikra Afnadi" menjadi "Graphic Designer" (bahasa Inggris, `lang="en"`). Nama Zikra tetap ada di kepala situs.
+  - Situs diberi animasi supaya lebih interaktif. Lihat "Gerak" di bagian Konsep desain.
+  - Versi pertama animasinya dinilai monoton karena semua elemen muncul dengan cara yang sama. Diganti dengan gerak yang berbeda menurut jenis karyanya dan lebih banyak menanggapi pengunjung.
 - **Pelanggaran kurasi yang sengaja dipakai dulu (2026-12-14), akan direvisi bersama Zikra:**
   - backdrop Bintang Radio RRI (ilustrasi penyanyi; sebelumnya masuk daftar "Backdrop RRI")
   - papan ucapan wisuda UIN (foto rektor dan wakil rektor)
@@ -50,8 +54,9 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   5. `#uiux`
   6. `#sss` (Second Shift Studio)
   7. `#tentang`
-  8. `#kontak`
-- `assets/css/style.css` dan `assets/js/main.js`. JS-nya mengatur menu ponsel, tab acara, zoom skala, geser dengan mouse, lightbox `<dialog>`, dialog video, plakat 3D, dan pita nama bab.
+  8. `div.pita-jalan`: pita biru berjalan berisi jenis karya, hanya hiasan (`aria-hidden`)
+  9. `#kontak`
+- `assets/css/style.css` dan `assets/js/main.js`. JS-nya mengatur menu ponsel, gerak (lihat "Gerak" di Konsep desain), tab acara, zoom skala, geser dengan mouse, lightbox `<dialog>`, dialog video, plakat 3D, dan pita nama bab.
 - `assets/img/{skala,karya,plakat,logo,uiux,sss,diri}/`: semua gambar dalam format WebP.
 - Beberapa gambar lama di `assets/img/skala/` tidak dipakai lagi sejak alas potong berganti menjadi dua acara (stiker nasi, kartu GTE, Mood Brew, layar chatbot, stiker suvenir, menu Puncak, iklan Arena, X-banner Cahaya, Take Mie Box, dinding bakso). File-filenya dibiarkan dulu. Begitu juga `assets/img/karya/label-*.webp` sejak proyek label kemasan dihapus.
 - **Responsif (2026-12-14).** Batas layarnya ≤960 (tablet), ≤640 (ponsel), dan ≤420. Di ponsel (≤640), navigasi berubah menjadi tombol "Menu" yang membuka lembar selayar: tautan besar bernomor 01–05 dan tombol WhatsApp di bawah. Kalau menambah bagian ke navigasi, cukup tambahkan `<a>` di `nav#menu-utama`, dan nomornya akan mengikuti otomatis. Kelas `js` di `<html>` dipasang oleh skrip kecil di `<head>`. Tanpa JavaScript, menu tetap tampil dan turun ke baris kedua. Hasilnya sudah dicek di lebar 320–1180 px: tidak ada yang meluber ke samping, tidak ada teks di bawah 12 px, dan setiap tautan serta tombol bisa disentuh minimal 32 px. Pertahankan ketiganya saat mengubah tampilan. Kalau ada alamat atau tautan panjang baru, pastikan bisa terpotong ke baris berikutnya (`overflow-wrap: anywhere`).
@@ -62,6 +67,29 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
 - **Satu elemen yang berani: alas potong hijau di `#skala`.** Materi dari satu acara dijajarkan seperti saat dipasang, dalam ukuran relatif aslinya, dengan siluet manusia 170 cm berdiri di depan panggung. Pengunjung memilih acaranya lewat tab.
   - Kontrolnya: slider zoom (dari "muat" sampai 1:1, dengan 1 cm = 96/2,54 px), tombol "Muat semua", dan tombol "Ukuran asli".
   - Selain alas potong, semua elemen dibuat tenang.
+- **Gerak (sejak 2026-12-14).** Setiap bagian punya gerak sendiri, semuanya dari kosakata percetakan. Kodenya ada di bagian "Gerak" di akhir style.css dan main.js.
+  - Headline: JS memecahnya jadi `.huruf`. Saat halaman dibuka, huruf dirapatkan bergiliran dari wdth 112 ke 62. Di desktop, huruf di dekat kursor menipis. Klik atau ketuk memicu gelombang tipis-tebal. Kecepatan kursor dan gulir membuat pelat cyan dan magenta meleset (`text-shadow` lewat `--rx`/`--ry`, kelas `.meleset`), lalu kembali register dengan gerak pegas.
+  - Muncul saat digulir: JS memberi `data-gerak` dan IntersectionObserver menambah `.tampil`.
+    - Gambar dipilih menurut rasio lebar/tinggi gambar pertamanya: `gulung` (≥2,2, spanduk dibuka dari kiri), `geser` (1,15–2,2, meluncur dari samping bergantian arah), `tempel` (0,85–1,15, ditempel seperti stiker), `balik` (0,5–0,85, dibalik seperti halaman), `tarik` (<0,5, X-banner ditarik naik dari kasetnya). Pas foto dan foto Tentang selalu `tempel`. Setelah gambarnya mendarat, tanda potong tumbuh lewat `--tanda` (`@property`, kelas `.masuk-gambar`).
+    - Teks: `rol` (judul bagian disapu rol tinta, biru, kuning di alas potong), `fokus` (pengantar tajam dari kabur), `susun` (anak-anaknya naik bergiliran; judul proyek naik per kata), `deret` (butir daftar jatuh satu per satu), `naik`.
+    - `bab`: garis tebal ditarik dari kiri, nomornya berputar seperti nomorator (angka asli disimpan di `.sr-saja` untuk pembaca layar), teksnya masuk dari kanan.
+    - `konstruksi` (logo): garis tengah, bingkai putus-putus, dan lingkaran digambar dulu, logo masuk, lalu garisnya hilang. Grid ini muncul lagi saat logo disorot.
+  - Alas potong: bidang didirikan satu per satu dari lantai saat alas terlihat dan setiap kali acara diganti, lalu siluet orangnya berjalan masuk. Menyorot sebuah benda (atau mengetuknya di layar sentuh) menampilkan garis ukur lebar dan tinggi dalam cm (`span.ukur`, dibuat JS dari `--w` dan `--h`). Garis ukur tetap ada saat gerak dikurangi.
+  - Linimasa: baris yang sudah lewat 60% tinggi layar diberi garis bawah biru, dua arah.
+  - Logo Second Shift Studio digantung seperti gantungan kunci (`span.gantungan`, ring dan rantai kuning). Ia berayun saat terlihat, saat disorot mouse, dan saat diketuk.
+  - Pita berjalan: lajunya mengikuti kecepatan gulir, arahnya mengikuti arah gulir, miring saat cepat, melambat saat disorot, dan berhenti saat tidak terlihat.
+  - Khusus mouse (`hover: hover` dan `pointer: fine`):
+    - kursor tanda register (`div.kursor`, `mix-blend-mode: difference`); berubah menjadi bulatan berlabel "Lihat", "Klik", "Putar", "Seret", atau "Ayun" di atas benda yang bisa dipakai (kuning di alas potong dan SSS)
+    - gambar yang bisa diperbesar miring mengikuti kursor dengan kilap (`.miring`, `--miring-x/y`, `--sorot-x/y`)
+    - tombol dan tautan kontak tertarik ke arah kursor (`.magnet`, lewat properti `translate`); huruf tautan kontak berombak
+  - Tetap dari versi pertama: isi tombol menyapu dari kiri, garis bawah menu ditarik, garis baca biru di bawah kepala situs, lightbox dibuka dengan pudar.
+  - Aturannya:
+    - Keadaan tersembunyi hanya berlaku untuk elemen ber-`data-gerak`, di dalam `@media screen and (prefers-reduced-motion: no-preference)`. JS hanya memberikannya kalau gerak tidak dikurangi.
+    - Gerak masuk memakai keyframe dengan fill `backwards`, jadi setelah selesai elemen kembali ke gaya biasanya dan tidak menimpa efek sorot. Jangan pasang transisi di keadaan tersembunyi.
+    - Kalau gerak dikurangi, semua animasi dan transisi dimatikan, dan kursor, kemiringan, gantungan, serta pita berjalan tidak dipasang.
+    - Pengamat memakai `root: document` supaya `rootMargin` tetap berlaku saat situs dibuka di dalam iframe (artifact claude.ai).
+    - `main` memakai `overflow-x: clip` supaya gambar yang meluncur dari samping tidak membuat halaman bisa digeser ke samping.
+    - Kalau menambah jenis gambar atau blok teks baru yang perlu muncul, tambahkan selektornya di bagian "Gerak" di main.js.
 - **Warna:**
   - kertas `#f5f6f3`
   - tinta indigo `#1a1c48`
@@ -70,7 +98,7 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   - hijau alas `#1e5a46`
   - SSS biru `#2a3be6`
   - SSS kuning `#f5d321`
-- **Huruf:** Archivo variable (sumbu wdth 62–125, wght 100–900). Nama di pembuka memakai wdth 62, seperti huruf spanduk.
+- **Huruf:** Archivo variable (sumbu wdth 62–125, wght 100–900). Headline di pembuka memakai wdth 62, seperti huruf spanduk.
 
 ## Cara mengubah konten
 

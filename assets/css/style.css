@@ -162,8 +162,14 @@ ol {
   margin-inline: -4px;
 }
 
-.kepala nav a:hover {
-  text-decoration: underline;
+/* garis bawah yang ditarik dari kiri saat disorot */
+.kepala nav a:not(.tombol) {
+  background: linear-gradient(currentColor, currentColor) left 4px bottom 8px / 0 1px no-repeat;
+  transition: background-size 0.3s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.kepala nav a:not(.tombol):hover {
+  background-size: calc(100% - 8px) 1px;
 }
 
 /* tombol WhatsApp dan tombol menu hanya dipakai di ponsel */
@@ -247,21 +253,21 @@ ol {
 .nama {
   grid-column: 1 / span 9;
   grid-row: 1;
-  font-size: clamp(4.5rem, 19vw, 17rem);
+  font-size: clamp(4.5rem, 19vw, 15rem);
   font-weight: 800;
   font-variation-settings: "wdth" 62;
   line-height: 0.8;
   letter-spacing: -0.012em;
-  overflow: clip;
+  overflow-x: clip;
   padding-bottom: 0.06em;
   animation: muat-ke-spanduk 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
 }
 
-.nama span {
+.nama > span {
   display: block;
 }
 
-.nama span + span {
+.nama > span + span {
   padding-left: 0.42em;
 }
 
@@ -316,21 +322,25 @@ ol {
   font-weight: 600;
   text-decoration: none;
   font-size: 1rem;
+  /* saat disorot, warna isi menyapu dari kiri seperti tinta yang dirol */
+  --isi: var(--tinta);
+  background: linear-gradient(var(--isi), var(--isi)) left / 0% 100% no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.1, 1), color 0.25s ease, border-color 0.25s ease;
 }
 
 .tombol:hover {
-  background: var(--tinta);
+  background-size: 100% 100%;
   color: var(--kertas);
 }
 
 .tombol.utama {
-  background: var(--biru);
+  --isi: var(--biru-gelap);
+  background-color: var(--biru);
   border-color: var(--biru);
   color: #fff;
 }
 
 .tombol.utama:hover {
-  background: var(--biru-gelap);
   border-color: var(--biru-gelap);
 }
 
@@ -352,20 +362,28 @@ ol {
 
 /* ---------- Tanda potong ---------- */
 
+/* --tanda (0–1) memanjangkan tanda potong; dipakai animasi "dicetak" saat gambar muncul */
+@property --tanda {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 .potong {
   --m: 14px;
   --l: 9px;
   --c: var(--tinta);
+  --p: calc(var(--l) * var(--tanda));
   padding: var(--m);
   background:
-    linear-gradient(var(--c), var(--c)) left 0 top var(--m) / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) left var(--m) top 0 / 1px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) right 0 top var(--m) / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) right var(--m) top 0 / 1px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) left 0 bottom var(--m) / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) left var(--m) bottom 0 / 1px var(--l) no-repeat,
-    linear-gradient(var(--c), var(--c)) right 0 bottom var(--m) / var(--l) 1px no-repeat,
-    linear-gradient(var(--c), var(--c)) right var(--m) bottom 0 / 1px var(--l) no-repeat;
+    linear-gradient(var(--c), var(--c)) left calc(var(--l) - var(--p)) top var(--m) / var(--p) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left var(--m) top calc(var(--l) - var(--p)) / 1px var(--p) no-repeat,
+    linear-gradient(var(--c), var(--c)) right calc(var(--l) - var(--p)) top var(--m) / var(--p) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right var(--m) top calc(var(--l) - var(--p)) / 1px var(--p) no-repeat,
+    linear-gradient(var(--c), var(--c)) left calc(var(--l) - var(--p)) bottom var(--m) / var(--p) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) left var(--m) bottom calc(var(--l) - var(--p)) / 1px var(--p) no-repeat,
+    linear-gradient(var(--c), var(--c)) right calc(var(--l) - var(--p)) bottom var(--m) / var(--p) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) right var(--m) bottom calc(var(--l) - var(--p)) / 1px var(--p) no-repeat;
 }
 
 a.potong,
@@ -867,7 +885,7 @@ figcaption b {
   color: var(--biru);
 }
 
-.bab-kepala .bab-urut span {
+.bab-kepala .bab-urut .bab-total {
   font-size: 0.24em;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -1419,13 +1437,13 @@ figcaption b {
 }
 
 .sss .tombol {
+  --isi: var(--sss-kuning);
   margin-top: 28px;
   border-color: #fff;
   color: #fff;
 }
 
 .sss .tombol:hover {
-  background: var(--sss-kuning);
   border-color: var(--sss-kuning);
   color: var(--tinta);
 }
@@ -1807,6 +1825,7 @@ figcaption b {
     grid-template-columns: 2.75rem 1fr;
     align-items: baseline;
     margin: 0;
+    background: none;
     padding: 14px 0 12px;
     border-bottom: 1px solid var(--kertas-gelap);
     font-size: clamp(2rem, 10vw, 2.75rem);
@@ -1848,7 +1867,7 @@ figcaption b {
   }
 
   .nama {
-    font-size: 28vw;
+    font-size: 26vw;
   }
 
   .pembuka-isi,
@@ -1863,7 +1882,7 @@ figcaption b {
     margin-top: 40px;
   }
 
-  .nama span + span {
+  .nama > span + span {
     padding-left: 0.2em;
   }
 
@@ -2009,6 +2028,1052 @@ figcaption b {
   }
 }
 
+
+/* ---------- Gerak ----------
+   Setiap jenis karya muncul dengan caranya sendiri, memakai kosakata percetakan:
+   spanduk digulung, X-banner ditarik dari kasetnya, stiker ditempel, halaman dibalik,
+   judul dirol tinta, logo dibangun dari grid konstruksinya, dan nomor bab berputar
+   seperti nomorator. Sebagian gerak menanggapi pengunjung: kursor tanda register,
+   gambar yang miring mengikuti kursor, warna headline yang meleset seperti cetakan
+   tidak register, gantungan kunci yang berayun, dan pita berjalan yang mengikuti
+   kecepatan gulir.
+   Keadaan tersembunyi hanya berlaku untuk elemen yang diberi data-gerak oleh JS,
+   dan JS hanya memberikannya kalau pengunjung tidak meminta gerak dikurangi. */
+
+:root {
+  --lentur: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* gambar yang meluncur dari samping tidak boleh membuat halaman bisa digeser ke samping */
+main {
+  overflow-x: clip;
+}
+
+.sr-saja {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* headline: tiap huruf dirapatkan bergiliran (JS memecahnya jadi .huruf) */
+.js .nama {
+  animation: none;
+}
+
+.nama .huruf {
+  transition: font-variation-settings 0.35s ease;
+}
+
+.js .nama:not(.siap) .huruf {
+  animation: huruf-masuk 0.9s var(--lentur) both;
+  animation-delay: calc(var(--i) * 45ms + 0.1s);
+}
+
+@keyframes huruf-masuk {
+  from {
+    font-variation-settings: "wdth" 112, "wght" 300;
+    opacity: 0;
+  }
+  to {
+    font-variation-settings: "wdth" 62, "wght" 800;
+    opacity: 1;
+  }
+}
+
+/* klik headline: gelombang tipis-tebal */
+.nama.siap {
+  cursor: pointer;
+}
+
+.nama.siap.gelombang .huruf {
+  animation: huruf-gelombang 0.7s ease-in-out both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+@keyframes huruf-gelombang {
+  0%,
+  100% {
+    font-variation-settings: "wdth" 62, "wght" 800;
+  }
+  45% {
+    font-variation-settings: "wdth" 72, "wght" 250;
+  }
+}
+
+/* headline meleset: pelat cyan dan magenta bergeser mengikuti kecepatan kursor dan gulir, lalu kembali register */
+.nama.meleset {
+  text-shadow:
+    calc(var(--rx, 0) * 1px) calc(var(--ry, 0) * 1px) 0 rgb(0 174 239 / 0.85),
+    calc(var(--rx, 0) * -0.8px) calc(var(--ry, 0) * -0.8px) 0 rgb(236 0 140 / 0.75);
+}
+
+/* isi pembuka menyusul naik setelah headline */
+.js .pembuka-isi > * {
+  animation: naik 0.8s var(--lentur) both;
+  animation-delay: calc(0.55s + var(--n, 0) * 0.1s);
+}
+
+.js .pembuka-isi > :nth-child(2) {
+  --n: 1;
+}
+
+.js .pembuka-isi > :nth-child(3) {
+  --n: 2;
+}
+
+@keyframes naik {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes pudar {
+  from {
+    opacity: 0;
+  }
+}
+
+/* nomor bab: kolom angka yang berputar seperti nomorator (dibuat JS) */
+.angka {
+  display: inline-block;
+  height: 0.8em;
+  overflow: hidden;
+  vertical-align: top;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.angka > span {
+  display: block;
+  white-space: pre-line;
+  line-height: 0.8;
+  transform: translateY(calc(var(--k) * -0.8em));
+}
+
+/* logo: grid konstruksi yang muncul saat logo dibangun dan saat disorot */
+.lembar-logo .panel {
+  --kons: rgb(43 63 224 / 0.5);
+}
+
+.lembar-logo .panel.ulon,
+.lembar-logo .panel.biru {
+  --kons: rgb(255 255 255 / 0.55);
+}
+
+.js .lembar-logo .panel img {
+  transition: transform 0.5s var(--lentur);
+}
+
+.js .lembar-logo .panel::before,
+.js .lembar-logo .panel::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.js .lembar-logo .panel::before {
+  inset: 0;
+  background:
+    linear-gradient(var(--kons), var(--kons)) 50% 50% / 100% 1px no-repeat,
+    linear-gradient(var(--kons), var(--kons)) 50% 50% / 1px 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--kons) 0 5px, transparent 5px 10px) 50% 22% / 68% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--kons) 0 5px, transparent 5px 10px) 50% 78% / 68% 1px no-repeat,
+    repeating-linear-gradient(var(--kons) 0 5px, transparent 5px 10px) 16% 50% / 1px 56% no-repeat,
+    repeating-linear-gradient(var(--kons) 0 5px, transparent 5px 10px) 84% 50% / 1px 56% no-repeat;
+}
+
+.js .lembar-logo .panel::after {
+  left: 50%;
+  top: 50%;
+  height: 56%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid var(--kons);
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .js .lembar-logo > figure:hover .panel::before,
+  .js .lembar-logo > figure:hover .panel::after {
+    opacity: 1;
+  }
+
+  .js .lembar-logo > figure:hover .panel img {
+    transform: scale(0.92);
+  }
+}
+
+/* Second Shift Studio: logonya digantung seperti gantungan kunci dan bisa diayun */
+.gantungan {
+  position: relative;
+  display: block;
+  width: min(340px, 80%);
+  padding-top: 26px;
+  transform-origin: 50% 0;
+  rotate: calc(var(--ayun, 0) * 1deg);
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sss-teks .gantungan .logo-sss {
+  width: 100%;
+}
+
+.gantungan::before {
+  /* ring gantungan */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border: 3px solid var(--sss-kuning);
+  border-radius: 50%;
+}
+
+.gantungan::after {
+  /* paku dan rantai pendek */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 10px;
+  height: 25px;
+  margin-left: -5px;
+  background:
+    radial-gradient(circle at 50% 5px, var(--sss-kuning) 3.5px, transparent 4px),
+    linear-gradient(var(--sss-kuning), var(--sss-kuning)) 50% 0 / 2px 100% no-repeat;
+}
+
+/* alas potong: garis ukur lebar dan tinggi saat benda disorot (atau diketuk di layar sentuh) */
+.ukur {
+  position: absolute;
+  z-index: 3;
+  color: var(--sss-kuning);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  font-feature-settings: "tnum" 1;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    clip-path 0.45s var(--lentur);
+}
+
+.ukur i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 2px 6px;
+  background: var(--matras);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.ukur-l {
+  left: 0;
+  bottom: -28px;
+  width: calc(var(--w) * var(--s));
+  height: 11px;
+  border-inline: 1.5px solid;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+  clip-path: inset(-12px 50%);
+}
+
+.ukur-t {
+  left: calc(var(--w) * var(--s) - 18px);
+  bottom: 0;
+  width: 11px;
+  height: calc(var(--h) * var(--s));
+  border-block: 1.5px solid;
+  background: linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  clip-path: inset(50% -40px);
+}
+
+.ukur-t i {
+  rotate: -90deg;
+}
+
+.benda > .rupa {
+  outline: 1.5px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s ease;
+}
+
+.benda.ukur-on .ukur {
+  opacity: 1;
+  clip-path: inset(-12px -60px);
+}
+
+.benda.ukur-on > .rupa {
+  outline-color: var(--sss-kuning);
+}
+
+@media (hover: hover) {
+  .benda:has(> .rupa:hover) .ukur {
+    opacity: 1;
+    clip-path: inset(-12px -60px);
+  }
+
+  .benda:has(> .rupa:hover) > .rupa {
+    outline-color: var(--sss-kuning);
+  }
+}
+
+/* pita berjalan di antara Tentang dan Kontak */
+.pita-jalan {
+  margin-top: var(--jarak-bagian);
+  padding-block: 28px;
+  overflow-x: clip;
+}
+
+.pita-jalan-pita {
+  margin-inline: -4vw;
+  rotate: -2deg;
+  background: var(--biru);
+  color: #fff;
+  font-size: clamp(2.25rem, 7vw, 5rem);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.pita-isi {
+  display: flex;
+  width: max-content;
+  padding: 0.16em 0 0.12em 6vw;
+}
+
+.pita-grup {
+  display: flex;
+  align-items: center;
+}
+
+.pita-grup span {
+  display: flex;
+  align-items: center;
+  gap: 0.32em;
+  padding-right: 0.32em;
+}
+
+.pita-grup i {
+  /* tanda register sebagai pemisah */
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  background:
+    radial-gradient(circle, transparent 0.13em, currentColor 0.135em 0.175em, transparent 0.18em),
+    linear-gradient(currentColor, currentColor) center / 100% 0.045em no-repeat,
+    linear-gradient(currentColor, currentColor) center / 0.045em 100% no-repeat;
+  opacity: 0.7;
+}
+
+/* kontak: garis bawah ditarik dari kiri; huruf berombak saat disorot (dipecah JS) */
+.kontak-besar {
+  justify-items: start;
+}
+
+.kontak-besar a {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 3px no-repeat;
+  transition: background-size 0.45s var(--lentur), color 0.2s ease;
+}
+
+.kontak-besar a:hover {
+  text-decoration: none;
+  background-size: 100% 3px;
+  color: var(--biru);
+}
+
+.kontak-besar .kata-k {
+  white-space: nowrap;
+}
+
+.kontak-besar .huruf-k {
+  display: inline-block;
+}
+
+.kontak-besar a.ombak .huruf-k {
+  animation: ombak 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+  animation-delay: calc(var(--i) * 18ms);
+}
+
+@keyframes ombak {
+  35% {
+    transform: translateY(-0.16em);
+  }
+}
+
+/* kursor tanda register (hanya untuk mouse) */
+.kursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.kursor.ada {
+  opacity: 1;
+}
+
+.kursor::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  transition:
+    transform 0.35s var(--lentur),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.kursor::after {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  background:
+    linear-gradient(#fff, #fff) center / 100% 1.5px no-repeat,
+    linear-gradient(#fff, #fff) center / 1.5px 100% no-repeat;
+  transition:
+    transform 0.35s var(--lentur),
+    opacity 0.2s ease;
+}
+
+.kursor-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.kursor.tautan::before {
+  transform: scale(1.5);
+}
+
+.kursor.tautan::after {
+  transform: scale(0.4);
+  opacity: 0;
+}
+
+.kursor.label {
+  mix-blend-mode: normal;
+}
+
+.kursor.label::before {
+  transform: scale(2.4);
+  background: var(--biru);
+  border-color: var(--biru);
+}
+
+.kursor.label[data-warna="kuning"]::before {
+  background: var(--sss-kuning);
+  border-color: var(--sss-kuning);
+}
+
+.kursor.label[data-warna="kuning"] .kursor-label {
+  color: var(--tinta);
+}
+
+.kursor.label::after {
+  transform: scale(0.5);
+  opacity: 0;
+}
+
+.kursor.label .kursor-label {
+  opacity: 1;
+}
+
+.kursor.tekan::before {
+  transform: scale(0.75);
+}
+
+.kursor.label.tekan::before {
+  transform: scale(2.1);
+}
+
+html.kursor-sembunyi,
+html.kursor-sembunyi * {
+  cursor: none !important;
+}
+
+/* gambar miring mengikuti kursor, dengan kilap di permukaannya (hanya untuk mouse) */
+@media (hover: hover) and (pointer: fine) {
+  .js a.perbesar,
+  .js .pasfoto .potong,
+  .js .tentang-foto .potong {
+    position: relative;
+    transition: transform 0.6s var(--lentur);
+  }
+
+  .js .miring {
+    transform: perspective(1000px) rotateX(calc(var(--miring-x, 0) * 1deg)) rotateY(calc(var(--miring-y, 0) * 1deg));
+    transition: transform 0.15s linear;
+  }
+
+  .js a.perbesar::after,
+  .js .pasfoto .potong::after,
+  .js .tentang-foto .potong::after {
+    content: "";
+    position: absolute;
+    inset: var(--m, 14px);
+    pointer-events: none;
+    background: radial-gradient(circle at var(--sorot-x, 50%) var(--sorot-y, 50%), rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 55%);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .js .miring::after {
+    opacity: 1;
+  }
+
+  .js .miring img {
+    box-shadow: calc(var(--miring-y, 0) * -1.6px) calc(var(--miring-x, 0) * 1.6px + 14px) 30px -18px rgb(26 28 72 / 0.55);
+  }
+
+  a.perbesar img,
+  .pasfoto .potong img,
+  .tentang-foto .potong img {
+    transition: box-shadow 0.4s ease;
+  }
+}
+
+/* gambar yang bisa diperbesar: tanda potongnya membiru saat disorot */
+@media (hover: hover) {
+  a.perbesar:hover {
+    --c: var(--biru);
+  }
+}
+
+/* garis baca di bawah kepala situs */
+.kepala::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--biru);
+  transform: scaleX(var(--gulir, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* pratinjau dan video: dibuka dengan pudar dan sedikit naik */
+.pratinjau[open]::backdrop,
+.pemutar[open]::backdrop {
+  animation: pudar 0.3s ease both;
+}
+
+.pratinjau[open] img,
+.pemutar[open] iframe {
+  animation: buka-gambar 0.4s var(--lentur) both;
+}
+
+.pratinjau[open] p {
+  animation: pudar 0.4s ease 0.1s both;
+}
+
+@keyframes buka-gambar {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+/* Muncul saat digulir. JS memberi data-gerak sesuai jenis isinya dan menambah .tampil saat terlihat.
+   Animasi memakai fill "backwards", jadi setelah selesai elemen kembali ke gaya biasanya
+   dan tidak menimpa efek sorot. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js [data-gerak] {
+    --mulai: calc(var(--tunda-awal, 0s) + var(--tunda, 0s));
+  }
+
+  /* teks biasa: naik pelan */
+  .js [data-gerak="naik"]:not(.tampil) {
+    opacity: 0;
+  }
+
+  .js [data-gerak="naik"].tampil {
+    animation: naik 0.8s var(--lentur) var(--mulai) backwards;
+  }
+
+  /* kelompok teks: anak-anaknya naik bergiliran */
+  .js [data-gerak="susun"]:not(.tampil) > :not(.kata-pecah) {
+    opacity: 0;
+  }
+
+  .js [data-gerak="susun"].tampil > :not(.kata-pecah) {
+    animation: naik 0.75s var(--lentur) calc(var(--mulai) + var(--n, 0) * 90ms) backwards;
+  }
+
+  /* judul proyek: tiap kata naik dari balik garis dasarnya */
+  .kata-pecah .kata {
+    display: inline-block;
+  }
+
+  .js [data-gerak]:not(.tampil) .kata-pecah .kata {
+    opacity: 0;
+  }
+
+  .js [data-gerak].tampil .kata-pecah .kata {
+    animation: kata-naik 0.8s var(--lentur) calc(var(--mulai) + var(--k, 0) * 60ms) backwards;
+  }
+
+  @keyframes kata-naik {
+    from {
+      transform: translateY(100%);
+      clip-path: inset(-0.3em -0.2em 100% -0.2em);
+    }
+    to {
+      transform: none;
+      clip-path: inset(-0.3em -0.2em -0.3em -0.2em);
+    }
+  }
+
+  /* pengantar: tajam dari kabur, seperti tinta yang meresap */
+  .js [data-gerak="fokus"]:not(.tampil) {
+    opacity: 0;
+  }
+
+  .js [data-gerak="fokus"].tampil {
+    animation: fokus 1.1s ease var(--mulai) backwards;
+  }
+
+  @keyframes fokus {
+    from {
+      opacity: 0;
+      filter: blur(10px);
+    }
+  }
+
+  /* judul bagian: rol tinta menyapu dari kiri, teks tertinggal di belakangnya */
+  .judul-bagian {
+    --rol: var(--biru);
+  }
+
+  .skala .judul-bagian {
+    --rol: var(--sss-kuning);
+  }
+
+  .js [data-gerak="rol"] .judul-isi {
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .js [data-gerak="rol"]:not(.tampil) .judul-isi {
+    -webkit-text-fill-color: transparent;
+  }
+
+  .js [data-gerak="rol"].tampil .judul-isi {
+    animation:
+      rol-latar 1.1s cubic-bezier(0.65, 0, 0.35, 1) var(--mulai) backwards,
+      rol-teks 1.1s linear var(--mulai) backwards;
+  }
+
+  /* warna rol hanya ada selama animasi, supaya tidak tersisa sehelai garis setelahnya */
+  @keyframes rol-latar {
+    0%,
+    100% {
+      background-image: linear-gradient(var(--rol), var(--rol));
+    }
+    0% {
+      background-size: 0 100%;
+      background-position: left;
+    }
+    50% {
+      background-size: 100% 100%;
+      background-position: left;
+    }
+    50.1% {
+      background-size: 100% 100%;
+      background-position: right;
+    }
+    100% {
+      background-size: 0 100%;
+      background-position: right;
+    }
+  }
+
+  @keyframes rol-teks {
+    0%,
+    49% {
+      -webkit-text-fill-color: transparent;
+    }
+    51%,
+    100% {
+      -webkit-text-fill-color: currentcolor;
+    }
+  }
+
+  /* daftar: butir-butirnya jatuh ke garis satu per satu */
+  .js [data-gerak="deret"]:not(.tampil) > li {
+    opacity: 0;
+  }
+
+  .js [data-gerak="deret"].tampil > li {
+    animation: jatuh 0.65s cubic-bezier(0.3, 1.3, 0.6, 1) calc(var(--mulai) + var(--n, 0) * 70ms) backwards;
+  }
+
+  @keyframes jatuh {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+  }
+
+  /* pembatas bab: garis tebal ditarik dari kiri, nomor berputar, teks masuk dari kanan */
+  .js [data-gerak="bab"] {
+    position: relative;
+    border-top-color: transparent;
+  }
+
+  .js [data-gerak="bab"]::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--tinta);
+    transform-origin: left;
+  }
+
+  .js [data-gerak="bab"]:not(.tampil)::before {
+    transform: scaleX(0);
+  }
+
+  .js [data-gerak="bab"].tampil::before {
+    animation: tarik-garis 1.1s cubic-bezier(0.65, 0, 0.25, 1) var(--mulai) backwards;
+  }
+
+  @keyframes tarik-garis {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  .js [data-gerak="bab"]:not(.tampil) .angka > span {
+    transform: none;
+  }
+
+  .js [data-gerak="bab"].tampil .angka > span {
+    animation: nomor-putar 1.5s cubic-bezier(0.3, 0.85, 0.15, 1) calc(var(--mulai) + 0.2s + var(--j, 0) * 0.2s) backwards;
+  }
+
+  @keyframes nomor-putar {
+    from {
+      transform: none;
+    }
+  }
+
+  .js [data-gerak="bab"]:not(.tampil) > :not(.bab-urut) {
+    opacity: 0;
+  }
+
+  .js [data-gerak="bab"].tampil > :not(.bab-urut) {
+    animation: masuk-kanan 0.8s var(--lentur) calc(var(--mulai) + 0.4s + var(--n, 0) * 100ms) backwards;
+  }
+
+  @keyframes masuk-kanan {
+    from {
+      opacity: 0;
+      transform: translateX(36px);
+    }
+  }
+
+  /* gambar: tanda potong tumbuh setelah gambarnya mendarat, lalu keterangannya muncul */
+  .js .masuk-gambar:not(.tampil) {
+    --tanda: 0;
+  }
+
+  .js .masuk-gambar.tampil {
+    transition: --tanda 0.5s ease calc(var(--mulai) + var(--tanda-tunda, 0.55s));
+  }
+
+  .js .masuk-gambar:not(.tampil) figcaption {
+    opacity: 0;
+  }
+
+  .js .masuk-gambar.tampil figcaption {
+    animation: pudar 0.6s ease calc(var(--mulai) + 0.75s) backwards;
+  }
+
+  /* spanduk lebar: dibuka dari kiri seperti gulungan */
+  .js [data-gerak="gulung"]:not(.tampil) img {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .js [data-gerak="gulung"].tampil img {
+    animation: gulung 1.2s cubic-bezier(0.65, 0, 0.25, 1) var(--mulai) backwards;
+  }
+
+  @keyframes gulung {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  [data-gerak="gulung"] {
+    --tanda-tunda: 0.9s;
+  }
+
+  /* X-banner dan roll banner: ditarik naik dari kasetnya */
+  .js [data-gerak="tarik"]:not(.tampil) img {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .js [data-gerak="tarik"].tampil img {
+    animation: tarik 1.1s cubic-bezier(0.3, 0.75, 0.2, 1) var(--mulai) backwards;
+  }
+
+  @keyframes tarik {
+    from {
+      transform: translateY(100%);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      transform: none;
+      clip-path: inset(0);
+    }
+  }
+
+  [data-gerak="tarik"] {
+    --tanda-tunda: 0.8s;
+  }
+
+  /* cetakan mendatar: meluncur masuk dari samping */
+  .js [data-gerak="geser"]:not(.tampil) {
+    opacity: 0;
+  }
+
+  .js [data-gerak="geser"].tampil {
+    animation: geser 0.9s var(--lentur) var(--mulai) backwards;
+  }
+
+  @keyframes geser {
+    from {
+      opacity: 0;
+      transform: translateX(calc(var(--arah, 1) * 56px)) rotate(calc(var(--arah, 1) * 1.5deg));
+    }
+  }
+
+  /* stiker dan bentuk persegi: ditempel dari atas, sedikit memantul */
+  .js [data-gerak="tempel"]:not(.tampil) {
+    opacity: 0;
+  }
+
+  .js [data-gerak="tempel"].tampil {
+    animation: tempel 0.75s cubic-bezier(0.3, 1.45, 0.55, 1) var(--mulai) backwards;
+  }
+
+  @keyframes tempel {
+    0% {
+      opacity: 0;
+      transform: scale(1.22) rotate(var(--putar, 4deg));
+      filter: drop-shadow(0 28px 22px rgb(26 28 72 / 0.3));
+    }
+    45% {
+      opacity: 1;
+    }
+    100% {
+      transform: none;
+      filter: drop-shadow(0 0 0 rgb(26 28 72 / 0));
+    }
+  }
+
+  /* cetakan tegak: dibalik seperti halaman buku */
+  .js [data-gerak="balik"]:not(.tampil) {
+    opacity: 0;
+  }
+
+  .js [data-gerak="balik"].tampil {
+    transform-origin: left center;
+    animation: balik 1s var(--lentur) var(--mulai) backwards;
+  }
+
+  @keyframes balik {
+    0% {
+      opacity: 0;
+      transform: perspective(1400px) rotateY(70deg);
+    }
+    35% {
+      opacity: 1;
+    }
+    100% {
+      transform: perspective(1400px) rotateY(0);
+    }
+  }
+
+  /* logo: grid konstruksinya digambar dulu, logo masuk, lalu grid menghilang */
+  .js [data-gerak="konstruksi"]:not(.tampil) .panel img,
+  .js [data-gerak="konstruksi"]:not(.tampil) figcaption {
+    opacity: 0;
+  }
+
+  .js [data-gerak="konstruksi"].tampil .panel::before {
+    animation: kons-garis 1.8s ease var(--mulai) backwards;
+  }
+
+  .js [data-gerak="konstruksi"].tampil .panel::after {
+    animation: kons-lingkar 1.8s ease var(--mulai) backwards;
+  }
+
+  .js [data-gerak="konstruksi"].tampil .panel img {
+    animation: logo-masuk 0.7s cubic-bezier(0.3, 1.4, 0.55, 1) calc(var(--mulai) + 0.5s) backwards;
+  }
+
+  .js [data-gerak="konstruksi"].tampil figcaption {
+    animation: pudar 0.6s ease calc(var(--mulai) + 0.9s) backwards;
+  }
+
+  @keyframes kons-garis {
+    0% {
+      opacity: 1;
+      clip-path: inset(50%);
+    }
+    35% {
+      opacity: 1;
+      clip-path: inset(0);
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes kons-lingkar {
+    0% {
+      opacity: 1;
+      transform: scale(0) rotate(-90deg);
+    }
+    35% {
+      opacity: 1;
+      transform: none;
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes logo-masuk {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  /* linimasa: baris yang sudah dilewati diberi garis biru */
+  .linimasa li {
+    background: linear-gradient(var(--biru), var(--biru)) left bottom / 0 2px no-repeat;
+    transition: background-size 0.7s var(--lentur);
+  }
+
+  .linimasa li.lewat {
+    background-size: 100% 2px;
+  }
+
+  .linimasa time {
+    transition: color 0.4s ease;
+  }
+
+  .linimasa li.lewat time {
+    color: var(--biru);
+  }
+
+  /* alas potong: bidang-bidang didirikan satu per satu dari lantai, lalu orangnya berjalan masuk */
+  .js .matras.siap-naik .adegan:not(.naik) .benda {
+    opacity: 0;
+  }
+
+  .adegan.naik .benda {
+    transform-origin: 50% 100%;
+    animation: benda-berdiri 0.95s cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--n, 0) * 120ms) backwards;
+  }
+
+  @keyframes benda-berdiri {
+    0% {
+      opacity: 0;
+      transform: perspective(1200px) rotateX(70deg);
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      transform: perspective(1200px) rotateX(0);
+    }
+  }
+
+  .adegan.naik .pendamping {
+    animation: orang-masuk 0.8s var(--lentur) calc(var(--n, 0) * 120ms + 0.6s) backwards;
+  }
+
+  @keyframes orang-masuk {
+    from {
+      opacity: 0;
+      transform: translateX(-32px);
+    }
+  }
+
+  /* tombol dan tautan kontak tertarik sedikit ke arah kursor */
+  .js .magnet {
+    transition-property: background-size, color, border-color, translate;
+    transition-duration: 0.35s, 0.25s, 0.25s, 0.45s;
+    transition-timing-function: var(--lentur), ease, ease, var(--lentur);
+  }
+}
+
+@media print {
+  .kursor,
+  .pita-jalan {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2018,10 +3083,14 @@ figcaption b {
     animation: none;
   }
 
-  .kepala nav,
-  .menu-ikon,
-  .menu-ikon::before,
-  .menu-ikon::after {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
+  }
+
+  .kepala::after {
+    display: none;
   }
 }

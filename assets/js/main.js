@@ -546,4 +546,588 @@
     window.addEventListener("resize", perbaruiPita);
     perbaruiPita();
   }
+
+  /* ---------- Gerak ---------- */
+  // Setiap jenis karya muncul dengan caranya sendiri, dan sebagian gerak menanggapi kursor, ketukan,
+  // dan kecepatan gulir. Semuanya dimatikan kalau pengunjung meminta gerak dikurangi.
+  const bolehGerak = !kurangiGerak.matches;
+  const mouseHalus = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const akar = document.documentElement;
+  const batasi = (n, min, maks) => Math.min(maks, Math.max(min, n));
+
+  // Pegas kecil untuk gerak yang memantul lalu tenang (warna headline, gantungan kunci).
+  const buatPegas = (kaku, redam, terapkan, batas = Infinity) => {
+    let x = 0;
+    let v = 0;
+    let jalan = false;
+    const langkah = () => {
+      v = (v - kaku * x) * redam;
+      x = batasi(x + v, -batas, batas);
+      if (Math.abs(x) < 0.02 && Math.abs(v) < 0.02) {
+        x = v = 0;
+        jalan = false;
+        terapkan(0);
+        return;
+      }
+      terapkan(x);
+      requestAnimationFrame(langkah);
+    };
+    return (dorong) => {
+      v += dorong;
+      if (!jalan) {
+        jalan = true;
+        requestAnimationFrame(langkah);
+      }
+    };
+  };
+
+  // Pengamat yang memakai jendela halaman ini sendiri, juga saat situs dibuka di dalam iframe.
+  const amati = (panggil, opsi = {}) => {
+    try {
+      return new IntersectionObserver(panggil, { root: document, ...opsi });
+    } catch {
+      return new IntersectionObserver(panggil, opsi);
+    }
+  };
+
+  // Headline: tiap huruf jadi span supaya bisa dirapatkan satu per satu seperti huruf spanduk.
+  const judul = document.querySelector(".nama");
+  if (judul) {
+    judul.setAttribute("aria-label", judul.textContent.trim());
+    let i = 0;
+    for (const kata of judul.children) {
+      kata.setAttribute("aria-hidden", "true");
+      kata.innerHTML = [...kata.textContent]
+        .map((h) => `<span class="huruf" style="--i:${i++}">${h}</span>`)
+        .join("");
+    }
+    const huruf = [...judul.querySelectorAll(".huruf")];
+    const pembuka = judul.closest(".pembuka") ?? judul;
+
+    if (!bolehGerak) {
+      judul.classList.add("siap");
+    } else {
+      huruf[huruf.length - 1].addEventListener("animationend", () => judul.classList.add("siap"), { once: true });
+
+      // Pelat cyan dan magenta meleset mengikuti kecepatan kursor dan gulir, lalu kembali register.
+      let rx = 0;
+      let ry = 0;
+      const pasangMeleset = () => {
+        judul.style.setProperty("--rx", rx.toFixed(2));
+        judul.style.setProperty("--ry", ry.toFixed(2));
+        judul.classList.toggle("meleset", Math.abs(rx) + Math.abs(ry) > 0.05);
+      };
+      const melesetX = buatPegas(0.09, 0.8, (n) => ((rx = n), pasangMeleset()), 12);
+      const melesetY = buatPegas(0.09, 0.8, (n) => ((ry = n), pasangMeleset()), 12);
+      let titikAkhir = null;
+      pembuka.addEventListener("pointermove", (e) => {
+        if (titikAkhir && judul.classList.contains("siap")) {
+          melesetX(batasi((titikAkhir[0] - e.clientX) * 0.045, -3, 3));
+          melesetY(batasi((titikAkhir[1] - e.clientY) * 0.045, -3, 3));
+        }
+        titikAkhir = [e.clientX, e.clientY];
+      });
+      pembuka.addEventListener("pointerleave", () => (titikAkhir = null));
+      let gulirAkhir = scrollY;
+      window.addEventListener("scroll", () => {
+        const d = scrollY - gulirAkhir;
+        gulirAkhir = scrollY;
+        if (judul.classList.contains("siap") && judul.getBoundingClientRect().bottom > 0) {
+          melesetY(batasi(d * 0.03, -3, 3));
+        }
+      }, { passive: true });
+
+      // Mouse: huruf di dekat kursor menipis, seperti tinta yang terangkat.
+      if (mouseHalus) {
+        let pusat = [];
+        let antreHuruf = false;
+        let kursorHuruf = null;
+        const ukurHuruf = () => {
+          pusat = huruf.map((el) => {
+            const r = el.getBoundingClientRect();
+            return [r.left + r.width / 2 + scrollX, r.top + r.height / 2 + scrollY];
+          });
+        };
+        judul.addEventListener("animationend", ukurHuruf);
+        const gambarHuruf = () => {
+          antreHuruf = false;
+          if (!kursorHuruf || !judul.classList.contains("siap")) return;
+          if (pusat.length !== huruf.length) ukurHuruf();
+          const jangkau = parseFloat(getComputedStyle(judul).fontSize) * 1.1;
+          huruf.forEach((el, n) => {
+            const d = Math.hypot(pusat[n][0] - kursorHuruf[0], pusat[n][1] - kursorHuruf[1]);
+            const f = Math.max(0, 1 - (d / jangkau) ** 2);
+            el.style.fontVariationSettings = f
+              ? `"wdth" ${(62 + 10 * f).toFixed(1)}, "wght" ${Math.round(800 - 520 * f)}`
+              : "";
+          });
+        };
+        pembuka.addEventListener("pointerenter", ukurHuruf);
+        pembuka.addEventListener("pointermove", (e) => {
+          kursorHuruf = [e.pageX, e.pageY];
+          if (!antreHuruf) {
+            antreHuruf = true;
+            requestAnimationFrame(gambarHuruf);
+          }
+        });
+        pembuka.addEventListener("pointerleave", () => {
+          kursorHuruf = null;
+          huruf.forEach((el) => (el.style.fontVariationSettings = ""));
+        });
+        window.addEventListener("resize", ukurHuruf);
+      }
+
+      // Klik atau ketuk headline: gelombang tipis-tebal dari kiri ke kanan, pelatnya ikut terguncang.
+      judul.addEventListener("click", () => {
+        if (!judul.classList.contains("siap")) return;
+        judul.classList.remove("gelombang");
+        void judul.offsetWidth;
+        judul.classList.add("gelombang");
+        melesetX(2.5);
+        melesetY(-1.5);
+      });
+      huruf[huruf.length - 1].addEventListener("animationend", (e) => {
+        if (e.animationName === "huruf-gelombang") judul.classList.remove("gelombang");
+      });
+    }
+  }
+
+  // Alas potong: garis ukur lebar dan tinggi tiap benda. Tampil saat disorot, atau diketuk di layar sentuh.
+  const alas = document.querySelector(".matras");
+  if (alas) {
+    const cm = (n) => `${String(Math.round(parseFloat(n) * 10) / 10).replace(".", ",")} cm`;
+    alas.querySelectorAll(".benda").forEach((b) => {
+      const w = b.style.getPropertyValue("--w");
+      const h = b.style.getPropertyValue("--h");
+      if (!w || !h || !b.querySelector(":scope > .rupa")) return;
+      b.insertAdjacentHTML(
+        "beforeend",
+        `<span class="ukur ukur-l" aria-hidden="true"><i>${cm(w)}</i></span>` +
+          `<span class="ukur ukur-t" aria-hidden="true"><i>${cm(h)}</i></span>`
+      );
+    });
+    alas.addEventListener("click", (e) => {
+      if (e.pointerType === "mouse") return;
+      const rupa = e.target.closest(".benda > .rupa");
+      const benda = rupa?.parentElement;
+      alas.querySelectorAll(".benda.ukur-on").forEach((b) => b !== benda && b.classList.remove("ukur-on"));
+      benda?.classList.toggle("ukur-on");
+    });
+  }
+
+  if (bolehGerak && "IntersectionObserver" in window) {
+    const beri = (pilih, gerak) =>
+      document.querySelectorAll(pilih).forEach((el) => {
+        if (!el.dataset.gerak) el.dataset.gerak = gerak;
+      });
+    const urutkan = (anak) => [...anak].forEach((el, n) => el.style.setProperty("--n", n));
+
+    // Gambar: cara munculnya mengikuti bentuk cetakannya.
+    const jenisGambar = (fig) => {
+      const img = fig.querySelector("img");
+      const r = img ? +img.getAttribute("width") / +img.getAttribute("height") || 1.5 : 1.5;
+      return r >= 2.2 ? "gulung" : r >= 1.15 ? "geser" : r >= 0.85 ? "tempel" : r >= 0.5 ? "balik" : "tarik";
+    };
+    document.querySelectorAll(".pasfoto, .tentang-foto").forEach((fig) => {
+      fig.dataset.gerak = "tempel";
+      fig.classList.add("masuk-gambar");
+      fig.style.setProperty("--putar", "-5deg");
+    });
+    const kelompok = document.querySelectorAll(".proyek-gambar, .proses-logo, .sss-foto, .studi > li");
+    kelompok.forEach((k) =>
+      k.querySelectorAll(":scope > figure").forEach((fig, n) => {
+        fig.dataset.gerak = jenisGambar(fig);
+        fig.classList.add("masuk-gambar");
+        const arah = n % 2 ? -1 : 1;
+        fig.style.setProperty("--arah", arah);
+        fig.style.setProperty("--putar", `${arah * (3 + ((n * 5) % 4))}deg`);
+      })
+    );
+    document.querySelectorAll(".plakat-bingkai").forEach((el) => {
+      el.dataset.gerak = "naik";
+      el.classList.add("masuk-gambar");
+    });
+    beri(".lembar-logo > figure", "konstruksi");
+
+    // Judul bagian dirol tinta; teksnya dibungkus supaya rolnya mengikuti tiap baris.
+    document.querySelectorAll(".judul-bagian").forEach((h) => {
+      const isi = document.createElement("span");
+      isi.className = "judul-isi";
+      isi.append(...h.childNodes);
+      h.append(isi);
+      h.dataset.gerak = "rol";
+    });
+    beri(".pengantar-bagian", "fokus");
+
+    // Judul proyek: dipecah per kata supaya kata-katanya naik bergiliran.
+    document.querySelectorAll(".proyek-teks h4").forEach((h) => {
+      const kata = h.textContent.trim().split(/\s+/);
+      h.textContent = "";
+      kata.forEach((k, n) => {
+        if (n) h.append(" ");
+        const s = document.createElement("span");
+        s.className = "kata";
+        s.style.setProperty("--k", n);
+        s.textContent = k;
+        h.append(s);
+      });
+      h.classList.add("kata-pecah");
+    });
+    document.querySelectorAll(".proyek-teks, .studi .isi, .sss-teks, .kontak-besar").forEach((el) => {
+      el.dataset.gerak = "susun";
+      urutkan([...el.children].filter((a) => !a.classList.contains("kata-pecah")));
+    });
+    document.querySelectorAll(".bab-daftar, .plakat-daftar").forEach((el) => {
+      el.dataset.gerak = "deret";
+      urutkan(el.children);
+    });
+    beri(".studi .waktu, .tentang-isi > p, .kontak-lain", "naik");
+
+    // Pembatas bab: nomornya diganti kolom angka yang berputar seperti nomorator.
+    document.querySelectorAll(".bab-kepala").forEach((kepalaBab) => {
+      kepalaBab.dataset.gerak = "bab";
+      urutkan([...kepalaBab.children].filter((a) => !a.classList.contains("bab-urut")));
+      const nomor = kepalaBab.querySelector(".bab-urut");
+      const teks = nomor?.firstChild;
+      if (!teks || teks.nodeType !== Node.TEXT_NODE) return;
+      const angka = teks.textContent.trim();
+      const bacaan = document.createElement("span");
+      bacaan.className = "sr-saja";
+      bacaan.textContent = angka;
+      const putar = document.createElement("span");
+      putar.setAttribute("aria-hidden", "true");
+      [...angka].forEach((d, j) => {
+        const kolom = document.createElement("span");
+        kolom.className = "angka";
+        const isi = document.createElement("span");
+        isi.style.setProperty("--k", 10 + +d);
+        isi.style.setProperty("--j", j);
+        isi.textContent = Array.from({ length: 11 + +d }, (_, n) => n % 10).join("\n");
+        kolom.append(isi);
+        putar.append(kolom);
+      });
+      teks.replaceWith(bacaan, putar);
+    });
+
+    const pengamat = amati(
+      (entri) => {
+        let n = 0;
+        for (const e of entri) {
+          if (!e.isIntersecting) continue;
+          // Yang muncul bersamaan diberi jeda berurutan.
+          e.target.style.setProperty("--tunda", `${Math.min(n++, 4) * 80}ms`);
+          e.target.classList.add("tampil");
+          pengamat.unobserve(e.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    document.querySelectorAll("[data-gerak]").forEach((el) => pengamat.observe(el));
+
+    // Alas potong: bidang-bidang didirikan satu per satu saat alas terlihat dan setiap kali acara diganti.
+    if (alas) {
+      alas.querySelectorAll(".adegan").forEach((adegan) =>
+        adegan.querySelectorAll(".benda").forEach((b, k) => b.style.setProperty("--n", k))
+      );
+      alas.classList.add("siap-naik");
+      const naikkan = () => {
+        const adegan = alas.querySelector(".adegan:not([hidden])");
+        if (!adegan) return;
+        alas.querySelectorAll(".adegan.naik").forEach((a) => a.classList.remove("naik"));
+        void adegan.offsetWidth;
+        adegan.classList.add("naik");
+      };
+      let alasTerlihat = false;
+      amati(([e]) => {
+        if (e.isIntersecting && !alasTerlihat) {
+          alasTerlihat = true;
+          naikkan();
+        }
+      }, { threshold: 0.25 }).observe(alas);
+      new MutationObserver(() => alasTerlihat && naikkan()).observe(alas, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["hidden"],
+      });
+    }
+
+    // Linimasa: baris yang sudah dilewati garis tengah layar diberi garis biru.
+    const baris = [...document.querySelectorAll(".linimasa li")];
+    if (baris.length) {
+      let antreLini = false;
+      const perbaruiLini = () => {
+        antreLini = false;
+        const garis = innerHeight * 0.6;
+        baris.forEach((li) => li.classList.toggle("lewat", li.getBoundingClientRect().top < garis));
+      };
+      window.addEventListener("scroll", () => {
+        if (!antreLini) {
+          antreLini = true;
+          requestAnimationFrame(perbaruiLini);
+        }
+      }, { passive: true });
+      perbaruiLini();
+    }
+
+    // Second Shift Studio: logonya digantung seperti gantungan kunci; diayun kursor atau ketukan.
+    const logoSss = document.querySelector(".sss-teks .logo-sss");
+    if (logoSss) {
+      const gantung = document.createElement("span");
+      gantung.className = "gantungan";
+      logoSss.replaceWith(gantung);
+      gantung.append(logoSss);
+      const ayun = buatPegas(0.025, 0.985, (a) => gantung.style.setProperty("--ayun", a.toFixed(2)), 28);
+      gantung.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "mouse") ayun(batasi(e.movementX * 0.04, -1.2, 1.2));
+      });
+      gantung.addEventListener("click", () => ayun(Math.random() < 0.5 ? -2.4 : 2.4));
+      amati(([e], o) => {
+        if (!e.isIntersecting) return;
+        setTimeout(() => ayun(1.8), 500);
+        o.disconnect();
+      }, { threshold: 0.9 }).observe(gantung);
+    }
+
+    // Pita berjalan: lajunya mengikuti kecepatan gulir, arahnya mengikuti arah gulir, melambat saat disorot.
+    const pita = document.querySelector(".pita-jalan");
+    if (pita) {
+      const isi = pita.querySelector(".pita-isi");
+      const grup = isi.firstElementChild;
+      for (let n = 0; n < 3; n++) isi.append(grup.cloneNode(true));
+      let lebar = grup.offsetWidth;
+      const ukurPita = () => (lebar = grup.offsetWidth);
+      window.addEventListener("resize", ukurPita);
+      document.fonts?.ready.then(ukurPita);
+      let x = 0;
+      let laju = 0;
+      let arah = 1;
+      let dorong = 0;
+      let lambat = false;
+      let terlihat = false;
+      let raf = 0;
+      const langkah = () => {
+        dorong *= 0.92;
+        const target = arah * (lambat ? 0.25 : 1) * 0.9 + dorong;
+        laju += (target - laju) * 0.08;
+        x -= laju;
+        if (lebar) x = ((x % lebar) - lebar) % lebar;
+        const miring = batasi(-dorong * 1.4, -10, 10);
+        isi.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0) skewX(${miring.toFixed(2)}deg)`;
+        raf = terlihat ? requestAnimationFrame(langkah) : 0;
+      };
+      let gulirPita = scrollY;
+      window.addEventListener("scroll", () => {
+        const d = scrollY - gulirPita;
+        gulirPita = scrollY;
+        if (!terlihat || !d) return;
+        arah = Math.sign(d);
+        dorong = batasi(dorong + d * 0.12, -24, 24);
+      }, { passive: true });
+      pita.addEventListener("pointerenter", () => (lambat = true));
+      pita.addEventListener("pointerleave", () => (lambat = false));
+      amati(([e]) => {
+        terlihat = e.isIntersecting;
+        if (terlihat && !raf) raf = requestAnimationFrame(langkah);
+      }).observe(pita);
+    }
+  }
+
+  if (bolehGerak && mouseHalus) {
+    // Tautan kontak: hurufnya berombak saat disorot.
+    document.querySelectorAll(".kontak-besar a").forEach((a) => {
+      const teks = a.textContent.trim();
+      a.setAttribute("aria-label", teks);
+      a.textContent = "";
+      let i = 0;
+      teks.split(" ").forEach((kata, n) => {
+        if (n) a.append(" ");
+        const k = document.createElement("span");
+        k.className = "kata-k";
+        for (const h of kata) {
+          const s = document.createElement("span");
+          s.className = "huruf-k";
+          s.style.setProperty("--i", i++);
+          s.textContent = h;
+          k.append(s);
+        }
+        a.append(k);
+      });
+      a.addEventListener("pointerenter", () => {
+        a.classList.remove("ombak");
+        void a.offsetWidth;
+        a.classList.add("ombak");
+      });
+    });
+
+    // Tombol dan tautan kontak tertarik sedikit ke arah kursor.
+    document.querySelectorAll(".tombol, .kontak-besar a").forEach((el) => {
+      el.classList.add("magnet");
+      let gx = 0;
+      let gy = 0;
+      el.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - (r.left - gx + r.width / 2)) / r.width;
+        const y = (e.clientY - (r.top - gy + r.height / 2)) / r.height;
+        gx = x * Math.min(16, r.width * 0.1);
+        gy = y * 10;
+        el.style.translate = `${gx.toFixed(1)}px ${gy.toFixed(1)}px`;
+      });
+      el.addEventListener("pointerleave", () => {
+        gx = gy = 0;
+        el.style.translate = "";
+      });
+    });
+
+    // Kursor tanda register yang mengikuti mouse dan memberi tahu apa yang bisa dilakukan.
+    const kursor = document.createElement("div");
+    kursor.className = "kursor";
+    kursor.setAttribute("aria-hidden", "true");
+    kursor.innerHTML = '<span class="kursor-label"></span>';
+    document.body.append(kursor);
+    const label = kursor.firstElementChild;
+    let tx = 0;
+    let ty = 0;
+    let kx = 0;
+    let ky = 0;
+    let adaKursor = false;
+    let jalanKursor = false;
+    const gerakKursor = () => {
+      kx += (tx - kx) * 0.3;
+      ky += (ty - ky) * 0.3;
+      kursor.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0)`;
+      jalanKursor = Math.abs(tx - kx) + Math.abs(ty - ky) > 0.2;
+      if (jalanKursor) requestAnimationFrame(gerakKursor);
+    };
+    const konteks = (t) => {
+      if (!t || t.closest("dialog")) return null;
+      let el;
+      if ((el = t.closest("a.perbesar"))) return ["Lihat", el];
+      if ((el = t.closest(".nama.siap"))) return ["Klik", el];
+      if ((el = t.closest(".gantungan"))) return ["Ayun", el];
+      if ((el = t.closest(".plakat-panggung.aktif-3d"))) return ["Putar", el];
+      if ((el = t.closest(".matras")) && el.scrollWidth > el.clientWidth + 4) return ["Seret", el];
+      if (t.closest("a, button, [role='tab'], input, label, summary")) return ["", "tautan"];
+      return ["", null];
+    };
+    const perbaruiKursor = (t) => {
+      const k = konteks(t);
+      kursor.classList.toggle("ada", !!k);
+      if (!k) {
+        akar.classList.remove("kursor-sembunyi");
+        return;
+      }
+      const [teks, el] = k;
+      kursor.classList.toggle("label", !!teks);
+      kursor.classList.toggle("tautan", el === "tautan");
+      if (teks) {
+        label.textContent = teks;
+        kursor.dataset.warna = el.closest(".skala, .sss") ? "kuning" : "";
+      }
+      akar.classList.toggle("kursor-sembunyi", !!teks);
+    };
+
+    // Gambar yang bisa diperbesar miring mengikuti kursor, dengan kilap di titik kursor.
+    const bisaMiring = "a.perbesar, .pasfoto .potong, .tentang-foto .potong";
+    let miring = null;
+    let kotak = null;
+    const lepasMiring = () => {
+      miring?.classList.remove("miring");
+      miring = kotak = null;
+    };
+    const aturMiring = (t, px, py) => {
+      const el = t?.closest(bisaMiring) ?? null;
+      if (!el) return lepasMiring();
+      if (el !== miring) {
+        lepasMiring();
+        miring = el;
+        const r = el.getBoundingClientRect();
+        kotak = { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height };
+      }
+      const mx = batasi((px - kotak.x) / kotak.w, 0, 1);
+      const my = batasi((py - kotak.y) / kotak.h, 0, 1);
+      const maks = batasi(2200 / kotak.w, 2.5, 9);
+      el.style.setProperty("--miring-x", ((0.5 - my) * 2 * maks).toFixed(2));
+      el.style.setProperty("--miring-y", ((mx - 0.5) * 2 * maks).toFixed(2));
+      el.style.setProperty("--sorot-x", `${(mx * 100).toFixed(1)}%`);
+      el.style.setProperty("--sorot-y", `${(my * 100).toFixed(1)}%`);
+      el.classList.add("miring");
+    };
+
+    let antreKursor = false;
+    let sasaran = null;
+    const olah = () => {
+      antreKursor = false;
+      if (!adaKursor) return;
+      perbaruiKursor(sasaran);
+      aturMiring(sasaran, tx + scrollX, ty + scrollY);
+    };
+    const antre = () => {
+      if (!antreKursor) {
+        antreKursor = true;
+        requestAnimationFrame(olah);
+      }
+    };
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!adaKursor) {
+        // Muncul langsung di posisi kursor, tidak terbang dari pojok.
+        kx = tx;
+        ky = ty;
+        adaKursor = true;
+      }
+      sasaran = e.target;
+      if (!jalanKursor) {
+        jalanKursor = true;
+        requestAnimationFrame(gerakKursor);
+      }
+      antre();
+    }, { passive: true });
+    // Saat digulir tanpa menggerakkan mouse, benda di bawah kursor berganti.
+    window.addEventListener("scroll", () => {
+      if (!adaKursor) return;
+      sasaran = document.elementFromPoint(tx, ty);
+      antre();
+    }, { passive: true });
+    const sembunyikan = () => {
+      adaKursor = false;
+      kursor.classList.remove("ada");
+      akar.classList.remove("kursor-sembunyi");
+      lepasMiring();
+    };
+    document.addEventListener("pointerout", (e) => {
+      if (!e.relatedTarget && e.pointerType === "mouse") sembunyikan();
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return sembunyikan();
+      kursor.classList.add("tekan");
+    });
+    document.addEventListener("pointerup", () => kursor.classList.remove("tekan"));
+    // Lightbox dibuka atau ditutup: tanyakan lagi apa yang ada di bawah kursor.
+    document.addEventListener("click", () => setTimeout(() => {
+      if (!adaKursor) return;
+      sasaran = document.elementFromPoint(tx, ty);
+      antre();
+    }, 0));
+  }
+
+  // Garis biru tipis di bawah kepala situs menunjukkan seberapa jauh halaman sudah dibaca.
+  if (kepalaSitus) {
+    let antreGulir = false;
+    const perbaruiGulir = () => {
+      antreGulir = false;
+      const jarak = document.documentElement.scrollHeight - innerHeight;
+      kepalaSitus.style.setProperty("--gulir", jarak > 0 ? Math.min(1, scrollY / jarak).toFixed(4) : 0);
+    };
+    window.addEventListener("scroll", () => {
+      if (!antreGulir) {
+        antreGulir = true;
+        requestAnimationFrame(perbaruiGulir);
+      }
+    }, { passive: true });
+    window.addEventListener("resize", perbaruiGulir);
+    perbaruiGulir();
+  }
 })();
