@@ -7,3 +7,6 @@ bahan-bi/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Hasil node bangun.mjs (untuk Cloudflare Pages)
+dist/

@@ -2,7 +2,7 @@
 
 Situs portofolio pribadi Zikra Afnadi, desainer grafis di Lhokseumawe, Aceh. Isinya karya terpilih: logo, kemasan, menu, spanduk, konten media sosial, dan studi kasus UI/UX.
 
-**Lihat situsnya:** https://zikraaf.github.io/portofolio
+**Lihat situsnya:** https://zikraafnadi.my.id
 
 ## Isi situs
 
@@ -13,7 +13,7 @@ Situs portofolio pribadi Zikra Afnadi, desainer grafis di Lhokseumawe, Aceh. Isi
 
 ## Teknis
 
-Situs statis berisi HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa proses build.
+Situs statis berisi HTML, CSS, dan JavaScript biasa, tanpa framework. Situsnya di-hosting di Cloudflare Pages.
 
 | File | Isi |
 | --- | --- |
@@ -21,6 +21,7 @@ Situs statis berisi HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa p
 | `assets/css/style.css` | tampilan |
 | `assets/js/main.js` | zoom alas potong, geser dengan mouse, dan lightbox gambar |
 | `assets/img/` | gambar karya dalam format WebP |
+| `bangun.mjs` | menyalin halaman dan aset yang dipakainya ke `dist/` untuk Cloudflare Pages |
 
 Hurufnya [Archivo](https://fonts.google.com/specimen/Archivo), dimuat dari Google Fonts.
 

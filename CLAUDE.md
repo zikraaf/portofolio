@@ -194,8 +194,10 @@ Folder sumber ini hanya ada di laptop utama, tidak ikut ke repo:
 - **Artifact claude.ai:** slug `39173158-4140-44c6-9102-c7f4a8efda60` (https://claude.ai/artifact/83tVgPVZPaRWvGP9K1b4VD). Artifact ini tidak ikut berubah saat ada push ke GitHub. Terbitkan ulang lewat `publish_files` dengan slug tersebut, dan jangan sertakan `porto-old/`, `foto-profile/`, `bahan-bi/`, atau file ini.
   - Kirim hanya file yang dipakai halaman (`index.html`, CSS, JS, dan gambar yang dirujuk), dengan `mode: "replace"` supaya gambar yang sudah dibuang ikut hilang dari artifact.
   - Per 2026-12-14, `publish_files` menolak path di `D:\Portofolio` ("only files this session is allowed to read"). Salin dulu file-filenya ke folder scratchpad sesi, dengan struktur folder yang sama, lalu terbitkan dari sana.
-- **Rencana go-live, setelah konten selesai diseleksi:**
-  1. Hapus file ini.
-  2. Ringkas riwayat commit jadi satu, supaya gambar yang sudah dibuang tidak tersisa di riwayat.
-  3. Jadikan repo publik.
-  4. Nyalakan GitHub Pages. Situs akan ada di https://zikraaf.github.io/portofolio.
+- **Hosting: Cloudflare Pages (dipilih 2026-12-15), dengan domain `zikraafnadi.my.id`.**
+  - Repo tetap privat. Cloudflare mengambil dari GitHub, dan setiap push ke `main` langsung terbit.
+  - Pengaturan proyek Pages: framework preset None, build command `node bangun.mjs`, build output directory `dist`.
+  - `bangun.mjs` menyalin hanya `index.html` dan aset yang dirujuknya (lewat HTML, CSS, dan JS) ke `dist/`. Karena itu CLAUDE.md, README.md, dan gambar yang tidak dipakai tidak ikut tayang. Skrip gagal kalau ada berkas yang dirujuk tapi tidak ada. Kalau menambah jenis aset baru (misalnya font lokal atau ikon), pastikan ekstensinya tertangkap `POLA_ASET` di skrip itu.
+  - Domain dibeli Zikra di registrar Indonesia (Cloudflare tidak menjual .id). Nameserver-nya diarahkan ke Cloudflare, karena Pages hanya bisa memakai domain apex kalau domainnya menjadi zona Cloudflare.
+  - Situs di domain itu publik, termasuk karya di daftar pelanggaran kurasi di atas. Daftar itu tetap perlu direvisi bersama Zikra.
+  - Kalau suatu saat repo dijadikan publik: hapus file ini dan ringkas riwayat commit jadi satu dulu, supaya catatan ini dan gambar yang sudah dibuang tidak tersisa di riwayat.
