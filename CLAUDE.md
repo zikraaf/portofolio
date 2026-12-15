@@ -152,7 +152,10 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   - Area kontur (antara cetakan dan garis potong) tetap bening.
   - Dari belakang terlihat tinta putih seluas area cetak, bukan cerminan gambar depan.
   - Fungsinya `akrilik()` di main.js. Lapisannya: tepi dari tumpukan cincin kontur, lalu tinta putih (`.lapis.putih`, dari gambar depan yang diputihkan lewat CSS), kaca tipis (`.lapis.kaca`), dan cetakan (`.lapis.cetak`).
-  - Tumpukan lapisan tidak terlihat kalau dipandang tepat dari samping. Karena itu ada bidang tegak `span.samping` setebal akrilik (atau alas bergambar) yang muncul dalam ±12° dari 90°, sementara `.lapis.tepi` dan `.lapis.padat` memudar. Kepekatannya diatur `putar()` lewat `--samping`. Perbaikan ini sama dengan skill `akrilik-3d` (2026-12-15).
+  - Tumpukan lapisan tidak terlihat kalau dipandang tepat dari samping, dan dari dekat 90° tampak seperti duri. Karena itu ada bidang yang muncul dalam ±12° dari 90°. Kepekatannya diatur `putar()` lewat `--samping` (2026-12-15):
+    - akrilik: satu `span.samping` setebal akrilik di tengah, sementara `.lapis.tepi` memudar
+    - alas bergambar: kotak dari dua ujung dan atap (`span.samping.ujung`, `span.samping.atap`) berwarna polos `data-alas-warna`. Tumpukan alasnya tidak dipudarkan, supaya alas tetap terlihat walau browser gagal menggambar kotaknya. Jangan memakai gambar siluet yang diperbesar sebagai warnanya: Chrome menggambarnya memudar di tepi, sehingga tumpukan di belakangnya tembus seperti serat.
+    - Skill `akrilik-3d` masih memakai cara lama untuk alas bergambar (satu bidang di tengah, tumpukan dipudarkan).
 - Satu plakat = satu `button.plakat-pilih` di `ul.plakat-daftar`. Ketiga gambarnya harus berukuran piksel sama, dengan bingkai seluas garis potong:
   - `data-depan`: hanya area cetak, latar transparan. Bagian yang tidak dicetak harus transparan.
   - `data-sisi`: siluet bentuk potong penuh, warna polos `#c9e4df`, dipakai sebagai kaca
@@ -160,7 +163,7 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   - `data-ukuran="LEBAR TINGGI TEBAL"` dalam cm
   - `data-alas="L T D; L T D"`: balok alas dari bawah ke atas.
     - Warnanya diambil dari `data-alas-warna`. Bisa satu warna untuk semua balok, atau satu warna per balok dipisah titik koma, misalnya `"#c9cbce; #16295e"`.
-    - Untuk alas bergambar, pakai satu alas saja dengan `data-alas-depan` dan `data-alas-sisi`. Alas trapesium dibuat dengan cara ini.
+    - Untuk alas bergambar, pakai satu alas saja dengan `data-alas-depan` dan `data-alas-sisi`. Alas trapesium dibuat dengan cara ini. Isi juga `data-alas-warna` dengan warna siluetnya (warna `data-alas-sisi`), karena warna itu dipakai saat alas dilihat dari samping.
 - Gambar akriliknya diekspor dari file CDR dengan latar transparan. Yang dipilih hanya objek plakatnya: tanpa alas, foto referensi, dan garis ukur. Garis potong luarnya diekspor dua kali:
   - untuk `data-depan`: tanpa isi dan tanpa garis tepi, tapi tetap ikut dipilih supaya bingkainya sama
   - untuk siluet (`data-sisi` dan `data-tepi`): diisi putih tanpa garis tepi

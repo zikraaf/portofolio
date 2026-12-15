@@ -288,29 +288,47 @@
 
     const jumlahLapis = (D) => Math.max(2, Math.min(64, Math.round(D / 1.4)));
 
-    // Tumpukan bidang tidak terlihat kalau dipandang tepat dari samping (luasnya nol). Bidang
-    // tegak ini menggantikannya di sekitar 90°: dari samping, pelat yang bentuknya menyambung
-    // selalu tampak sebagai persegi panjang setebal D dan setinggi H. Kepekatannya diatur
-    // putar() lewat --samping. src = siluet benda bergambar: yang tampil jalur tengahnya dalam
-    // skala asli (lebar W), jadi warnanya ikut siluet; tanpa src dipakai warna tepi akrilik.
-    const samping = (H, D, bawah, src, W) => {
+    // Tumpukan bidang tidak terlihat kalau dipandang tepat dari samping (luasnya nol), dan
+    // dari dekat 90° tampak seperti duri. Bidang-bidang di bawah ini mengisinya dalam ±12° dari
+    // tampak samping; kepekatannya diatur putar() lewat --samping.
+
+    // Akrilik: satu bidang tegak di tengah, setebal D dan setinggi H, berwarna tepi akrilik.
+    // Cincin konturnya memudar, karena dari samping pelat tipis memang tampak persegi panjang.
+    const samping = (H, D, bawah) => {
       const el = document.createElement("span");
       el.className = "samping";
-      el.style.cssText =
-        `width:${D}px;height:${H}px;left:${-D / 2}px;bottom:${bawah}px;transform:rotateY(90deg)` +
-        (src ? `;background:url("${String(src).replace(/"/g, "%22")}") 50% 0/${W}px ${H}px no-repeat` : "");
+      el.style.cssText = `width:${D}px;height:${H}px;left:${-D / 2}px;bottom:${bawah}px;transform:rotateY(90deg)`;
       return el;
     };
 
+    // Benda padat (alas bergambar): kotak W×H×D dari dua ujung dan atap, seperti sisi balok,
+    // dengan warna polos seperti siluetnya (data-alas-warna). Hanya sisi yang menghadap kamera
+    // yang tampil. Kotak ini menutupi tumpukan siluet di dalamnya, jadi tumpukannya tidak perlu
+    // dipudarkan, dan alas tetap terlihat walau browser gagal menggambar kotaknya. Kotaknya 1 px
+    // lebih besar supaya tepi siluet yang menyentuh bingkai gambar tidak berebut tampil dengannya.
+    // Warnanya sengaja polos: gambar siluet yang diperbesar jauh digambar memudar di tepinya.
+    const kotakSamping = (warna, W, H, D, bawah) => {
+      return [
+        ["ujung", D, H, bawah, `rotateY(-90deg) translateZ(${W / 2 + 1}px)`],
+        ["ujung", D, H, bawah, `rotateY(90deg) translateZ(${W / 2 + 1}px)`],
+        ["atap", W, D, bawah + H / 2 - D / 2, `rotateX(90deg) translateZ(${H / 2 + 1}px)`],
+      ].map(([kelas, w, h, b, ubah]) => {
+        const el = document.createElement("span");
+        el.className = `samping ${kelas}`;
+        el.style.cssText = `width:${w}px;height:${h}px;left:${-w / 2}px;bottom:${b}px;transform:${ubah};background:${warna}`;
+        return el;
+      });
+    };
+
     // Benda padat (alas bergambar): ketebalan dari tumpukan siluet, muka depan memakai gambar asli.
-    const tebal = ({ depan, sisi, belakang }, W, H, D, bawah) => {
+    const tebal = ({ depan, sisi, belakang }, W, H, D, bawah, warna) => {
       const frag = document.createDocumentFragment();
       const n = jumlahLapis(D);
       for (let i = 0; i <= n; i++) {
         const z = -D / 2 + (D * i) / n;
-        frag.append(bidang(i === n ? depan : i === 0 ? belakang : sisi, W, H, z, bawah, i === n ? "lapis padat muka" : "lapis padat"));
+        frag.append(bidang(i === n ? depan : i === 0 ? belakang : sisi, W, H, z, bawah, i === n ? "lapis muka" : "lapis"));
       }
-      frag.append(samping(H, D, bawah, sisi, W));
+      frag.append(...kotakSamping(warna, W, H, D, bawah));
       return frag;
     };
 
@@ -391,7 +409,7 @@
       let y = 0;
       alas.forEach(([aw, ah, ad], i) => {
         if (d.alasDepan) {
-          isi.push(tebal({ depan: d.alasDepan, sisi: d.alasSisi, belakang: d.alasSisi }, aw * k, ah * k, ad * k, y * k));
+          isi.push(tebal({ depan: d.alasDepan, sisi: d.alasSisi, belakang: d.alasSisi }, aw * k, ah * k, ad * k, y * k, warnaAlas[i] ?? warnaAlas[0]));
         } else {
           isi.push(balok(aw * k, ah * k, ad * k, y * k, warnaAlas[i] ?? warnaAlas[0]));
         }
@@ -401,7 +419,7 @@
       if (d.tepi) {
         isi.push(akrilik({ depan: d.depan, sisi: d.sisi, tepi: d.tepi }, w * k, h * k, D, y * k));
       } else {
-        isi.push(tebal({ depan: d.depan, sisi: d.sisi, belakang: d.sisi }, w * k, h * k, D, y * k));
+        isi.push(tebal({ depan: d.depan, sisi: d.sisi, belakang: d.sisi }, w * k, h * k, D, y * k, "#c9e4df"));
       }
       model.replaceChildren(...isi);
       putar();
