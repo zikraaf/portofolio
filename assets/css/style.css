@@ -1171,6 +1171,21 @@ figcaption b {
   backface-visibility: hidden;
 }
 
+/* tepi tampak samping, muncul hanya di sekitar 90° (lihat fungsi samping di main.js) */
+.plakat-model .samping {
+  position: absolute;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.35), transparent 40%, rgba(0, 0, 0, 0.06)), #a8d2ca;
+  backface-visibility: visible;
+  opacity: var(--samping, 0);
+}
+
+/* tumpukan bidang memudar saat bidang samping muncul, supaya tidak tampak seperti duri */
+.plakat-model .lapis.tepi,
+.plakat-model .lapis.padat {
+  opacity: calc(1 - var(--samping, 0));
+}
+
 .plakat-model .balok {
   transform-style: preserve-3d;
 }

@@ -288,14 +288,29 @@
 
     const jumlahLapis = (D) => Math.max(2, Math.min(64, Math.round(D / 1.4)));
 
+    // Tumpukan bidang tidak terlihat kalau dipandang tepat dari samping (luasnya nol). Bidang
+    // tegak ini menggantikannya di sekitar 90°: dari samping, pelat yang bentuknya menyambung
+    // selalu tampak sebagai persegi panjang setebal D dan setinggi H. Kepekatannya diatur
+    // putar() lewat --samping. src = siluet benda bergambar: yang tampil jalur tengahnya dalam
+    // skala asli (lebar W), jadi warnanya ikut siluet; tanpa src dipakai warna tepi akrilik.
+    const samping = (H, D, bawah, src, W) => {
+      const el = document.createElement("span");
+      el.className = "samping";
+      el.style.cssText =
+        `width:${D}px;height:${H}px;left:${-D / 2}px;bottom:${bawah}px;transform:rotateY(90deg)` +
+        (src ? `;background:url("${String(src).replace(/"/g, "%22")}") 50% 0/${W}px ${H}px no-repeat` : "");
+      return el;
+    };
+
     // Benda padat (alas bergambar): ketebalan dari tumpukan siluet, muka depan memakai gambar asli.
     const tebal = ({ depan, sisi, belakang }, W, H, D, bawah) => {
       const frag = document.createDocumentFragment();
       const n = jumlahLapis(D);
       for (let i = 0; i <= n; i++) {
         const z = -D / 2 + (D * i) / n;
-        frag.append(bidang(i === n ? depan : i === 0 ? belakang : sisi, W, H, z, bawah, i === n ? "lapis muka" : "lapis"));
+        frag.append(bidang(i === n ? depan : i === 0 ? belakang : sisi, W, H, z, bawah, i === n ? "lapis padat muka" : "lapis padat"));
       }
+      frag.append(samping(H, D, bawah, sisi, W));
       return frag;
     };
 
@@ -308,6 +323,7 @@
       const frag = document.createDocumentFragment();
       const n = jumlahLapis(D);
       for (let i = 0; i <= n; i++) frag.append(bidang(tepi, W, H, -D / 2 + (D * i) / n, bawah, "lapis tepi"));
+      frag.append(samping(H, D, bawah));
       frag.append(bidang(depan, W, H, D / 2 - 0.6, bawah, "lapis putih"));
       frag.append(bidang(sisi, W, H, D / 2 - 0.3, bawah, "lapis kaca"));
       frag.append(bidang(depan, W, H, D / 2, bawah, "lapis muka cetak"));
@@ -338,6 +354,9 @@
 
     const putar = () => {
       model.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      // bidang samping muncul hanya dalam ±12° dari tampak samping
+      const miring = Math.abs(Math.sin((ry * Math.PI) / 180));
+      model.style.setProperty("--samping", String(Math.max(0, Math.min(1, (miring - 0.978) / 0.02))));
       const derajat = Math.round(((ry % 360) + 540) % 360 - 180);
       panggung.setAttribute("aria-valuenow", String(derajat));
       panggung.setAttribute("aria-valuetext", `${namaPlakat(aktif)}, diputar ${derajat} derajat`);

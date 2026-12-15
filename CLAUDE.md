@@ -152,6 +152,7 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   - Area kontur (antara cetakan dan garis potong) tetap bening.
   - Dari belakang terlihat tinta putih seluas area cetak, bukan cerminan gambar depan.
   - Fungsinya `akrilik()` di main.js. Lapisannya: tepi dari tumpukan cincin kontur, lalu tinta putih (`.lapis.putih`, dari gambar depan yang diputihkan lewat CSS), kaca tipis (`.lapis.kaca`), dan cetakan (`.lapis.cetak`).
+  - Tumpukan lapisan tidak terlihat kalau dipandang tepat dari samping. Karena itu ada bidang tegak `span.samping` setebal akrilik (atau alas bergambar) yang muncul dalam ±12° dari 90°, sementara `.lapis.tepi` dan `.lapis.padat` memudar. Kepekatannya diatur `putar()` lewat `--samping`. Perbaikan ini sama dengan skill `akrilik-3d` (2026-12-15).
 - Satu plakat = satu `button.plakat-pilih` di `ul.plakat-daftar`. Ketiga gambarnya harus berukuran piksel sama, dengan bingkai seluas garis potong:
   - `data-depan`: hanya area cetak, latar transparan. Bagian yang tidak dicetak harus transparan.
   - `data-sisi`: siluet bentuk potong penuh, warna polos `#c9e4df`, dipakai sebagai kaca
