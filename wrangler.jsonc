@@ -1,0 +1,10 @@
+// Pengaturan Cloudflare Workers: situs ini hanya berkas statis dari folder dist/,
+// yang disiapkan oleh `node bangun.mjs` (build command di dashboard Cloudflare).
+// "name" harus sama persis dengan nama Worker di dashboard.
+{
+  "name": "zikraafnadi",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -13,7 +13,7 @@ Situs portofolio pribadi Zikra Afnadi, desainer grafis di Lhokseumawe, Aceh. Isi
 
 ## Teknis
 
-Situs statis berisi HTML, CSS, dan JavaScript biasa, tanpa framework. Situsnya di-hosting di Cloudflare Pages.
+Situs statis berisi HTML, CSS, dan JavaScript biasa, tanpa framework. Situsnya di-hosting di Cloudflare Workers sebagai berkas statis.
 
 | File | Isi |
 | --- | --- |
@@ -21,7 +21,8 @@ Situs statis berisi HTML, CSS, dan JavaScript biasa, tanpa framework. Situsnya d
 | `assets/css/style.css` | tampilan |
 | `assets/js/main.js` | zoom alas potong, geser dengan mouse, dan lightbox gambar |
 | `assets/img/` | gambar karya dalam format WebP |
-| `bangun.mjs` | menyalin halaman dan aset yang dipakainya ke `dist/` untuk Cloudflare Pages |
+| `bangun.mjs` | menyalin halaman dan aset yang dipakainya ke `dist/` |
+| `wrangler.jsonc` | pengaturan Cloudflare: menerbitkan isi `dist/` |
 
 Hurufnya [Archivo](https://fonts.google.com/specimen/Archivo), dimuat dari Google Fonts.
 

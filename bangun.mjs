@@ -1,4 +1,4 @@
-// Menyiapkan folder dist/ untuk Cloudflare Pages.
+// Menyiapkan folder dist/ yang diterbitkan Cloudflare (lihat wrangler.jsonc).
 // Yang disalin hanya index.html dan aset yang benar-benar dirujuk halaman,
 // jadi CLAUDE.md, README.md, dan gambar yang tidak dipakai tidak ikut tayang.
 // Jalankan: node bangun.mjs
