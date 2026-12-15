@@ -6,7 +6,8 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:
 import { dirname, join } from "node:path";
 
 const KELUAR = "dist";
-const POLA_ASET = /assets\/[\w\-./]+\.(?:webp|png|jpe?g|gif|svg|avif|ico|css|js|woff2?)/g;
+// Aset di assets/, ditambah favicon.ico di akar situs (browser memintanya di /favicon.ico).
+const POLA_ASET = /(?:assets\/[\w\-./]+|favicon)\.(?:webp|png|jpe?g|gif|svg|avif|ico|css|js|woff2?)/g;
 
 const berkas = new Set(["index.html"]);
 const periksa = ["index.html"];

@@ -58,6 +58,15 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   9. `#kontak`
 - `assets/css/style.css` dan `assets/js/main.js`. JS-nya mengatur menu ponsel, gerak (lihat "Gerak" di Konsep desain), tab acara, zoom skala, geser dengan mouse, lightbox `<dialog>`, dialog video, plakat 3D, dan pita nama bab.
 - `assets/img/{skala,karya,plakat,logo,uiux,sss,diri}/`: semua gambar dalam format WebP.
+- **Favicon (2026-12-15).** Monogram "ZA" dari huruf Archivo wdth 62 wght 800, warna kertas di atas kotak tinta. Hurufnya sudah diubah jadi garis (path), jadi tidak bergantung pada font. Berkasnya ada tiga:
+  - `favicon.ico` di akar situs, berisi ukuran 16, 32, dan 48 px
+  - `assets/ikon/favicon.svg`
+  - `assets/ikon/apple-touch-icon.png` (180 px)
+- **Pratinjau tautan (2026-12-15).** Gambar yang muncul saat alamat situs dibagikan di WhatsApp, Facebook, LinkedIn, atau X adalah `assets/img/pratinjau-tautan.jpg` (1200×630). Isinya headline "Graphic Designer", nama Zikra, backdrop RRI Fest 2026, dan plakat Pertamina di atas alas potong.
+  - Ini satu-satunya gambar JPG di situs. WebP tidak selalu ditampilkan sebagai pratinjau.
+  - Ukurannya harus di bawah 300 KB supaya WhatsApp mau menampilkannya. Sekarang 161 KB.
+  - `og:image`, `og:url`, dan `canonical` ditulis lengkap dengan `https://zikraafnadi.my.id/`. Alamat relatif tidak dibaca oleh platform-platform itu.
+  - WhatsApp dan Facebook menyimpan pratinjau lama cukup lama. Kalau gambarnya diganti, beri nama berkas baru dan perbarui `og:image`.
 - Beberapa gambar lama di `assets/img/skala/` tidak dipakai lagi sejak alas potong berganti menjadi dua acara (stiker nasi, kartu GTE, Mood Brew, layar chatbot, stiker suvenir, menu Puncak, iklan Arena, X-banner Cahaya, Take Mie Box, dinding bakso). File-filenya dibiarkan dulu. Begitu juga `assets/img/karya/label-*.webp` sejak proyek label kemasan dihapus.
 - **Responsif (2026-12-14).** Batas layarnya ≤960 (tablet), ≤640 (ponsel), dan ≤420. Di ponsel (≤640), navigasi berubah menjadi tombol "Menu" yang membuka lembar selayar: tautan besar bernomor 01–05 dan tombol WhatsApp di bawah. Kalau menambah bagian ke navigasi, cukup tambahkan `<a>` di `nav#menu-utama`, dan nomornya akan mengikuti otomatis. Kelas `js` di `<html>` dipasang oleh skrip kecil di `<head>`. Tanpa JavaScript, menu tetap tampil dan turun ke baris kedua. Hasilnya sudah dicek di lebar 320–1180 px: tidak ada yang meluber ke samping, tidak ada teks di bawah 12 px, dan setiap tautan serta tombol bisa disentuh minimal 32 px. Pertahankan ketiganya saat mengubah tampilan. Kalau ada alamat atau tautan panjang baru, pastikan bisa terpotong ke baris berikutnya (`overflow-wrap: anywhere`).
 
@@ -103,7 +112,7 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
 ## Cara mengubah konten
 
 **Gambar**
-- Simpan sebagai WebP dengan kualitas sekitar 80.
+- Simpan sebagai WebP dengan kualitas sekitar 80. Pengecualiannya hanya gambar pratinjau tautan (lihat Struktur).
 - Sisi terpanjang: 1200–1600 px untuk karya biasa, sampai 2000 px untuk spanduk lebar.
 - Tulis `width` dan `height` asli di tag `<img>`, beri `loading="lazy"`, dan tulis `alt` dalam bahasa Indonesia yang menjelaskan isi gambar.
 
@@ -197,7 +206,7 @@ Folder sumber ini hanya ada di laptop utama, tidak ikut ke repo:
 - **Hosting: Cloudflare Workers dengan static assets (dipilih 2026-12-15), dengan domain `zikraafnadi.my.id`.** Awalnya direncanakan Cloudflare Pages, tapi dashboard Cloudflare mengarahkan proyek baru ke Workers.
   - Repo tetap privat. Cloudflare mengambil dari GitHub, dan setiap push ke `main` langsung terbit.
   - Pengaturan di dashboard: nama Worker `zikraafnadi`, build command `node bangun.mjs`, deploy command `npx wrangler deploy` (bawaan). Folder yang diterbitkan (`dist`) diatur di `wrangler.jsonc`, bukan di dashboard. `name` di `wrangler.jsonc` harus sama persis dengan nama Worker, kalau tidak build gagal.
-  - `bangun.mjs` menyalin hanya `index.html` dan aset yang dirujuknya (lewat HTML, CSS, dan JS) ke `dist/`. Karena itu CLAUDE.md, README.md, dan gambar yang tidak dipakai tidak ikut tayang. Skrip gagal kalau ada berkas yang dirujuk tapi tidak ada. Kalau menambah jenis aset baru (misalnya font lokal atau ikon), pastikan ekstensinya tertangkap `POLA_ASET` di skrip itu.
+  - `bangun.mjs` menyalin hanya `index.html` dan aset yang dirujuknya (lewat HTML, CSS, dan JS) ke `dist/`. Karena itu CLAUDE.md, README.md, dan gambar yang tidak dipakai tidak ikut tayang. Skrip gagal kalau ada berkas yang dirujuk tapi tidak ada. Kalau menambah jenis aset baru (misalnya font lokal), pastikan ekstensinya tertangkap `POLA_ASET` di skrip itu. Pola itu hanya menangkap berkas di `assets/` dan `favicon.ico` di akar. Berkas lain yang harus ada di akar situs perlu ditambahkan ke polanya.
   - Domain dibeli Zikra di registrar Indonesia (Cloudflare tidak menjual .id). Nameserver-nya diarahkan ke Cloudflare, karena domain apex hanya bisa dipasang sebagai custom domain kalau domainnya menjadi zona Cloudflare.
   - Situs di domain itu publik, termasuk karya di daftar pelanggaran kurasi di atas. Daftar itu tetap perlu direvisi bersama Zikra.
   - Kalau suatu saat repo dijadikan publik: hapus file ini dan ringkas riwayat commit jadi satu dulu, supaya catatan ini dan gambar yang sudah dibuang tidak tersisa di riwayat.

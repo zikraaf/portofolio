@@ -20,7 +20,8 @@ Situs statis berisi HTML, CSS, dan JavaScript biasa, tanpa framework. Situsnya d
 | `index.html` | semua konten |
 | `assets/css/style.css` | tampilan |
 | `assets/js/main.js` | zoom alas potong, geser dengan mouse, dan lightbox gambar |
-| `assets/img/` | gambar karya dalam format WebP |
+| `assets/img/` | gambar karya dalam format WebP, ditambah gambar pratinjau tautan (JPG) |
+| `favicon.ico`, `assets/ikon/` | ikon situs di tab browser dan layar utama ponsel |
 | `bangun.mjs` | menyalin halaman dan aset yang dipakainya ke `dist/` |
 | `wrangler.jsonc` | pengaturan Cloudflare: menerbitkan isi `dist/` |
 
