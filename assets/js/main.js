@@ -337,34 +337,109 @@
     // tinta putih (hanya seluas area cetak), kaca tipis seluas bentuk potong, lalu cetakannya.
     // Dari depan cetakan menutupi semuanya; dari belakang tinta putih tampil di depan kaca.
     // Area kontur yang tidak dicetak tetap tembus pandang dari kedua sisi.
+    // Tanpa depan (pelat bening polos di plakat berlapis), hanya tepi dan kaca yang digambar.
     const akrilik = ({ depan, sisi, tepi }, W, H, D, bawah) => {
       const frag = document.createDocumentFragment();
       const n = jumlahLapis(D);
       for (let i = 0; i <= n; i++) frag.append(bidang(tepi, W, H, -D / 2 + (D * i) / n, bawah, "lapis tepi"));
       frag.append(samping(H, D, bawah));
-      frag.append(bidang(depan, W, H, D / 2 - 0.6, bawah, "lapis putih"));
+      if (depan) frag.append(bidang(depan, W, H, D / 2 - 0.6, bawah, "lapis putih"));
       frag.append(bidang(sisi, W, H, D / 2 - 0.3, bawah, "lapis kaca"));
-      frag.append(bidang(depan, W, H, D / 2, bawah, "lapis muka cetak"));
+      if (depan) frag.append(bidang(depan, W, H, D / 2, bawah, "lapis muka cetak"));
       return frag;
     };
 
-    // Alas berbentuk balok.
-    const balok = (W, H, D, bawah, warna) => {
+    // Warna hex digelapkan sebanyak f (0..1), untuk tepi pelat berwarna.
+    const gelapkan = (hex, f) => {
+      let h = String(hex || "").trim().replace(/^#/, "");
+      if (/^[0-9a-f]{3}$/i.test(h)) h = h.replace(/./g, "$&$&");
+      if (!/^[0-9a-f]{6}$/i.test(h)) return "#4a4a4a";
+      const [r, g, b] = [0, 2, 4].map((i) => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - f)));
+      return `rgb(${r},${g},${b})`;
+    };
+
+    // Pelat pejal di plakat berlapis: akrilik berwarna (bahan "warna") atau cermin emas/perak
+    // (bahan "cermin"). Ketebalannya dari tumpukan siluet berwarna; yang di tengah diredupkan
+    // supaya tepinya lebih gelap dari mukanya. Muka depannya cetakan kalau ada. Cermin diberi
+    // kilap yang menyala saat mukanya menghadap cahaya (--kilap dari putar()). e = celah kecil
+    // supaya bidangnya tidak berimpit dengan pelat tetangga.
+    const pejal = (l, W, H, D, e) => {
+      const frag = document.createDocumentFragment();
+      const cermin = l.bahan === "cermin";
+      const belakang = -D / 2 + e;
+      const depan = D / 2 - e;
+      const ujung = l.depan ? depan - 0.3 : depan;
+      const n = jumlahLapis(D);
+      for (let i = 0; i <= n; i++) {
+        const kelas = i === n ? "lapis" : i === 0 ? (cermin ? "lapis punggung-cermin" : "lapis") : "lapis redup";
+        frag.append(bidang(l.sisi, W, H, belakang + ((ujung - belakang) * i) / n, 0, kelas));
+      }
+      if (l.depan) frag.append(bidang(l.depan, W, H, depan, 0, "lapis muka cetak"));
+      if (cermin) frag.append(bidang(l.depan || l.sisi, W, H, depan + e / 2, 0, "lapis kilap"));
+      const sisi = samping(H, D, 0);
+      sisi.style.setProperty("--tepi-lapis", gelapkan(l.warna, cermin ? 0.45 : 0.22));
+      frag.append(sisi);
+      return frag;
+    };
+
+    // Plakat berlapis (sandwich): beberapa pelat ditumpuk rapat dari depan ke belakang, masing-
+    // masing dengan bahan, tebal, letak, dan gambarnya sendiri. Tiap pelat dibangun di wadah
+    // .pelat yang digeser ke letak dan kedalamannya, jadi akrilik() dan pejal() memakai koordinat
+    // pelat itu sendiri. letak dan ukuran (cm) diukur dari kiri-atas bingkai bersama W × H.
+    const berlapis = (lapis, k, W, H, bawah) => {
+      const frag = document.createDocumentFragment();
+      const tebalPx = lapis.map((l) => Math.max(2, (angka(l.tebal)[0] || 0.3) * k));
+      let z = tebalPx.reduce((a, b) => a + b, 0) / 2; // muka depan pelat yang sedang dibangun
+      lapis.forEach((l, i) => {
+        const D = tebalPx[i];
+        const [x = 0, y = 0] = angka(l.letak);
+        const [lw, lh] = angka(l.ukuran);
+        const w = lw > 0 ? lw * k : W;
+        const h = lh > 0 ? lh * k : H;
+        const pelat = document.createElement("div");
+        pelat.className = "pelat";
+        pelat.style.cssText = `left:${-W / 2 + x * k + w / 2}px;bottom:${bawah + H - y * k - h}px;transform:translateZ(${z - D / 2}px)`;
+        z -= D;
+        const e = Math.min(0.25, D * 0.1);
+        if ((l.bahan || "bening") === "bening") {
+          pelat.append(akrilik({ depan: l.depan, sisi: l.sisi, tepi: l.tepi || l.sisi }, w, h, D - 2 * e, 0));
+        } else {
+          pelat.append(pejal(l, w, h, D, e));
+        }
+        frag.append(pelat);
+      });
+      return frag;
+    };
+
+    // Alas berbentuk balok. warna "bening" = balok akrilik bening (alas kristal).
+    // Wa = lebar atas: kalau berbeda dari W, balok menjadi trapesium dilihat dari depan (kedua
+    // ujungnya miring). Muka depan dan belakang dipotong clip-path, ujungnya bidang miring.
+    const balok = (W, H, D, bawah, warna, Wa = W) => {
       const k = document.createElement("div");
-      k.className = "balok";
-      k.style.cssText = `width:${W}px;height:${H}px;left:${-W / 2}px;bottom:${bawah}px;--warna:${warna}`;
+      const bening = warna === "bening";
+      k.className = bening ? "balok bening" : "balok";
+      k.style.cssText = `width:${W}px;height:${H}px;left:${-W / 2}px;bottom:${bawah}px;--warna:${bening ? "transparent" : warna}`;
+      const masuk = (W - Wa) / 2; // seberapa jauh tepi atas masuk dari tepi bawah, tiap sisi
+      const miring = Math.atan2(masuk, H);
+      const panjang = Math.hypot(H, masuk);
+      const geser = (W + Wa) / 4; // jarak tengah bidang ujung dari tengah balok
+      const lebar = Math.max(W, Wa);
       const sisi = [
-        ["muka", W, H, `translateZ(${D / 2}px)`],
-        ["belakang", W, H, `rotateY(180deg) translateZ(${D / 2}px)`],
-        ["kiri", D, H, `rotateY(-90deg) translateZ(${W / 2}px)`],
-        ["kanan", D, H, `rotateY(90deg) translateZ(${W / 2}px)`],
-        ["atas", W, D, `rotateX(90deg) translateZ(${H / 2}px)`],
+        ["muka", lebar, H, `translateZ(${D / 2}px)`],
+        ["belakang", lebar, H, `rotateY(180deg) translateZ(${D / 2}px)`],
+        ["kiri", D, panjang, `translateX(${-geser}px) rotateZ(${miring}rad) rotateY(-90deg)`],
+        ["kanan", D, panjang, `translateX(${geser}px) rotateZ(${-miring}rad) rotateY(90deg)`],
+        ["atas", Wa, D, `rotateX(90deg) translateZ(${H / 2}px)`],
         ["bawah", W, D, `rotateX(-90deg) translateZ(${H / 2}px)`],
       ];
       for (const [nama, w, h, ubah] of sisi) {
         const f = document.createElement("span");
         f.className = `sisi ${nama}`;
         f.style.cssText = `width:${w}px;height:${h}px;left:${(W - w) / 2}px;top:${(H - h) / 2}px;transform:${ubah}`;
+        if (masuk && (nama === "muka" || nama === "belakang")) {
+          const p = (x) => `${((x / lebar) * 100).toFixed(3)}%`;
+          f.style.clipPath = `polygon(${p((lebar - Wa) / 2)} 0, ${p((lebar + Wa) / 2)} 0, ${p((lebar + W) / 2)} 100%, ${p((lebar - W) / 2)} 100%)`;
+        }
         k.append(f);
       }
       return k;
@@ -375,6 +450,9 @@
       // bidang samping muncul hanya dalam ±12° dari tampak samping
       const miring = Math.abs(Math.sin((ry * Math.PI) / 180));
       model.style.setProperty("--samping", String(Math.max(0, Math.min(1, (miring - 0.978) / 0.02))));
+      // kilap pelat cermin: menyala saat mukanya menghadap cahaya di kanan depan (sekitar 18°)
+      const hadap = Math.max(0, Math.cos(((ry - 18) * Math.PI) / 180));
+      model.style.setProperty("--kilap", (0.6 * hadap ** 14).toFixed(3));
       const derajat = Math.round(((ry % 360) + 540) % 360 - 180);
       panggung.setAttribute("aria-valuenow", String(derajat));
       panggung.setAttribute("aria-valuetext", `${namaPlakat(aktif)}, diputar ${derajat} derajat`);
@@ -382,14 +460,20 @@
 
     const bangun = () => {
       const d = aktif.dataset;
-      const [w, h, t] = angka(d.ukuran);
+      // plakat berlapis: satu span.plakat-lapis per pelat, dari depan ke belakang
+      const lapis = [...aktif.querySelectorAll(":scope > .plakat-lapis")].map((el) => ({ ...el.dataset })).filter((l) => l.sisi);
+      const [w, h, t0 = 0.5] = angka(d.ukuran);
+      const t = lapis.length ? lapis.reduce((a, l) => a + (angka(l.tebal)[0] || 0.3), 0) : t0;
+      // balok alas: "L T D" atau "L T D LEBAR-ATAS" (trapesium)
       const alas = (d.alas ?? "")
         .split(";")
         .map((x) => angka(x))
-        .filter((x) => x.length === 3 && x.every(Number.isFinite));
+        .filter((x) => (x.length === 3 || x.length === 4) && x.every(Number.isFinite));
+      // kaki plakat yang masuk ke celah alas, dalam cm
+      const benam = alas.length ? Math.max(0, Number(d.benam) || 0) : 0;
 
-      const tinggiTotal = h + alas.reduce((a, [, ah]) => a + ah, 0);
-      const lebarMaks = Math.max(w, ...alas.map(([aw]) => aw));
+      const tinggiTotal = h - benam + alas.reduce((a, [, ah]) => a + ah, 0);
+      const lebarMaks = Math.max(w, ...alas.map(([aw, , , at = 0]) => Math.max(aw, at)));
       const dalamMaks = Math.max(t, ...alas.map(([, , ad]) => ad));
       const k = Math.min(
         (panggung.clientHeight * 0.64) / tinggiTotal,
@@ -405,21 +489,25 @@
       isi.push(bayang);
 
       // Warna alas boleh satu untuk semua balok, atau satu per balok dipisah titik koma.
+      // "bening" = balok akrilik bening.
       const warnaAlas = (d.alasWarna || "#1d1c24").split(";").map((x) => x.trim());
       let y = 0;
-      alas.forEach(([aw, ah, ad], i) => {
+      alas.forEach(([aw, ah, ad, at], i) => {
         if (d.alasDepan) {
           isi.push(tebal({ depan: d.alasDepan, sisi: d.alasSisi, belakang: d.alasSisi }, aw * k, ah * k, ad * k, y * k, warnaAlas[i] ?? warnaAlas[0]));
         } else {
-          isi.push(balok(aw * k, ah * k, ad * k, y * k, warnaAlas[i] ?? warnaAlas[0]));
+          isi.push(balok(aw * k, ah * k, ad * k, y * k, warnaAlas[i] ?? warnaAlas[0], at > 0 ? at * k : aw * k));
         }
         y += ah;
       });
       const D = Math.max(4, t * k);
-      if (d.tepi) {
-        isi.push(akrilik({ depan: d.depan, sisi: d.sisi, tepi: d.tepi }, w * k, h * k, D, y * k));
+      const bawah = (y - benam) * k;
+      if (lapis.length) {
+        isi.push(berlapis(lapis, k, w * k, h * k, bawah));
+      } else if (d.tepi) {
+        isi.push(akrilik({ depan: d.depan, sisi: d.sisi, tepi: d.tepi }, w * k, h * k, D, bawah));
       } else {
-        isi.push(tebal({ depan: d.depan, sisi: d.sisi, belakang: d.sisi }, w * k, h * k, D, y * k, "#c9e4df"));
+        isi.push(tebal({ depan: d.depan, sisi: d.sisi, belakang: d.sisi }, w * k, h * k, D, bawah, "#c9e4df"));
       }
       model.replaceChildren(...isi);
       putar();

@@ -1175,7 +1175,8 @@ figcaption b {
 .plakat-model .samping {
   position: absolute;
   pointer-events: none;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.35), transparent 40%, rgba(0, 0, 0, 0.06)), #a8d2ca;
+  /* pelat berwarna di plakat berlapis memberi warna tepinya sendiri lewat --tepi-lapis */
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.35), transparent 40%, rgba(0, 0, 0, 0.06)), var(--tepi-lapis, #a8d2ca);
   backface-visibility: visible;
   opacity: var(--samping, 0);
 }
@@ -1195,6 +1196,36 @@ figcaption b {
   opacity: calc(1 - var(--samping, 0));
 }
 
+/* plakat berlapis: span.plakat-lapis di tombol hanya pembawa data, lalu satu wadah .pelat
+   per pelat akrilik, digeser ke letak dan kedalamannya (lihat fungsi berlapis di main.js) */
+.plakat-lapis {
+  display: none !important;
+}
+
+.plakat-model .pelat {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+/* bagian tengah tumpukan pelat berwarna, supaya tepinya lebih gelap dari mukanya */
+.plakat-model .lapis.redup {
+  filter: brightness(0.72);
+}
+
+/* punggung akrilik cermin: lapisan pelindung abu-abu, bukan kilau logam */
+.plakat-model .lapis.punggung-cermin {
+  filter: saturate(0.2) brightness(0.8);
+}
+
+/* kilap akrilik cermin, kepekatannya dari putar() */
+.plakat-model .lapis.kilap {
+  filter: brightness(1.45) saturate(1.1);
+  opacity: var(--kilap, 0);
+  backface-visibility: hidden;
+}
+
 .plakat-model .balok {
   transform-style: preserve-3d;
 }
@@ -1212,6 +1243,17 @@ figcaption b {
 
 .balok .atas {
   box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.1);
+}
+
+/* balok akrilik bening (alas kristal): semua sisinya tembus pandang dan berbingkai tipis */
+.balok.bening .sisi {
+  background-color: rgba(201, 228, 223, 0.3);
+  backface-visibility: visible;
+  box-shadow: inset 0 0 0 1px rgba(110, 160, 150, 0.55);
+}
+
+.balok.bening .atas {
+  background-color: rgba(201, 228, 223, 0.18);
 }
 
 .plakat-model .bayang {

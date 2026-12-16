@@ -29,6 +29,13 @@ Sapa Zikra dalam bahasa Indonesia.
   - Headline pembuka diganti dari "Zikra Afnadi" menjadi "Graphic Designer" (bahasa Inggris, `lang="en"`). Nama Zikra tetap ada di kepala situs.
   - Situs diberi animasi supaya lebih interaktif. Lihat "Gerak" di bagian Konsep desain.
   - Versi pertama animasinya dinilai monoton karena semua elemen muncul dengan cara yang sama. Diganti dengan gerak yang berbeda menurut jenis karyanya dan lebih banyak menanggapi pengunjung.
+- **2026-12-16, plakat berlapis.** Atas permintaan Zikra:
+  - Plakat 3D kini bisa berlapis (sandwich), yaitu beberapa pelat akrilik bening, berwarna, dan cermin emas yang ditumpuk. Lihat "Plakat berlapis" di Cara mengubah konten.
+  - Plakat Gendang Guro-Guro Aron diganti Cinderamata Korpasgat dari `F:\WORK ORDER 2026\PLAKAT\KORPASGAT`. Isinya hitam, cermin emas, merah, dan bening (tebal dari label di CDR-nya), di atas pelat merah dan alas kristal trapesium. Ukuran alas dan `data-benam` ditaksir dari foto, belum dipastikan Zikra.
+  - Cenderamata Wali Kota diubah jadi tiga lapis: hitam bercetak, cermin emas, dan bening. Susunannya mengikuti foto referensi di CDR-nya. Tebal pelatnya (2, 2, dan 5 mm) masih taksiran.
+  - Di plakat Korpasgat, nama pemberi, nama penerima, serta jabatan dan kantor penerima disamarkan menjadi "Nama Pemberi", "Nama Penerima", "Jabatan", dan "Nama Kantor". Nama satuan pemberinya tetap.
+    - Di CDR-nya nama-nama itu sudah berupa kurva. Karena itu kurvanya dihapus di salinan CDR, diganti teks Poppins di posisi yang sama, lalu lapis hitamnya diekspor ulang. File asli di `F:\WORK ORDER 2026` tidak diubah.
+    - Kalau lapis hitamnya diekspor ulang dari file asli, samarkan lagi namanya.
 - **Pelanggaran kurasi yang sengaja dipakai dulu (2026-12-14), akan direvisi bersama Zikra:**
   - backdrop Bintang Radio RRI (ilustrasi penyanyi; sebelumnya masuk daftar "Backdrop RRI")
   - papan ucapan wisuda UIN (foto rektor dan wakil rektor)
@@ -67,7 +74,7 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   - Ukurannya harus di bawah 300 KB supaya WhatsApp mau menampilkannya. Sekarang 161 KB.
   - `og:image`, `og:url`, dan `canonical` ditulis lengkap dengan `https://zikraafnadi.my.id/`. Alamat relatif tidak dibaca oleh platform-platform itu.
   - WhatsApp dan Facebook menyimpan pratinjau lama cukup lama. Kalau gambarnya diganti, beri nama berkas baru dan perbarui `og:image`.
-- Beberapa gambar lama di `assets/img/skala/` tidak dipakai lagi sejak alas potong berganti menjadi dua acara (stiker nasi, kartu GTE, Mood Brew, layar chatbot, stiker suvenir, menu Puncak, iklan Arena, X-banner Cahaya, Take Mie Box, dinding bakso). File-filenya dibiarkan dulu. Begitu juga `assets/img/karya/label-*.webp` sejak proyek label kemasan dihapus.
+- Beberapa gambar lama di `assets/img/skala/` tidak dipakai lagi sejak alas potong berganti menjadi dua acara (stiker nasi, kartu GTE, Mood Brew, layar chatbot, stiker suvenir, menu Puncak, iklan Arena, X-banner Cahaya, Take Mie Box, dinding bakso). File-filenya dibiarkan dulu. Begitu juga `assets/img/karya/label-*.webp` sejak proyek label kemasan dihapus, `assets/img/plakat/gga*.webp` sejak plakat Gendang Guro-Guro Aron diganti Korpasgat, serta `walikota-sisi.webp` dan `walikota-tepi.webp` sejak plakat Wali Kota dibuat berlapis.
 - **Responsif (2026-12-14).** Batas layarnya ≤960 (tablet), ≤640 (ponsel), dan ≤420. Di ponsel (≤640), navigasi berubah menjadi tombol "Menu" yang membuka lembar selayar: tautan besar bernomor 01–05 dan tombol WhatsApp di bawah. Kalau menambah bagian ke navigasi, cukup tambahkan `<a>` di `nav#menu-utama`, dan nomornya akan mengikuti otomatis. Kelas `js` di `<html>` dipasang oleh skrip kecil di `<head>`. Tanpa JavaScript, menu tetap tampil dan turun ke baris kedua. Hasilnya sudah dicek di lebar 320–1180 px: tidak ada yang meluber ke samping, tidak ada teks di bawah 12 px, dan setiap tautan serta tombol bisa disentuh minimal 32 px. Pertahankan ketiganya saat mengubah tampilan. Kalau ada alamat atau tautan panjang baru, pastikan bisa terpotong ke baris berikutnya (`overflow-wrap: anywhere`).
 
 ## Konsep desain
@@ -155,18 +162,36 @@ Situs statis tanpa build. Untuk melihatnya, buka `index.html` langsung di browse
   - Tumpukan lapisan tidak terlihat kalau dipandang tepat dari samping, dan dari dekat 90° tampak seperti duri. Karena itu ada bidang yang muncul dalam ±12° dari 90°. Kepekatannya diatur `putar()` lewat `--samping` (2026-12-15):
     - akrilik: satu `span.samping` setebal akrilik di tengah, sementara `.lapis.tepi` memudar
     - alas bergambar: kotak dari dua ujung dan atap (`span.samping.ujung`, `span.samping.atap`) berwarna polos `data-alas-warna`. Tumpukan alasnya tidak dipudarkan, supaya alas tetap terlihat walau browser gagal menggambar kotaknya. Jangan memakai gambar siluet yang diperbesar sebagai warnanya: Chrome menggambarnya memudar di tepi, sehingga tumpukan di belakangnya tembus seperti serat.
-    - Skill `akrilik-3d` masih memakai cara lama untuk alas bergambar (satu bidang di tengah, tumpukan dipudarkan).
+    - Skill `akrilik-3d` memakai cara yang sama.
 - Satu plakat = satu `button.plakat-pilih` di `ul.plakat-daftar`. Ketiga gambarnya harus berukuran piksel sama, dengan bingkai seluas garis potong:
   - `data-depan`: hanya area cetak, latar transparan. Bagian yang tidak dicetak harus transparan.
   - `data-sisi`: siluet bentuk potong penuh, warna polos `#c9e4df`, dipakai sebagai kaca
   - `data-tepi`: cincin kontur bentuk potong, warna `#a8d2ca`, lebar sekitar 5 px pada gambar 600 px. Dibuat dengan ffmpeg: `alphaextract`, `erosion` ×5, lalu dikurangkan dari alfa aslinya. Beri `pad` 8 px dulu supaya kontur yang menyentuh tepi gambar tidak putus.
   - `data-ukuran="LEBAR TINGGI TEBAL"` dalam cm
   - `data-alas="L T D; L T D"`: balok alas dari bawah ke atas.
-    - Warnanya diambil dari `data-alas-warna`. Bisa satu warna untuk semua balok, atau satu warna per balok dipisah titik koma, misalnya `"#c9cbce; #16295e"`.
-    - Untuk alas bergambar, pakai satu alas saja dengan `data-alas-depan` dan `data-alas-sisi`. Alas trapesium dibuat dengan cara ini. Isi juga `data-alas-warna` dengan warna siluetnya (warna `data-alas-sisi`), karena warna itu dipakai saat alas dilihat dari samping.
+    - Angka keempat (opsional) adalah lebar atas. Dengan angka ini balok menjadi trapesium dilihat dari depan, seperti alas kristal Korpasgat (`"12.5 2.5 4.5 11"`).
+    - Warnanya diambil dari `data-alas-warna`. Bisa satu warna untuk semua balok, atau satu warna per balok dipisah titik koma, misalnya `"#c9cbce; #16295e"`. Warna `bening` membuat balok akrilik bening.
+    - Untuk alas bergambar, pakai satu alas saja dengan `data-alas-depan` dan `data-alas-sisi`. Alas trapesium bergambar (misalnya kayu bercetak Pertamina) dibuat dengan cara ini. Isi juga `data-alas-warna` dengan warna siluetnya (warna `data-alas-sisi`), karena warna itu dipakai saat alas dilihat dari samping.
+  - `data-benam` (cm, opsional): seberapa dalam kaki plakat masuk ke celah alas. Hanya berlaku kalau ada alas.
 - Gambar akriliknya diekspor dari file CDR dengan latar transparan. Yang dipilih hanya objek plakatnya: tanpa alas, foto referensi, dan garis ukur. Garis potong luarnya diekspor dua kali:
   - untuk `data-depan`: tanpa isi dan tanpa garis tepi, tapi tetap ikut dipilih supaya bingkainya sama
   - untuk siluet (`data-sisi` dan `data-tepi`): diisi putih tanpa garis tepi
+
+**Plakat berlapis** (sekarang Wali Kota dan Korpasgat)
+- Tombolnya tidak memakai `data-sisi` dan `data-tepi`. Sebagai gantinya, di dalam tombol ada satu `<span class="plakat-lapis" hidden>` per pelat, diurutkan dari depan ke belakang.
+  - `data-depan` tombol diisi gambar gabungan semua pelat. Gambar ini dipakai sebagai thumbnail dan saat browser tidak bisa 3D.
+  - `data-ukuran` tombol hanya berisi lebar dan tinggi bingkai bersama. Tebalnya dijumlah dari pelat.
+- Atribut tiap `span.plakat-lapis`:
+  - `data-bahan`: `bening`, `warna` (akrilik berwarna), atau `cermin` (emas atau perak)
+  - `data-tebal` dalam cm
+  - `data-letak` dan `data-ukuran`: posisi kiri-atas dan ukuran pelat dalam cm, diukur dari kiri-atas bingkai bersama
+  - `data-sisi`: siluet pelat. Untuk pelat bening, siluetnya sudah dikurangi pelat pejal di depan dan di belakangnya, supaya warna di balik kaca tetap pekat.
+  - `data-depan` (opsional): cetakan. Untuk cermin, isinya muka emas berkilau.
+  - `data-tepi`: cincin kontur, khusus pelat bening
+  - `data-warna`: warna pelat, dipakai untuk tepinya saat dilihat dari samping
+- Fungsinya `berlapis()` dan `pejal()` di main.js. Pelat cermin diberi kilap yang menyala saat mukanya menghadap cahaya, lewat `--kilap` dari `putar()`.
+- Gambarnya dibuat dengan skrip `scripts/siapkan-lapis.mjs` di skill `akrilik-3d` (cara dan contoh resepnya ada di SKILL.md skill itu). Skrip itu juga mencetak markup-nya. Ganti `akrilik-lapis` menjadi `plakat-lapis` dan sesuaikan path gambarnya.
+- Tiap pelat diekspor dari CDR dalam keadaan terakit, bukan dari gambar pelat yang dijajarkan terpisah. Satu objek bingkai bersama ikut dipilih tapi disembunyikan, supaya semua PNG berukuran piksel sama.
 
 ## Aturan kurasi
 
