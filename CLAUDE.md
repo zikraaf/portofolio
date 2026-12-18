@@ -24,7 +24,7 @@ Sapa Zikra dalam bahasa Indonesia.
   - Nama tempat kerja ditulis lengkap: "CV. Afizan Printing & Advertising" dan "PT. Garuda Tri Eka" (pakai titik).
   - Lima plakat ditambahkan dari `F:\WORK ORDER 2026\PLAKAT`: Cenderamata Wali Kota, PLN Kelas UMKM, PLN Mini Soccer, UIN Workshop Hypnocounseling, dan UIN Ketika Tangan Bertutur Ayat.
   - Plakat 3D digambar sebagai akrilik bening yang dicetak UV di satu sisi. Area kontur yang tidak dicetak tetap bening. Dari belakang hanya terlihat tinta putih seluas area cetak, bukan cerminan gambar depan.
-  - Plakat UIN dan PLN memuat nama narasumber. Ini bukan wajah, jadi tidak melanggar aturan kurasi, tapi ikut ditinjau saat revisi kurasi nanti.
+  - Nama pemateri di dua plakat UIN disamarkan menjadi "Nama Pemateri" (2026-12-18, atas permintaan Zikra). Di CDR-nya nama itu masih teks biasa, jadi cukup diganti di salinan CDR, lalu sisi depannya diekspor ulang dengan objek yang sama. File asli di `F:\WORK ORDER 2026` tidak diubah. Kalau sisi depannya diekspor ulang dari file asli, samarkan lagi namanya. Plakat PLN tidak memuat nama orang: Kelas UMKM hanya bertuliskan "NARASUMBER", dan Mini Soccer hanya memuat nama acara.
 - **2026-12-14, gerak.** Atas permintaan Zikra:
   - Headline pembuka diganti dari "Zikra Afnadi" menjadi "Graphic Designer" (bahasa Inggris, `lang="en"`). Nama Zikra tetap ada di kepala situs.
   - Situs diberi animasi supaya lebih interaktif. Lihat "Gerak" di bagian Konsep desain.
