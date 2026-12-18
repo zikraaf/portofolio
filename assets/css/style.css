@@ -354,7 +354,7 @@ ol {
 }
 
 .pasfoto img {
-  aspect-ratio: 4 / 6;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 50% 30%;
   width: 100%;
